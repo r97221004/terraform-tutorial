@@ -293,7 +293,7 @@ GCP label rules, which [validation](../core-language/variables-and-outputs.md#va
 - At most 64 labels per resource.
 - **Not everything supports labels.** IAM bindings, API enablement, and some older resources don't. `default_labels` simply skips those.
 
-For AI infrastructure, labels are how you answer "what did the GPU nodes for the Llama service cost last month?" Label GKE node pools and buckets per model or workload ([GPU Node Pools](../ai-infra/gpu-node-pools.md)), and the [cost guide](../appendix/cost-guide.md) shows how to read it back from the billing export.
+For AI infrastructure, labels are how you answer "what did the GPU nodes for the Llama service cost last month?" Label GKE node pools and buckets per model or workload ([GPU Node Pools](../ai-infra/gpu-node-pools.md)), then group costs by label in the billing export.
 
 ## Apply it
 

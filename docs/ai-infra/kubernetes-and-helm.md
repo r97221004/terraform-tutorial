@@ -149,7 +149,7 @@ Separate configurations also match the component split from [Environments](../mo
 
 ## The `vllm` module
 
-The workloads are a shared module, [`examples/ai-infra/modules/vllm`](../../examples/ai-infra/modules/vllm/), also used by the [capstone](../capstone/llm-platform.md). This chapter's root, [`main.tf`](../../examples/ai-infra/kubernetes-and-helm/main.tf), only says where the image and the weights are:
+The workloads are a module, [`examples/ai-infra/modules/vllm`](../../examples/ai-infra/modules/vllm/). This chapter's root, [`main.tf`](../../examples/ai-infra/kubernetes-and-helm/main.tf), only says where the image and the weights are:
 
 ```hcl
 module "vllm" {
@@ -396,7 +396,7 @@ cd ../gpu-node-pools && terraform destroy
 cd ../gke-cluster && terraform destroy
 ```
 
-Destroying the workloads first lets the GPU node scale back to zero and Kubernetes clean up what it created. That completes Part 6. The [capstone](../capstone/llm-platform.md) builds this whole platform again from one place.
+Destroying the workloads first lets the GPU node scale back to zero and Kubernetes clean up what it created. That completes Part 6.
 
 ---
 

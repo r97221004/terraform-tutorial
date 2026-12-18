@@ -6,7 +6,7 @@
 
 Almost everything you create on GCP from here on runs inside a **VPC network**: VMs, databases with private IPs, GKE nodes. The network decides which IP addresses they get, whether they can reach the internet and Google's APIs, and what can connect to them. It's built once and changes rarely, so the choices you make here last.
 
-This chapter builds the network the rest of the guide uses: [Writing Modules](../modules/writing-modules.md) packages it, [GKE Cluster](../ai-infra/gke-cluster.md) runs on it, and the [capstone](../capstone/llm-platform.md) builds the same one.
+This chapter builds the network the rest of the guide uses: [Writing Modules](../modules/writing-modules.md) packages it, and [GKE Cluster](../ai-infra/gke-cluster.md) runs on it.
 
 Part 4 provisions GCP's core services, starting with this one. Every chapter in the part follows the same four steps for a new service:
 

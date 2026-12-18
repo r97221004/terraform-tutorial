@@ -60,7 +60,7 @@ Everything the GPU node reads is **in its own region**: no cross-region egress c
 
 ## The configuration
 
-The bucket and repositories are a shared module, [`examples/ai-infra/modules/model-storage`](../../examples/ai-infra/modules/model-storage/), also used by the [capstone](../capstone/llm-platform.md). This chapter's root, [`main.tf`](../../examples/ai-infra/model-storage/main.tf), enables the APIs, builds the Workload Identity principal of the vLLM Pod, and calls the module:
+The bucket and repositories are a module, [`examples/ai-infra/modules/model-storage`](../../examples/ai-infra/modules/model-storage/). This chapter's root, [`main.tf`](../../examples/ai-infra/model-storage/main.tf), enables the APIs, builds the Workload Identity principal of the vLLM Pod, and calls the module:
 
 ```hcl
 data "google_project" "this" {}
@@ -69,7 +69,7 @@ locals {
   vllm_principal = "principal://iam.googleapis.com/projects/${data.google_project.this.number}/locations/global/workloadIdentityPools/${var.project_id}.svc.id.goog/subject/ns/${var.namespace}/sa/${var.ksa_name}"
 }
 
-# The models bucket and both image repositories, from the shared module.
+# The models bucket and both image repositories, from the module.
 module "storage" {
   source = "../modules/model-storage"
 

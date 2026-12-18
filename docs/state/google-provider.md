@@ -244,7 +244,7 @@ gcloud billing budgets list --billing-account="$BILLING_ACCOUNT"
 
 Look for `displayName: tf-tutorial budget` and your amount. Under `projects`, GCP shows the project **number**, not the ID; `gcloud projects describe "$PROJECT_ID"` prints it as `projectNumber` if you want to compare.
 
-> 💡 **A budget is an alarm, not a brake.** It sends email; it does **not** stop or delete anything. Spending keeps going past 100% until you destroy the resources. That's why every chapter ends with a cleanup step, and why [Cleanup](../capstone/cleanup.md) ends by checking the bill.
+> 💡 **A budget is an alarm, not a brake.** It sends email; it does **not** stop or delete anything. Spending keeps going past 100% until you destroy the resources. That's why every chapter ends with a cleanup step.
 
 If the command fails with `PERMISSION_DENIED`, your account isn't a Billing Account Administrator or Costs Manager on that billing account. Create the budget in the Console under **Billing → Budgets & alerts** instead, or ask whoever owns the billing account.
 
@@ -356,7 +356,7 @@ terraform destroy
 
 An empty bucket costs nothing, but destroying at the end of every chapter is the habit that keeps later parts cheap.
 
-This destroys only the bucket. Keep the project and the budget alert: every later chapter uses the project, and the alert keeps watching until the end. [Cleanup](../capstone/cleanup.md) covers what to do with both when you finish the guide.
+This destroys only the bucket. Keep the project and the budget alert: every later chapter uses the project, and the alert keeps watching until the end.
 
 ## Checkpoint
 

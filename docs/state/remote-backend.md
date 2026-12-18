@@ -415,7 +415,7 @@ cd examples/state/remote-backend/app
 terraform destroy
 ```
 
-`app/`'s state object stays in the bucket, now listing no resources. [Cleanup](../capstone/cleanup.md) removes the state bucket at the very end, after everything that uses it is gone.
+`app/`'s state object stays in the bucket, now listing no resources.
 
 ---
 

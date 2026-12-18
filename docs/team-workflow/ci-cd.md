@@ -407,4 +407,4 @@ A deleted Workload Identity pool is kept for 30 days and its ID can't be reused 
 
 ---
 
-[← Security Scanning](security-scanning.md) · [↑ Contents](../../README.md) · [LLM Inference Platform on GKE →](../capstone/llm-platform.md)
+[← Security Scanning](security-scanning.md) · [↑ Contents](../../README.md)

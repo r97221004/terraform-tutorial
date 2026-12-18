@@ -22,7 +22,7 @@ Every concept comes with a runnable example under `examples/`. They all build to
 
 > **No prior Terraform experience assumed.** If you're new to Terraform, read top to bottom. If you already know the basics, jump to the [Table of Contents](#table-of-contents). Kubernetes basics help in Part 6; see the companion [k8s-tutorial](https://github.com/r97221004/k8s-tutorial).
 
-**What you'll have built by the capstone:**
+**What you'll have built by the end of Part 6:**
 
 ```mermaid
 ---
@@ -93,7 +93,6 @@ By the end you'll be able to:
 - **Package and promote**: write your own modules, consume registry modules, and separate dev from prod.
 - **Stand up AI infrastructure**: GKE, GPU node pools with Spot and scale-to-zero, Workload Identity, and model storage.
 - **Ship it safely**: `terraform test`, linting, security scanning, and GitHub Actions that authenticate to GCP with no JSON keys.
-- **Tie it all together** in the [capstone](docs/capstone/llm-platform.md): an LLM inference platform you can build, use, and destroy on demand.
 
 Every section is hands-on: you write some HCL, run `terraform plan`, read the diff, and `apply` it. Every curriculum chapter ends with a **Checkpoint** built around high-frequency decisions, small experiments, and common failure modes; answers stay collapsed until you choose to open them.
 
@@ -101,9 +100,9 @@ Every section is hands-on: you write some HCL, run `terraform plan`, read the di
 
 - A Linux, macOS, or WSL2 shell with basic command-line familiarity.
 - Terraform **1.11+**. [Setup](docs/getting-started/setup.md) installs it. That's all Getting Started and Part 1 need: they run on your own machine.
-- From Part 2 on, a **Google Cloud account with billing enabled** and the **gcloud CLI**. Free trial credit covers Parts 2–5, but **free trial accounts can't use GPUs**: Part 6 and the capstone need a paid account (your remaining credit carries over) and GPU quota. [Connecting to GCP](docs/state/google-provider.md) walks you through all of it.
+- From Part 2 on, a **Google Cloud account with billing enabled** and the **gcloud CLI**. Free trial credit covers Parts 2–5, but **free trial accounts can't use GPUs**: Part 6 needs a paid account (your remaining credit carries over) and GPU quota. [Connecting to GCP](docs/state/google-provider.md) walks you through all of it.
 
-> 💸 **About cost.** Getting Started and Part 1 cost nothing: they only create local files. Parts 2–5 use resources that are free or cost cents (GCS buckets, VPCs, service accounts, firewall rules). Part 6 and the capstone run **GKE and GPUs, which bill by the hour**. Every chapter ends with a cleanup step, Part 2 starts by having you create a **budget alert** before any cloud resource, and the [Cost Guide](docs/appendix/cost-guide.md) lists what each part costs. Use a dedicated sandbox project so that deleting the whole project is always your last-resort cleanup.
+> 💸 **About cost.** Getting Started and Part 1 cost nothing: they only create local files. Parts 2–5 use resources that are free or cost cents (GCS buckets, VPCs, service accounts, firewall rules). Part 6 runs **GKE and GPUs, which bill by the hour**. Every chapter ends with a cleanup step, and Part 2 starts by having you create a **budget alert** before any cloud resource. Use a dedicated sandbox project so that deleting the whole project is always your last-resort cleanup.
 
 > 📋 **About the output shown.** Plans, errors, and test results in the docs come from real runs of Terraform 1.16 and google provider 8.7, against a sandbox project ID or local mock APIs, and of Terraform 1.17 for the local-only chapters. Your project ID, project number, emails, lock IDs, and timestamps will differ; a few outputs that depend on running cloud resources (such as `kubectl get nodes`) are illustrative and say so where it matters.
 
@@ -174,17 +173,6 @@ If it doesn't, follow [Setup](docs/getting-started/setup.md). The GCP setup come
 - [**Security Scanning**](docs/team-workflow/security-scanning.md): Trivy and Checkov before apply.
 - [**CI/CD with GitHub Actions**](docs/team-workflow/ci-cd.md): keyless auth, plan on PR, apply on merge.
 
-**Capstone**
-
-- [**LLM Inference Platform on GKE**](docs/capstone/llm-platform.md): everything above, end to end.
-- [**Cleanup**](docs/capstone/cleanup.md): tear it down and confirm the bill stops.
-
-**Appendix**
-
-- [**Terraform Cheat Sheet**](docs/appendix/cheatsheet.md): one-page reference.
-- [**Troubleshooting**](docs/appendix/troubleshooting.md): symptom → cause → fix.
-- [**GCP Cost Guide**](docs/appendix/cost-guide.md): what costs money, and how to keep it near zero.
-- [**Further Reading**](docs/appendix/further-reading.md): advanced topics beyond this guide.
 
 ## Checking the examples
 

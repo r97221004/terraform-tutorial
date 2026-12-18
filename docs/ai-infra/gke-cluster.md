@@ -80,7 +80,7 @@ GKE comes in two modes:
 
 ## The cluster
 
-The cluster, its system node pool, and the node service account live in a **shared module**, [`examples/ai-infra/modules/gke-cluster`](../../examples/ai-infra/modules/gke-cluster/), so that the [capstone](../capstone/llm-platform.md) builds exactly the same cluster from exactly the same code. This chapter's root, in [`cluster.tf`](../../examples/ai-infra/gke-cluster/cluster.tf), just wires it to the network:
+The cluster, its system node pool, and the node service account live in a module, [`examples/ai-infra/modules/gke-cluster`](../../examples/ai-infra/modules/gke-cluster/). This chapter's root, in [`cluster.tf`](../../examples/ai-infra/gke-cluster/cluster.tf), just wires it to the network:
 
 ```hcl
 module "gke" {
@@ -290,7 +290,7 @@ The node has no external IP (`kubectl get nodes -o wide` shows `<none>`), and `k
 | `e2-standard-4` system node | about $0.13 per hour on-demand |
 | Cloud NAT, network, firewall | close to nothing at this scale |
 
-Check current prices on the [GKE pricing](https://cloud.google.com/kubernetes-engine/pricing) and [VM pricing](https://cloud.google.com/compute/vm-instance-pricing) pages; the [Cost Guide](../appendix/cost-guide.md) has the whole guide's numbers in one place.
+Check current prices on the [GKE pricing](https://cloud.google.com/kubernetes-engine/pricing) and [VM pricing](https://cloud.google.com/compute/vm-instance-pricing) pages.
 
 ## Checkpoint
 

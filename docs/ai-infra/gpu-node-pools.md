@@ -106,7 +106,7 @@ Keeping the GPU pool in its own configuration also has a practical benefit: you 
 
 ## The GPU node pool
 
-The pool itself is a shared module, [`examples/ai-infra/modules/gpu-node-pool`](../../examples/ai-infra/modules/gpu-node-pool/), which the [capstone](../capstone/llm-platform.md) uses too. The root passes it the cluster it found:
+The pool itself is a module, [`examples/ai-infra/modules/gpu-node-pool`](../../examples/ai-infra/modules/gpu-node-pool/). The root passes it the cluster it found:
 
 ```hcl
 module "gpu_pool" {
@@ -285,7 +285,7 @@ kubectl delete pod gpu-test
 kubectl get nodes -w                 # the GPU node is removed after ~10 idle minutes
 ```
 
-If the Pod stays `Pending` with `FailedScaleUp` events, the usual causes are quota (`GPUS_ALL_REGIONS` or `PREEMPTIBLE_NVIDIA_L4_GPUS` is 0) or no Spot L4 capacity in any listed zone right now. [Troubleshooting](../appendix/troubleshooting.md) covers both.
+If the Pod stays `Pending` with `FailedScaleUp` events, the usual causes are quota (`GPUS_ALL_REGIONS` or `PREEMPTIBLE_NVIDIA_L4_GPUS` is 0) or no Spot L4 capacity in any listed zone right now.
 
 ## Cost
 
