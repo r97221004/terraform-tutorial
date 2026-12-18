@@ -177,13 +177,13 @@ Now ask the questions from [What Is Infrastructure as Code?](what-is-iac.md#the-
 
 ## Clean up
 
-Delete everything before the next chapter: it creates a network with the same names, and its apply fails if `demo-vpc` or `demo-nat` already exists. Delete in the reverse order of creation. A VPC can't be deleted while anything still uses it.
+Delete everything now. The next chapter writes the same network as Terraform code, with the same names: when you run that code later, its apply fails if `demo-vpc` or `demo-nat` still exists. Delete in the reverse order of creation. A VPC can't be deleted while anything still uses it.
 
 1. **Cloud NAT**: select `demo-nat`, click **Delete**.
 2. **Cloud Router** (search for **Cloud Routers**): select `demo-router`, click **Delete**.
 3. **VPC networks**: open `demo-vpc`, click **Delete VPC network**. Its subnets and subnet routes are deleted with it; if the Console refuses, delete the two subnets first from the **Subnets** tab.
 
-Keep the project: the next chapter builds the network again in it, with Terraform, and the rest of the guide uses it too.
+Keep the project: the rest of the guide uses it.
 
 ---
 

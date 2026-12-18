@@ -128,7 +128,7 @@ If it doesn't, follow [Setup](docs/getting-started/setup.md). The GCP setup come
 - [**What Is Infrastructure as Code?**](docs/iac-concepts/what-is-iac.md): defining infrastructure in files instead of clicks.
 - [**Benefits of Infrastructure as Code**](docs/iac-concepts/benefits-of-iac.md): what writing it down buys you.
 - [**Exercise: Creating Infrastructure Manually**](docs/iac-concepts/exercise-manual.md): build a small network by hand in the Console.
-- [**Exercise: Creating Infrastructure with Terraform**](docs/iac-concepts/exercise-terraform.md): build the same network from code, and compare.
+- [**Exercise: Creating Infrastructure with Terraform**](docs/iac-concepts/exercise-terraform.md): the same network as Terraform code, a first look, and how it compares.
 - [**Why Terraform?**](docs/iac-concepts/why-terraform.md): what sets Terraform apart from other IaC tools.
 - [**Terraform's Architecture**](docs/iac-concepts/terraform-architecture.md): core, providers, state, and how they talk.
 - [**Stages of Provisioning Infrastructure**](docs/iac-concepts/provisioning-stages.md): write, init, plan, apply, destroy, and what happens at each.
