@@ -198,17 +198,6 @@ If it doesn't, follow [Setup](docs/getting-started/setup.md). The GCP setup come
 - [**Security Scanning**](docs/team-workflow/security-scanning.md): Trivy and Checkov before apply.
 - [**CI/CD with GitHub Actions**](docs/team-workflow/ci-cd.md): keyless auth, plan on PR, apply on merge.
 
-
-## Checking the examples
-
-Every example is checked on each push by [`.github/workflows/ci.yml`](.github/workflows/ci.yml), with no cloud credentials: `terraform fmt`, `init -backend=false` and `validate` for every configuration and module, `terraform test` for the modules with tests, tflint with the google ruleset, actionlint for the workflows, and a link check for the docs. [Renovate](renovate.json) keeps provider, module, chart, action, and vLLM versions current. To run the same checks locally:
-
-```bash
-terraform fmt -check -recursive examples
-tflint --init && tflint --recursive --config "$PWD/.tflint.hcl" --chdir=examples
-python3 scripts/check-links.py README.md docs/*/*.md
-```
-
 ## License
 
 [MIT](LICENSE)
