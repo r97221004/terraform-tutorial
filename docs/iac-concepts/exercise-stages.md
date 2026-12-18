@@ -271,14 +271,14 @@ Compare it with the manual exercise: five screens and about twenty fields to bui
 
 Destroy was the right tool here, because the whole network was a throwaway. In a real project you'll rarely run it: you change, add, and remove individual resources with `apply`, and keep destroy for environments you mean to remove completely.
 
-That completes Part 2: what Infrastructure as Code is, what it buys you, why Terraform, and how it works inside, including your first real Terraform run. Part 3 turns to the language itself, starting with the block at the top of every configuration you've seen: [Providers & Version Pinning](../core-language/providers.md).
+That completes Part 2: what Infrastructure as Code is, what it buys you, why Terraform, and how it works inside, including your first real Terraform run. Part 3 takes Terraform's building blocks one at a time, starting with the language you've been reading: [Introduction to HCL](../building-blocks/intro-hcl.md).
 
 ## Best practices
 
 - **Authenticate with `gcloud auth application-default login`**, never with a key file in your code.
 - **Run `terraform init` first** in every new directory, and again after changing providers.
 - **Read the plan before you type `yes`**, and read destroy's plan twice.
-- **Don't commit `terraform.tfstate` or `.terraform/`**: this repository's `.gitignore` already excludes them. Part 4 moves state somewhere safer.
+- **Don't commit `terraform.tfstate` or `.terraform/`**: this repository's `.gitignore` already excludes them. Part 3 moves state somewhere safer: [a Cloud Storage bucket](../building-blocks/exercise-gcs-backend.md).
 
 ## Clean up
 
@@ -288,8 +288,8 @@ That completes Part 2: what Infrastructure as Code is, what it buys you, why Ter
 rm -rf .terraform terraform.tfstate terraform.tfstate.backup
 ```
 
-Keep the project and the credentials: Part 4 uses both.
+Keep the project and the credentials: Part 3 uses both.
 
 ---
 
-[← Stages of Provisioning Infrastructure](provisioning-stages.md) · [↑ Contents](../../README.md) · [Providers & Version Pinning →](../core-language/providers.md)
+[← Stages of Provisioning Infrastructure](provisioning-stages.md) · [↑ Contents](../../README.md) · [Introduction to HCL →](../building-blocks/intro-hcl.md)

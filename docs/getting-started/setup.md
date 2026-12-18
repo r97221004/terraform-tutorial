@@ -4,7 +4,7 @@
 
 ---
 
-Most of the first half of this guide runs on your own machine: [Part 1](core-workflow.md) and [Part 3](../core-language/providers.md) manage local files and generated values. The exceptions are the exercises in Part 2, which need a Google Cloud account: the [first](../iac-concepts/exercise-manual.md) builds a small network in the Console, and the [last](../iac-concepts/exercise-stages.md) installs the gcloud CLI and runs Terraform against Google Cloud. [Connecting to GCP](../state/google-provider.md), at the start of Part 4, then covers the setup in full: credentials, a sandbox project, a budget alert, and permissions.
+Most of the first half of this guide runs on your own machine: [Part 1](core-workflow.md) and [Part 4](../core-language/providers.md) manage local files and generated values. The exceptions are the exercises in Parts 2 and 3, which need a Google Cloud account. Part 2's [first exercise](../iac-concepts/exercise-manual.md) builds a small network in the Console, and its [last](../iac-concepts/exercise-stages.md) installs the gcloud CLI and runs Terraform against Google Cloud; Part 3's exercises keep using both. [Connecting to GCP](../state/google-provider.md), at the start of Part 5, then covers the setup in full: credentials, a sandbox project, a budget alert, and permissions.
 
 Commands assume Ubuntu, Debian, or WSL2. On macOS, follow the linked official instructions; everything after installation is the same.
 

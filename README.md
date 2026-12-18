@@ -20,9 +20,9 @@ Many Terraform tutorials stop at "create one VM". This one keeps going to the in
 
 Every concept comes with a runnable example under `examples/`. They all build toward one concrete outcome: **an LLM inference platform on GKE**: a custom VPC, a GKE cluster, a Spot GPU node pool that scales to zero, a GCS bucket for model weights, Workload Identity, and vLLM serving a small open model. Then you tear it all down and confirm the bill stops.
 
-> **No prior Terraform experience assumed.** If you're new to Terraform, read top to bottom. If you already know the basics, jump to the [Table of Contents](#table-of-contents). Kubernetes basics help in Part 8; see the companion [k8s-tutorial](https://github.com/r97221004/k8s-tutorial).
+> **No prior Terraform experience assumed.** If you're new to Terraform, read top to bottom. If you already know the basics, jump to the [Table of Contents](#table-of-contents). Kubernetes basics help in Part 9; see the companion [k8s-tutorial](https://github.com/r97221004/k8s-tutorial).
 
-**What you'll have built by the end of Part 8:**
+**What you'll have built by the end of Part 9:**
 
 ```mermaid
 ---
@@ -99,10 +99,10 @@ Every section is hands-on: you write some HCL, run `terraform plan`, read the di
 ## Prerequisites
 
 - A Linux, macOS, or WSL2 shell with basic command-line familiarity.
-- Terraform **1.11+**. [Setup](docs/getting-started/setup.md) installs it. That's all Parts 1 and 3 need: they run on your own machine.
-- From the [exercises in Part 2](docs/iac-concepts/exercise-manual.md) on, a **Google Cloud account with billing enabled**, and the **gcloud CLI**, which the [last exercise in Part 2](docs/iac-concepts/exercise-stages.md) has you install. Free trial credit covers Parts 4–7, but **free trial accounts can't use GPUs**: Part 8 needs a paid account (your remaining credit carries over) and GPU quota. [Connecting to GCP](docs/state/google-provider.md) walks you through all of it.
+- Terraform **1.11+**. [Setup](docs/getting-started/setup.md) installs it. That's all Parts 1 and 4 need: they run on your own machine.
+- From the [exercises in Part 2](docs/iac-concepts/exercise-manual.md) on, a **Google Cloud account with billing enabled**, and the **gcloud CLI**, which the [last exercise in Part 2](docs/iac-concepts/exercise-stages.md) has you install. Free trial credit covers every part except Part 9, but **free trial accounts can't use GPUs**: Part 9 needs a paid account (your remaining credit carries over) and GPU quota. [Connecting to GCP](docs/state/google-provider.md) walks you through all of it.
 
-> 💸 **About cost.** Parts 1–3 cost nothing or next to nothing: Parts 1 and 3 only create local files, and Part 2's exercises build a network with nothing running in it. Parts 4–7 use resources that are free or cost cents (GCS buckets, VPCs, service accounts, firewall rules). Part 8 runs **GKE and GPUs, which bill by the hour**. Every chapter ends with a cleanup step, and Part 2's first exercise starts by having you create a **budget alert** before any cloud resource. Use a dedicated sandbox project so that deleting the whole project is always your last-resort cleanup.
+> 💸 **About cost.** Parts 1 and 4 cost nothing: they only create local files. Parts 2 and 3 build a small network and a state bucket, with nothing running in them, for next to nothing. Parts 5–8 use resources that are free or cost cents (GCS buckets, VPCs, service accounts, firewall rules). Part 9 runs **GKE and GPUs, which bill by the hour**. Every chapter ends with a cleanup step, and Part 2's first exercise starts by having you create a **budget alert** before any cloud resource. Use a dedicated sandbox project so that deleting the whole project is always your last-resort cleanup.
 
 > 📋 **About the output shown.** Plans, errors, and test results in the docs come from real runs of Terraform 1.16 and google provider 8.7, against a sandbox project ID or local mock APIs, and of Terraform 1.17 for the local-only chapters and Part 2. Your project ID, project number, emails, lock IDs, and timestamps will differ; a few outputs that depend on running cloud resources (such as `kubectl get nodes`) are illustrative and say so where it matters.
 
@@ -134,7 +134,21 @@ If it doesn't, follow [Setup](docs/getting-started/setup.md). The GCP setup come
 - [**Stages of Provisioning Infrastructure**](docs/iac-concepts/provisioning-stages.md): plan, apply, and destroy: what goes in, what comes out, and what each one changes.
 - [**Exercise: Exploring Terraform Stages**](docs/iac-concepts/exercise-stages.md): run each stage yourself, and watch what it reads, changes, and records.
 
-**Part 3 — Core Language**
+**Part 3 — Terraform's Building Blocks**
+
+- [**Introduction to HCL**](docs/building-blocks/intro-hcl.md): the HashiCorp Configuration Language: blocks, arguments, and expressions.
+- [**Terraform Configuration**](docs/building-blocks/terraform-configuration.md): the terraform block, and how a configuration's files fit together.
+- [**Exercise: Our First Terraform Project**](docs/building-blocks/exercise-first-project.md): write a configuration from scratch and create its resources.
+- [**Exercise: Exploring the Most Common CLI Commands**](docs/building-blocks/exercise-cli.md): the Terraform commands you'll use every day, beyond plan and apply.
+- [**Terraform State**](docs/building-blocks/terraform-state.md): what the state file records, and why Terraform needs it.
+- [**Demo: Inspecting the State of Our Project**](docs/building-blocks/demo-inspecting-state.md): read a real state file, and the commands that show it.
+- [**Backends in Terraform**](docs/building-blocks/backends.md): where state is stored, and why a team stores it remotely.
+- [**Exercise: Setting Up a Remote GCS Backend**](docs/building-blocks/exercise-gcs-backend.md): move state into a Cloud Storage bucket, with locking.
+- [**Exercise: Partial Backend Configuration**](docs/building-blocks/exercise-partial-backend.md): keep environment-specific backend settings out of the code.
+- [**Terraform Providers**](docs/building-blocks/terraform-providers.md): configuring providers, and using more than one.
+- [**Exercise: Working with Providers**](docs/building-blocks/exercise-providers.md): provider versions, aliases, and several providers in one configuration.
+
+**Part 4 — Core Language**
 
 - [**Providers & Version Pinning**](docs/core-language/providers.md): what a provider is, version constraints, and the lock file.
 - [**Resources & Data Sources**](docs/core-language/resources-and-data-sources.md): manage vs. read.
@@ -142,20 +156,20 @@ If it doesn't, follow [Setup](docs/getting-started/setup.md). The GCP setup come
 - [**Expressions & Functions**](docs/core-language/expressions.md): `for`, conditionals, and `terraform console`.
 - [**Meta-Arguments**](docs/core-language/meta-arguments.md): `count`, `for_each`, `depends_on`, `lifecycle`, `-replace`, and provisioners.
 
-**Part 4 — GCP & State**
+**Part 5 — GCP & State**
 
 - [**Connecting to GCP**](docs/state/google-provider.md): credentials, roles, a sandbox project with a budget alert, and your first bucket.
 - [**State & Drift**](docs/state/state-basics.md): what state is and how to inspect it.
 - [**Remote Backend on GCS**](docs/state/remote-backend.md): shared state with locking.
 - [**Refactoring: moved, import, removed**](docs/state/refactoring.md): change addresses without destroying anything.
 
-**Part 5 — GCP Foundations**
+**Part 6 — GCP Foundations**
 
 - [**Projects & APIs**](docs/gcp-foundations/projects-and-apis.md): enabling services and labeling everything.
 - [**IAM & Service Accounts**](docs/gcp-foundations/iam.md): least privilege, and the authoritative-binding trap.
 - [**Secret Manager & Sensitive Values**](docs/gcp-foundations/secrets.md): secrets, and why state is sensitive.
 
-**Part 6 — GCP Services**
+**Part 7 — GCP Services**
 
 - [**Networking**](docs/gcp-services/networking.md): VPC, secondary ranges, Cloud NAT, and firewall rules.
 - [**Cloud Storage**](docs/gcp-services/cloud-storage.md): locations, storage classes, lifecycle rules, and `gcloud storage`.
@@ -164,13 +178,13 @@ If it doesn't, follow [Setup](docs/getting-started/setup.md). The GCP setup come
 - [**Cloud Functions**](docs/gcp-services/cloud-functions.md): deploy source code, redeploy on change, and run on file uploads.
 - [**BigQuery**](docs/gcp-services/bigquery.md): datasets, tables, and views as code, and the schema change that deletes rows.
 
-**Part 7 — Modules & Environments**
+**Part 8 — Modules & Environments**
 
 - [**Writing Modules**](docs/modules/writing-modules.md): reusable units with a clean interface.
 - [**Using Registry Modules**](docs/modules/registry-modules.md): `terraform-google-modules`, pinned and understood.
 - [**Environments**](docs/modules/environments.md): dev and prod without copy-paste drift.
 
-**Part 8 — Kubernetes & AI Infra on GCP**
+**Part 9 — Kubernetes & AI Infra on GCP**
 
 - [**GKE Cluster**](docs/ai-infra/gke-cluster.md): Autopilot vs. Standard, private clusters, and release channels.
 - [**GPU Node Pools**](docs/ai-infra/gpu-node-pools.md): taints, drivers, Spot, scale-to-zero, and quotas.
@@ -178,7 +192,7 @@ If it doesn't, follow [Setup](docs/getting-started/setup.md). The GCP setup come
 - [**Model Storage & Artifact Registry**](docs/ai-infra/model-storage.md): where weights and images live.
 - [**Kubernetes & Helm Providers**](docs/ai-infra/kubernetes-and-helm.md): deploy onto GKE, and the two-stage apply problem.
 
-**Part 9 — Team Workflow**
+**Part 10 — Team Workflow**
 
 - [**Testing & Code Quality**](docs/team-workflow/testing-and-quality.md): `fmt`, `validate`, tflint, and `terraform test`.
 - [**Security Scanning**](docs/team-workflow/security-scanning.md): Trivy and Checkov before apply.

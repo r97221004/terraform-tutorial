@@ -14,7 +14,7 @@ You need a **Google Cloud account with billing enabled**, and a project to work 
 2. Link it to your billing account if the Console asks.
 3. Set a **budget alert** under **Billing → Budgets & alerts**, before you create anything. It only warns you; it doesn't stop spending.
 
-[Connecting to GCP](../state/google-provider.md#3-prep-create-a-sandbox-project) in Part 4 does the same setup with the command line, and explains each step. If you create the project now, use it there too.
+[Connecting to GCP](../state/google-provider.md#3-prep-create-a-sandbox-project) in Part 5 does the same setup with the command line, and explains each step. If you create the project now, use it there too.
 
 > 💸 **Cost.** A VPC, subnets, and routes are free. Cloud NAT bills per VM that uses it and for the data it processes, so with no VMs this exercise costs next to nothing. Delete everything at the end anyway: see [Clean up](#clean-up).
 

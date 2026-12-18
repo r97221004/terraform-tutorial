@@ -8,7 +8,7 @@ Almost everything you create on GCP from here on runs inside a **VPC network**: 
 
 This chapter builds the network the rest of the guide uses: [Writing Modules](../modules/writing-modules.md) packages it, and [GKE Cluster](../ai-infra/gke-cluster.md) runs on it.
 
-Part 6 provisions GCP's core services, starting with this one. Every chapter in the part follows the same four steps for a new service:
+Part 7 provisions GCP's core services, starting with this one. Every chapter in the part follows the same four steps for a new service:
 
 1. **What it does**: the concepts and the choices you'll have to make.
 2. **The Console**: the form you'd fill in by hand, and which Terraform argument each field becomes.
@@ -22,7 +22,7 @@ cd examples/gcp-services/networking
 terraform init
 ```
 
-The example builds a custom VPC with one subnet in `us-central1`, Cloud NAT for outbound internet access, and firewall rules that allow only internal traffic and SSH through Google's IAP proxy. The subnet also carries two secondary ranges that GKE needs in Part 8.
+The example builds a custom VPC with one subnet in `us-central1`, Cloud NAT for outbound internet access, and firewall rules that allow only internal traffic and SSH through Google's IAP proxy. The subnet also carries two secondary ranges that GKE needs in Part 9.
 
 ## 1. What a VPC does
 
@@ -434,7 +434,7 @@ Never add a rule with `source_ranges = ["0.0.0.0/0"]` for SSH, RDP, or a model s
 
 ### Preparing for GKE: secondary ranges
 
-Everything so far is what any VM needs. The subnet's two `secondary_ip_range` blocks are for the GKE cluster in Part 8. A **VPC-native** GKE cluster uses **three** ranges, all from this subnet:
+Everything so far is what any VM needs. The subnet's two `secondary_ip_range` blocks are for the GKE cluster in Part 9. A **VPC-native** GKE cluster uses **three** ranges, all from this subnet:
 
 | Range | Used for | Size here | Fits |
 |---|---|---|---|
@@ -510,7 +510,7 @@ The Pod range is the one people make too small: a `/24` per node means a `/20` P
 
 The `/14` ends at `10.19.255.255`, and holds `2^18` addresses: enough for 1,024 nodes' `/24`s.
 
-- **The ranges are in the IP plan now**, even though nothing uses them until Part 8. Planning every range in the VPC up front is what keeps them from overlapping.
+- **The ranges are in the IP plan now**, even though nothing uses them until Part 9. Planning every range in the VPC up front is what keeps them from overlapping.
 - **The range names are the interface to GKE.** The cluster refers to `pods` and `services` by name, so they're also outputs.
 
 ## Apply it
@@ -562,7 +562,7 @@ gcloud compute firewall-rules list --filter="network:ml-vpc"
 terraform destroy
 ```
 
-Without VMs this costs next to nothing, but destroy it anyway: the Part 8 chapters create the network they need themselves, with the same names.
+Without VMs this costs next to nothing, but destroy it anyway: the Part 9 chapters create the network they need themselves, with the same names.
 
 ---
 

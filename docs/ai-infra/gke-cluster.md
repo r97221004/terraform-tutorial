@@ -4,9 +4,9 @@
 
 ---
 
-Part 8 builds the AI platform layer by layer, and this chapter lays the base: a **GKE cluster** in the private network from Part 6, with private nodes, Workload Identity, and a small CPU node pool for system workloads. The next chapter adds GPUs to it; the ones after give Pods access to model weights and deploy a model server.
+Part 9 builds the AI platform layer by layer, and this chapter lays the base: a **GKE cluster** in the private network from Part 7, with private nodes, Workload Identity, and a small CPU node pool for system workloads. The next chapter adds GPUs to it; the ones after give Pods access to model weights and deploy a model server.
 
-> 💸 **This chapter starts costing money.** A GKE cluster with one `e2-standard-4` node runs roughly **$0.10–0.25 an hour** depending on free-tier credits (see [Cost](#cost) below). Keep the cluster for the rest of Part 8, and run the [cleanup](#clean-up) when you stop for the day.
+> 💸 **This chapter starts costing money.** A GKE cluster with one `e2-standard-4` node runs roughly **$0.10–0.25 an hour** depending on free-tier credits (see [Cost](#cost) below). Keep the cluster for the rest of Part 9, and run the [cleanup](#clean-up) when you stop for the day.
 
 ## Before you start
 
