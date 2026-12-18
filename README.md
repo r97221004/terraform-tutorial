@@ -197,7 +197,3 @@ If it doesn't, follow [Setup](docs/getting-started/setup.md). The GCP setup come
 - [**Testing & Code Quality**](docs/team-workflow/testing-and-quality.md): `fmt`, `validate`, tflint, and `terraform test`.
 - [**Security Scanning**](docs/team-workflow/security-scanning.md): Trivy and Checkov before apply.
 - [**CI/CD with GitHub Actions**](docs/team-workflow/ci-cd.md): keyless auth, plan on PR, apply on merge.
-
-## License
-
-[MIT](LICENSE)
