@@ -139,7 +139,7 @@ If it doesn't, follow [Setup](docs/getting-started/setup.md). The GCP setup come
 - [**Introduction to HCL**](docs/building-blocks/intro-hcl.md): the HashiCorp Configuration Language: blocks, arguments, and expressions.
 - [**Terraform Configuration**](docs/building-blocks/terraform-configuration.md): the terraform block: required Terraform and provider versions, backend, and version constraints.
 - [**Exercise: Our First Terraform Project**](docs/building-blocks/exercise-first-project.md): write a configuration from scratch: two providers, a random suffix, and a bucket.
-- [**Exercise: Exploring the Most Common CLI Commands**](docs/building-blocks/exercise-cli.md): the Terraform commands you'll use every day, beyond plan and apply.
+- [**Exercise: Exploring the Most Common CLI Commands**](docs/building-blocks/exercise-cli.md): run the first project through init, fmt, validate, plan, apply, show, state list, output, and destroy.
 - [**Terraform State**](docs/building-blocks/terraform-state.md): what the state file records, and why Terraform needs it.
 - [**Demo: Inspecting the State of Our Project**](docs/building-blocks/demo-inspecting-state.md): read a real state file, and the commands that show it.
 - [**Backends in Terraform**](docs/building-blocks/backends.md): where state is stored, and why a team stores it remotely.
