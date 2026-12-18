@@ -163,7 +163,7 @@ flowchart LR
     class pub,priv,router,nat tgt
 ```
 
-Each arrow means "must exist first". Things with no arrow between them, like the two subnets and the router, Terraform creates at the same time. To delete, it walks the same graph backwards: the NAT first, the VPC last. That's the reverse order you followed by hand in the last chapter's clean up, worked out for you. [Anatomy of HCL](../getting-started/hcl-anatomy.md#references-create-the-dependency-graph) has more on how references become the graph.
+Each arrow means "must exist first". Things with no arrow between them, like the two subnets and the router, Terraform creates at the same time. To delete, it walks the same graph backwards: the NAT first, the VPC last. That's the reverse order you followed by hand in the last chapter's clean up, worked out for you. [HCL Syntax](../building-blocks/hcl-syntax.md#references-create-the-dependency-graph) has more on how references become the graph.
 
 ## Back to the three questions
 
@@ -177,7 +177,7 @@ The manual exercise ended with three questions. With the code, each has a short 
 
 ## Run it later
 
-[Exercise: Exploring Terraform Stages](exercise-stages.md), at the end of this part, runs this configuration for real: it sets up credentials, then plans, applies, and destroys the network. Until then, it's code to read.
+[Exercise: Exploring Terraform Stages](exercise-stages.md), at the end of this part, runs this configuration for real: with the credentials and project from [Setup](../getting-started/setup.md), it plans, applies, and destroys the network. Until then, it's code to read.
 
 ## Best practices
 

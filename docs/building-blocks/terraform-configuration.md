@@ -4,7 +4,7 @@
 
 ---
 
-[Introduction to HCL](intro-hcl.md) toured every kind of block. This chapter takes the first one in depth: the `terraform` block, which configures Terraform itself rather than anything in Google Cloud. Here's a full one, with a backend added to show where it goes:
+[Introduction to HCL](intro-hcl.md) toured every kind of block, and [HCL Syntax](hcl-syntax.md) showed how they're written. This chapter takes the first one in depth: the `terraform` block, which configures Terraform itself rather than anything in Google Cloud. Here's a full one, with a backend added to show where it goes:
 
 ```hcl
 terraform {
@@ -235,4 +235,4 @@ rm -rf .terraform
 
 ---
 
-[← Introduction to HCL](intro-hcl.md) · [↑ Contents](../../README.md) · [Exercise: Our First Terraform Project →](exercise-first-project.md)
+[← HCL Syntax](hcl-syntax.md) · [↑ Contents](../../README.md) · [Exercise: Our First Terraform Project →](exercise-first-project.md)

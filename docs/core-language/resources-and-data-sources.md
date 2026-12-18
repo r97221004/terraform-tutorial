@@ -96,7 +96,7 @@ resource "local_file" "manifest" {
 
 - **The resource type** (`local_file`) picks the kind of object and, through its prefix, the provider: `local_` means the `local` provider, as `google_` means `google`.
 - **The local name** (`manifest`) is how you refer to it in this configuration. Together they form the **address**, `local_file.manifest`, which is also its key in state. Renaming it is a refactor, covered in [Refactoring](../state/refactoring.md).
-- **The body** is arguments and nested blocks, exactly as in [Anatomy of HCL](../getting-started/hcl-anatomy.md). `jsonencode` turns a map into JSON text; [Expressions & Functions](expressions.md) covers it.
+- **The body** is arguments and nested blocks, exactly as in [HCL Syntax](../building-blocks/hcl-syntax.md). `jsonencode` turns a map into JSON text; [Expressions & Functions](expressions.md) covers it.
 
 ### Arguments in, attributes out
 
@@ -139,7 +139,7 @@ Anything you set, or that Terraform can work out before creating anything, is sh
 
 ### Reading the provider docs
 
-Every resource has a page on the Registry, for example [local_file](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/file) or, from Part 5 on, [google_storage_bucket](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket). You toured one in [Terraform's Architecture](../iac-concepts/terraform-architecture.md#tour-the-google-provider). You'll read dozens of these, and they all have the same layout:
+Every resource has a page on the Registry, for example [local_file](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/file) or, from Part 3's exercises, [google_storage_bucket](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket). You toured one in [Terraform's Architecture](../iac-concepts/terraform-architecture.md#tour-the-google-provider). You'll read dozens of these, and they all have the same layout:
 
 | Section | What it tells you |
 |---|---|

@@ -4,13 +4,11 @@
 
 ---
 
-Every Terraform configuration is written in **HCL**, the HashiCorp Configuration Language. You've read some already: the network in [Exercise: Creating Infrastructure with Terraform](../iac-concepts/exercise-terraform.md) used four kinds of block. This chapter shows all the main kinds side by side, so you can recognize each one when you see it. It's a tour, not a deep dive: every block here is covered in a later chapter, and each section links to it.
-
-[Anatomy of HCL](../getting-started/hcl-anatomy.md) in Part 1 covered the syntax itself, blocks, arguments, and expressions. Here the question is different: what are the blocks **for**?
+Every Terraform configuration is written in **HCL**, the HashiCorp Configuration Language. You've read some already: the network in [Exercise: Creating Infrastructure with Terraform](../iac-concepts/exercise-terraform.md) used four kinds of block. This chapter shows all the main kinds side by side, and what each one is **for**, so you can recognize it when you see it. It's a tour, not a deep dive: every block here is covered in a later chapter, and each section links to it. How blocks are written, with arguments, nested blocks, and expressions, is the next chapter, [HCL Syntax](hcl-syntax.md).
 
 ## One file, or many
 
-Terraform files end in `.tf`. The name before it doesn't matter: `main.tf`, `network.tf`, or `hcl.tf` all work the same way. Terraform reads every `.tf` file in the directory together, as one configuration, in no particular order. Teams split blocks into files by convention, which [Files and directories](../getting-started/hcl-anatomy.md#files-and-directories) describes.
+Terraform files end in `.tf`. The name before it doesn't matter: `main.tf`, `network.tf`, or `hcl.tf` all work the same way. Terraform reads every `.tf` file in the directory together, as one configuration, in no particular order. Teams split blocks into files by convention: [Exercise: Our First Terraform Project](exercise-first-project.md#before-you-start) uses the usual layout.
 
 The examples below all fit in one file, and they're in one: [`examples/building-blocks/intro-hcl/main.tf`](../../examples/building-blocks/intro-hcl/main.tf). Here's how its blocks connect:
 
@@ -253,4 +251,4 @@ Then try breaking it, and run `terraform validate` again each time: paste a seco
 
 ---
 
-[← Exercise: Exploring Terraform Stages](../iac-concepts/exercise-stages.md) · [↑ Contents](../../README.md) · [Terraform Configuration →](terraform-configuration.md)
+[← Exercise: Exploring Terraform Stages](../iac-concepts/exercise-stages.md) · [↑ Contents](../../README.md) · [HCL Syntax →](hcl-syntax.md)

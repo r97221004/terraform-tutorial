@@ -157,4 +157,4 @@ There's a lot happening behind "the tool works out the steps": how Terraform kno
 
 ---
 
-[← Anatomy of HCL](../getting-started/hcl-anatomy.md) · [↑ Contents](../../README.md) · [Benefits of Infrastructure as Code →](benefits-of-iac.md)
+[← Setup](../getting-started/setup.md) · [↑ Contents](../../README.md) · [Benefits of Infrastructure as Code →](benefits-of-iac.md)

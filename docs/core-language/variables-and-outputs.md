@@ -452,7 +452,7 @@ $ terraform output -json labels
 {"cost-center":"research","environment":"dev","managed-by":"terraform","team":"ml-platform"}
 ```
 
-Use `-raw` for single strings in shell commands, as you did with `cat "$(terraform output -raw readme_path)"` in [Anatomy of HCL](../getting-started/hcl-anatomy.md). Use `-json` for anything structured. Outputs are read from **state**, so they only exist after an `apply`, and reading them never touches the real resources.
+Use `-raw` for single strings in shell commands, as you did with `cat "$(terraform output -raw readme_path)"` in [HCL Syntax](../building-blocks/hcl-syntax.md). Use `-json` for anything structured. Outputs are read from **state**, so they only exist after an `apply`, and reading them never touches the real resources.
 
 **What makes a good output:** values someone downstream needs (names, paths, URLs, IDs, service account emails), each with a `description`. Don't output whole resources "just in case". Every output is a promise to its readers, and removing one later can break them.
 

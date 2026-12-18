@@ -12,23 +12,7 @@ All the output below comes from a real run against a sandbox project, `tf-tutori
 
 ## Before you start
 
-Terraform needs to act as you on Google Cloud. This takes three things, once:
-
-1. **The gcloud CLI.** Install it with the steps in [Connecting to GCP](../state/google-provider.md#1-install-the-gcloud-cli).
-2. **Credentials for Terraform.** Sign in twice: once for gcloud, once for the credentials Terraform reads, called **Application Default Credentials** (ADC). Each command opens a browser.
-
-   ```bash
-   gcloud auth login                       # for the gcloud CLI
-   gcloud auth application-default login   # for Terraform
-   ```
-
-   No keys or passwords go in your code. [Credential: who Terraform acts as](../state/google-provider.md#2-credential-who-terraform-acts-as) explains why there are two.
-3. **Your project.** Use the one from the manual exercise, and tell both tools about it:
-
-   ```bash
-   export TF_VAR_project_id="YOUR_PROJECT_ID"   # read by the configuration's project_id variable
-   gcloud config set project "$TF_VAR_project_id"
-   ```
+You need everything from [Setup](../getting-started/setup.md): the gcloud CLI, both sign-ins, and your project in `TF_VAR_project_id`, which the configuration's `project_id` variable reads. Check them with Setup's [Verify](../getting-started/setup.md#verify) step.
 
 Two more checks. The **Compute Engine API** must be on: the manual exercise turned it on, and if you skipped that exercise, turn it on now. It takes a minute, and running it again does no harm:
 

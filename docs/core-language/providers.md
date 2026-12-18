@@ -207,7 +207,7 @@ provider "google" {
 
 A configurable provider can also set **provider-wide defaults**, such as the google provider's `default_labels`, which apply to every resource the provider creates.
 
-You'll configure the google provider in [Connecting to GCP](../state/google-provider.md), the first chapter that creates real cloud resources.
+The google provider's `provider` block, with `project` and `region`, appeared in [Exercise: Our First Terraform Project](../building-blocks/exercise-first-project.md#step-2-configure-the-google-provider).
 
 ## Apply it
 

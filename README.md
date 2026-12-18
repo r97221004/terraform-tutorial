@@ -99,27 +99,20 @@ Every section is hands-on: you write some HCL, run `terraform plan`, read the di
 ## Prerequisites
 
 - A Linux, macOS, or WSL2 shell with basic command-line familiarity.
-- Terraform **1.11+**. [Setup](docs/getting-started/setup.md) installs it. That's all Parts 1 and 4 need: they run on your own machine.
-- From the [exercises in Part 2](docs/iac-concepts/exercise-manual.md) on, a **Google Cloud account with billing enabled**, and the **gcloud CLI**, which the [last exercise in Part 2](docs/iac-concepts/exercise-stages.md) has you install. Free trial credit covers every part except Part 9, but **free trial accounts can't use GPUs**: Part 9 needs a paid account (your remaining credit carries over) and GPU quota. [Connecting to GCP](docs/state/google-provider.md) walks you through all of it.
+- A **Google Cloud account with billing enabled**. Free trial credit covers every part except Part 9, but **free trial accounts can't use GPUs**: Part 9 needs a paid account (your remaining credit carries over) and GPU quota.
+- Terraform **1.11+** and the **gcloud CLI**. [Setup](docs/getting-started/setup.md), in Part 1, installs both, signs you in, and creates a sandbox project with a budget alert.
 
-> 💸 **About cost.** Parts 1 and 4 cost nothing: they only create local files. Parts 2 and 3 build a small network and a state bucket, with nothing running in them, for next to nothing. Parts 5–8 use resources that are free or cost cents (GCS buckets, VPCs, service accounts, firewall rules). Part 9 runs **GKE and GPUs, which bill by the hour**. Every chapter ends with a cleanup step, and Part 2's first exercise starts by having you create a **budget alert** before any cloud resource. Use a dedicated sandbox project so that deleting the whole project is always your last-resort cleanup.
+> 💸 **About cost.** Parts 1 and 4 cost nothing: Part 1 creates only a project and a budget, and Part 4 only local files. Parts 2 and 3 build a small network and a state bucket, with nothing running in them, for next to nothing. Parts 5–8 use resources that are free or cost cents (GCS buckets, VPCs, service accounts, firewall rules). Part 9 runs **GKE and GPUs, which bill by the hour**. Every chapter ends with a cleanup step, and [Setup](docs/getting-started/setup.md) has you create a **budget alert** before any cloud resource. Use a dedicated sandbox project so that deleting the whole project is always your last-resort cleanup.
 
 > 📋 **About the output shown.** Plans, errors, and test results in the docs come from real runs of Terraform 1.16 and google provider 8.7, against a sandbox project ID or local mock APIs, and of Terraform 1.17 for the local-only chapters and Part 2. Your project ID, project number, emails, lock IDs, and timestamps will differ; a few outputs that depend on running cloud resources (such as `kubectl get nodes`) are illustrative and say so where it matters.
 
-Before starting, check that Terraform works:
-
-```bash
-terraform version                          # Terraform v1.11 or newer
-```
-
-If it doesn't, follow [Setup](docs/getting-started/setup.md). The GCP setup comes later, in [Connecting to GCP](docs/state/google-provider.md).
+Start with [Setup](docs/getting-started/setup.md). If you already have Terraform, the gcloud CLI, and a sandbox project, check its [Verify](docs/getting-started/setup.md#verify) step and skip ahead.
 
 ## Table of Contents
 
 **Part 1 — Getting Started**
 
-- [**Setup**](docs/getting-started/setup.md): install Terraform; the Google Cloud tools come later.
-- [**Anatomy of HCL**](docs/getting-started/hcl-anatomy.md): blocks, arguments, and expressions.
+- [**Setup**](docs/getting-started/setup.md): install Terraform and the gcloud CLI, sign in, and create a sandbox project with a budget alert.
 
 **Part 2 — Infrastructure as Code Concepts**
 
@@ -134,7 +127,8 @@ If it doesn't, follow [Setup](docs/getting-started/setup.md). The GCP setup come
 
 **Part 3 — Terraform's Building Blocks**
 
-- [**Introduction to HCL**](docs/building-blocks/intro-hcl.md): the HashiCorp Configuration Language: blocks, arguments, and expressions.
+- [**Introduction to HCL**](docs/building-blocks/intro-hcl.md): the kinds of block a configuration is made of, and what each one is for.
+- [**HCL Syntax**](docs/building-blocks/hcl-syntax.md): how HCL is written: arguments, nested blocks, expressions, templates, types, and comments.
 - [**Terraform Configuration**](docs/building-blocks/terraform-configuration.md): the terraform block: required Terraform and provider versions, backend, and version constraints.
 - [**Exercise: Our First Terraform Project**](docs/building-blocks/exercise-first-project.md): write a configuration from scratch: two providers, a random suffix, and a bucket.
 - [**Exercise: Exploring the Most Common CLI Commands**](docs/building-blocks/exercise-cli.md): run the first project through init, fmt, validate, plan, apply, show, state list, output, and destroy, and read updates and replacements in a plan.
@@ -154,9 +148,8 @@ If it doesn't, follow [Setup](docs/getting-started/setup.md). The GCP setup come
 - [**Expressions & Functions**](docs/core-language/expressions.md): `for`, conditionals, and `terraform console`.
 - [**Meta-Arguments**](docs/core-language/meta-arguments.md): `count`, `for_each`, `depends_on`, `lifecycle`, `-replace`, and provisioners.
 
-**Part 5 — GCP & State**
+**Part 5 — State**
 
-- [**Connecting to GCP**](docs/state/google-provider.md): credentials, roles, a sandbox project with a budget alert, and your first bucket.
 - [**State & Drift**](docs/state/state-basics.md): what state is and how to inspect it.
 - [**Remote Backend on GCS**](docs/state/remote-backend.md): shared state with locking.
 - [**Refactoring: moved, import, removed**](docs/state/refactoring.md): change addresses without destroying anything.

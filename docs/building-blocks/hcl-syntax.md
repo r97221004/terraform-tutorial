@@ -1,22 +1,22 @@
-# Anatomy of HCL
+# HCL Syntax
 
-> Blocks, arguments, and expressions, once and for all.
+> How HCL is written: blocks, arguments, nested blocks, expressions, templates, types, and comments.
 
 ---
 
-Terraform configurations are written in **HCL** (HashiCorp Configuration Language). It looks a bit like JSON, with less punctuation and with expressions built in. The good news: the whole language rests on **three building blocks**. Once you can name each part of a file, any Terraform code you open, from a one-file lab to a thousand-line production module, reads the same way.
+[Introduction to HCL](intro-hcl.md) showed what each kind of block is **for**. This chapter is about how they're **written**. HCL looks a bit like JSON, with less punctuation and with expressions built in, and the whole language rests on **three building blocks**. Once you can name each part of a file, any Terraform code you open, from a one-file lab to a thousand-line production module, reads the same way.
 
 ## Before you start
 
-This chapter uses only local resources, so it needs no cloud account: a generated name and a file that refers to it, split into the conventional files:
+This chapter uses only local resources, so it needs no cloud account: a generated name and a file that refers to it, split into the conventional files.
 
 ```bash
-cd examples/getting-started/hcl-anatomy
+cd examples/building-blocks/hcl-syntax
 terraform init
 ```
 
 ```
-hcl-anatomy/
+hcl-syntax/
 ├── versions.tf    # terraform { } block: Terraform and provider versions
 ├── variables.tf   # inputs
 ├── main.tf        # locals and resources
@@ -83,18 +83,7 @@ A **block** is a container with a **type**, zero or more **labels**, and a **bod
 | Label 2 | `"server"` | for a resource: your local name for it |
 | Body | `{ ... }` | the arguments and nested blocks |
 
-The block type decides how many labels it takes. `resource` takes two, `variable` and `output` take one, and `terraform` and `locals` take none. You'll meet these block types in almost every configuration:
-
-| Block | Labels | What it's for | Covered in |
-|---|---|---|---|
-| `terraform` | none | Terraform version, providers, backend | [Providers](../core-language/providers.md) |
-| `provider` | provider name | Configure a provider, such as the GCP project and region. `local` and `random` need none | [Providers](../core-language/providers.md) |
-| `resource` | type, name | Something Terraform **creates and manages** | [Resources & Data Sources](../core-language/resources-and-data-sources.md) |
-| `data` | type, name | Something Terraform only **reads** | [Resources & Data Sources](../core-language/resources-and-data-sources.md) |
-| `variable` | name | An input | [Variables, Locals & Outputs](../core-language/variables-and-outputs.md) |
-| `locals` | none | Named values computed inside the configuration | [Variables, Locals & Outputs](../core-language/variables-and-outputs.md) |
-| `output` | name | A value exposed to the caller | [Variables, Locals & Outputs](../core-language/variables-and-outputs.md) |
-| `module` | name | Call another directory of Terraform code | [Writing Modules](../modules/writing-modules.md) |
+The block type decides how many labels it takes: `resource` and `data` take two, `variable`, `output`, `provider`, and `module` take one, and `terraform` and `locals` take none. [Introduction to HCL](intro-hcl.md) shows what each one is for.
 
 Labels are always plain quoted strings. You can't compute them with expressions.
 
@@ -159,15 +148,7 @@ Part 4 goes deep on [functions, `for` expressions, and conditionals](../core-lan
 
 ### References: how one thing points at another
 
-Every value in a configuration has an address you can refer to:
-
-| To refer to | Write | Example |
-|---|---|---|
-| An input variable | `var.<name>` | `var.environment` |
-| A local value | `local.<name>` | `local.name_prefix` (block is `locals`, reference is `local`) |
-| A resource attribute | `<type>.<name>.<attribute>` | `random_pet.server.id` |
-| A data source attribute | `data.<type>.<name>.<attribute>` | `data.local_file.settings.content` |
-| A module output | `module.<name>.<output>` | `module.network.subnet_id` |
+Every value in a configuration has an address you can refer to, with a prefix for each kind of block: `var.environment`, `local.name_prefix`, `random_pet.server.id`, `data.local_file.settings.content`, `module.network.subnet_id`. [Introduction to HCL](intro-hcl.md#how-blocks-refer-to-each-other) lists them all.
 
 ### References create the dependency graph
 
@@ -185,30 +166,6 @@ resource "local_file" "readme" {
 ```
 
 That one reference does two jobs. It supplies the value, and it tells Terraform that **the file depends on the name**. Terraform builds a graph from every reference in the configuration:
-
-```mermaid
----
-config:
-  look: handDrawn
-  theme: default
-  themeVariables:
-    fontFamily: '"Comic Sans MS", "Comic Sans", "Segoe Print", "Bradley Hand", cursive'
-    lineColor: '#64748B'
-    edgeLabelBackground: '#475569'
-  themeCSS: |
-    .edgeLabel, .edgeLabel p, .edgeLabel span { color: #FFFFFF !important; }
----
-flowchart LR
-    pet["🐾 random_pet.server"]
-    obj["📄 local_file.readme"]
-
-    pet ==>|"created before<br/>destroyed after"| obj
-
-    classDef eng fill:#7B42BC,stroke:#4C1D95,stroke-width:3px,color:#FFFFFF
-    classDef tgt fill:#0F172A,stroke:#16A34A,stroke-width:2px,color:#FFFFFF
-    class pet eng
-    class obj tgt
-```
 
 - On `apply`, the name is generated first, because the file's content needs it.
 - On `destroy`, the order reverses: the file goes first, then the name.
@@ -281,22 +238,6 @@ Two details trip people up:
 /* A multi-line comment,
    handy for temporarily disabling a block. */
 ```
-
-## Files and directories
-
-- Terraform reads **every `.tf` file in the current directory** and merges them into one configuration. It doesn't look in subdirectories.
-- **File names mean nothing to Terraform.** `versions.tf`, `variables.tf`, `main.tf`, and `outputs.tf` are a team convention that makes code easy to navigate. Everything would work the same in one file.
-- A directory of `.tf` files is a **module**. The one you run `terraform` in is the **root module**. That's why you `cd` into an example before running it.
-
-The conventional layout:
-
-| File | Holds |
-|---|---|
-| `versions.tf` | the `terraform { }` block: `required_version`, `required_providers`, `backend` |
-| `providers.tf` | `provider` blocks. This example has none, because `local` and `random` need no configuration |
-| `variables.tf` | `variable` blocks |
-| `main.tf` | `locals`, `resource`, and `data` blocks. Split by topic (`network.tf`, `gke.tf`) as it grows |
-| `outputs.tf` | `output` blocks |
 
 ## Try it: `terraform console`
 
@@ -382,7 +323,7 @@ The heredoc's indentation was stripped, and both `${ }` templates were filled in
 ## Best practices
 
 - **Run `terraform fmt` before every commit.** It ends all arguments about alignment and indentation.
-- **Use the conventional file layout**, then split `main.tf` by topic once it grows past a screen or two.
+- **Use the conventional file layout** (`versions.tf`, `variables.tf`, `main.tf`, `outputs.tf`), then split `main.tf` by topic once it grows past a screen or two.
 - **Name resources for their role, not their type.** Write `local_file.readme`, not `local_file.file`; the type is already in the address.
 - **Use snake_case for local names** (`model_weights`, not `modelWeights` or `model-weights`).
 - **Let references express order.** Reach for `depends_on` only when there's no attribute to refer to.
@@ -396,8 +337,8 @@ terraform destroy
 
 Watch the order in the output: the file is destroyed before the name, which is the dependency graph running in reverse.
 
-That completes Part 1: you can install Terraform and read HCL. Part 2 steps back to look at Infrastructure as Code itself, why it exists and how Terraform works inside, starting with [What Is Infrastructure as Code?](../iac-concepts/what-is-iac.md).
+You can now read any HCL you open. Next, [Terraform Configuration](terraform-configuration.md) looks closely at the first block of most configurations: `terraform`.
 
 ---
 
-[← Setup](setup.md) · [↑ Contents](../../README.md) · [What Is Infrastructure as Code? →](../iac-concepts/what-is-iac.md)
+[← Introduction to HCL](intro-hcl.md) · [↑ Contents](../../README.md) · [Terraform Configuration →](terraform-configuration.md)

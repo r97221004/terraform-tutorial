@@ -117,7 +117,7 @@ resource "google_storage_bucket" "example_bucket" {
 }
 ```
 
-- **`name`** is a string template. `${ … }` inserts the value of an expression into the string, here the suffix's `hex`, so the name ends up like `example-bucket-` followed by 12 hexadecimal characters. [String templates](../getting-started/hcl-anatomy.md#string-templates-and-heredocs) in Part 1 covers the syntax.
+- **`name`** is a string template. `${ … }` inserts the value of an expression into the string, here the suffix's `hex`, so the name ends up like `example-bucket-` followed by 12 hexadecimal characters. [String templates](hcl-syntax.md#string-templates-and-heredocs) covers the syntax.
 - **`location`** says where the bucket's data is stored. Every bucket needs one, and changing the provider's `region` doesn't change it.
 - **`uniform_bucket_level_access`** controls access with IAM alone, rather than also with per-object permissions. It's the recommended setting, and many organizations require it.
 

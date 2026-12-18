@@ -4,7 +4,7 @@
 
 ---
 
-**Cloud Storage (GCS)** is GCP's object storage: files of any size and type, such as images, videos, CSV exports, backups, and model weights, stored in **buckets** and read over HTTPS. You've already used it twice, for your [first resource](../state/google-provider.md#6-your-first-resource-a-gcs-bucket) and for [Terraform state](../state/remote-backend.md). This chapter covers the service itself: the choices every bucket makes, how to make data cheaper as it ages, and where Terraform's job ends and `gcloud storage` takes over.
+**Cloud Storage (GCS)** is GCP's object storage: files of any size and type, such as images, videos, CSV exports, backups, and model weights, stored in **buckets** and read over HTTPS. You've already used it twice, for [your first project's bucket](../building-blocks/exercise-first-project.md) and for [Terraform state](../state/remote-backend.md). This chapter covers the service itself: the choices every bucket makes, how to make data cheaper as it ages, and where Terraform's job ends and `gcloud storage` takes over.
 
 Like [Networking](networking.md), the chapter goes in four steps: what the service does, the Console form, the minimal resource, and the real configuration.
 
@@ -15,7 +15,7 @@ cd examples/gcp-services/cloud-storage
 terraform init
 ```
 
-The example builds a bucket for raw data that moves to cheaper storage as it ages, versions every overwrite, and holds two small files written by Terraform. You'll add the data yourself with `gcloud storage`. It needs `TF_VAR_project_id` and `TF_VAR_region` from [Connecting to GCP](../state/google-provider.md#6-your-first-resource-a-gcs-bucket), and no extra APIs: new projects start with Cloud Storage enabled.
+The example builds a bucket for raw data that moves to cheaper storage as it ages, versions every overwrite, and holds two small files written by Terraform. You'll add the data yourself with `gcloud storage`. It needs `TF_VAR_project_id` and `TF_VAR_region` from [Setup](../getting-started/setup.md#7-save-your-settings), and no extra APIs: new projects start with Cloud Storage enabled.
 
 ## 1. What Cloud Storage does
 
@@ -129,7 +129,7 @@ resource "google_storage_bucket" "data" {
 }
 ```
 
-That works, and it's what [Connecting to GCP](../state/google-provider.md#6-your-first-resource-a-gcs-bucket) created. But the defaults from the table above are rarely what you want:
+That works, and [Exercise: Our First Terraform Project](../building-blocks/exercise-first-project.md) added only `uniform_bucket_level_access` to it. But the defaults from the table above are rarely what you want:
 
 - **Fine-grained access** means every object can carry its own ACL, so who can read an object depends on how it was uploaded, not just on the bucket's IAM.
 - **Public access prevention** only applies if your project or organization enforces it. On a sandbox project, nothing stops someone from making an object public.

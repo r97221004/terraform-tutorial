@@ -589,8 +589,8 @@ terraform plan -var 'models=["llama-3-1-8b","qwen2-5-7b","mixtral-8x7b"]'   # on
 terraform destroy
 ```
 
-That's the end of Part 4. You can now read and write any Terraform configuration, and every configuration in this part ran on your own disk. Part 5 goes back to GCP and sets it up in full, starting with [Connecting to GCP](../state/google-provider.md), and then turns to the file that makes it all work: state.
+That's the end of Part 4. You can now read and write any Terraform configuration, and every configuration in this part ran on your own disk. Part 5 goes back to GCP, and to the file that makes it all work: state, starting with [State & Drift](../state/state-basics.md).
 
 ---
 
-[← Expressions & Functions](expressions.md) · [↑ Contents](../../README.md) · [Connecting to GCP →](../state/google-provider.md)
+[← Expressions & Functions](expressions.md) · [↑ Contents](../../README.md) · [State & Drift →](../state/state-basics.md)
