@@ -383,21 +383,6 @@ random_pet.dataset
 
 Data sources are stored in state too, but only as a cache of the last read. Removing a `data` block never deletes anything. `terraform state show local_file.manifest` prints every attribute of the managed file, including the computed checksums.
 
-## Checkpoint
-
-1. Choose among a resource, data source, input variable, or import: create a manifest file; read a settings file another team maintains; receive a team name from the caller; start managing a bucket someone created by hand.
-2. Why can adding `depends_on` to a data source make its value unknown during planning?
-3. A configuration creates a file and then reads the same file back with a data source. What should it do instead?
-
-<details>
-<summary>Answer</summary>
-
-1. Resource; data source; input variable; import plus a matching resource block.
-2. Terraform must wait for the dependency to change before performing the read, so it can defer the data source until apply and show dependent values as unknown in the plan.
-3. Refer directly to the managed resource's attributes, such as `local_file.manifest.content`. Reading back an object the same configuration owns adds an unnecessary read and defers values to apply.
-
-</details>
-
 ## Best practices
 
 - **One owner per object.** Each real object is a `resource` in exactly one configuration; everywhere else it's a `data` source or a variable.

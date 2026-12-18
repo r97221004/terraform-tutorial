@@ -484,23 +484,6 @@ terraform plan
 
 The plan shows `google_storage_bucket_object.pipeline_config` must be replaced: the stored hash no longer matches the code. `terraform apply` puts the configured content back. The CSV files under `raw/` don't appear in any plan, because Terraform never managed them. That's the line between the two tools.
 
-## Checkpoint
-
-1. You change `location` from `us-central1` to `US` on a bucket full of data. What does the plan show, and what happens to the data on `apply`?
-2. You set `storage_class = "NEARLINE"` on an existing bucket. Which objects change class?
-3. A teammate shortens the chain: objects go to Archive at day 30 and are deleted at day 180. Which step costs extra, and why?
-4. A pipeline writes ten thousand CSVs a day into the bucket. Should each be a `google_storage_bucket_object`?
-
-<details>
-<summary>Answer</summary>
-
-1. A replacement: `location` can't be changed in place, so Terraform plans to destroy the bucket and create a new one. With `force_destroy = true`, `apply` deletes every object with the old bucket. Without it, the destroy fails because the bucket isn't empty, which is why production buckets don't set it. To move data, create the new bucket alongside, copy with `gcloud storage cp` or Storage Transfer Service, then retire the old one.
-2. None. `storage_class` is the default for new uploads only. Existing objects keep their class until a lifecycle rule or a rewrite changes it.
-3. The delete. Moving to Archive by a lifecycle rule is free, but Archive's minimum is 365 days, counted from the object's creation. Deleting at day 180 bills the remaining 185 days of Archive storage. Either keep the objects for a year, or stop at a class whose minimum fits: Coldline's 90 days does.
-4. No. Each would sit in state and be hashed on every plan, and Terraform would try to manage data it doesn't own. Terraform creates the bucket, the lifecycle rules, and the pipeline's IAM grant (`roles/storage.objectCreator`); the pipeline writes the files.
-
-</details>
-
 ## Best practices
 
 - **One region, the same as the compute that reads the data.** Use dual- or multi-region only for a reason you can name.

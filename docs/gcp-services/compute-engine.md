@@ -561,23 +561,6 @@ $(terraform output -raw ssh_command) --command='cat /mnt/data/note.txt; ls ~/not
 
 The third way, `~` on an attribute that GCP can change live, like `labels`, needs neither a stop nor a replacement. Reading the plan for `~`, `~` with a stop, and `-/+` before every `apply` is the habit that keeps a VM change from becoming an outage.
 
-## Checkpoint
-
-1. You create a VM in the Console without touching the network settings, then write the same VM in Terraform without `access_config`. What's different about the two?
-2. The VM's service account has no IAM roles, but its scope is `cloud-platform`, "full access". Can a program on the VM read a bucket?
-3. You change `metadata_startup_script`. What happens to files written on the VM's disk since it was created?
-4. `apply` fails with an error asking you to set `allow_stopping_for_update`. What were you changing, and what does setting it allow?
-
-<details>
-<summary>Answer</summary>
-
-1. The Console VM has an ephemeral external IP, because that's the Console's default. The Terraform VM has none, because Terraform only creates what you write. It's reachable only from inside its network, and on the `default` network it can't reach the internet either.
-2. No. Scopes only limit what IAM allows; they never grant anything. With no roles, the account can't read the bucket. Grant `roles/storage.objectViewer` on that bucket to it.
-3. They're gone. Changing `metadata_startup_script` replaces the VM, which creates a new boot disk from the image. Keep data you care about off the boot disk: on a separate disk like `web-1-data`, in Cloud Storage, or in a database.
-4. A property that can only change while the VM is stopped, such as `machine_type`. Setting it lets Terraform stop the VM, apply the change, and start it again, with a short downtime instead of a replacement.
-
-</details>
-
 ## Best practices
 
 - **One service account per VM role**, with only the IAM roles it needs; never the Compute Engine default service account. Leave scopes at `cloud-platform` and manage access with IAM.

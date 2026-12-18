@@ -469,21 +469,6 @@ Changes to Outputs:
 
 Both config files get new content, the bundle gains a Mixtral file and a `NOTES.txt`, and `total_gpus` goes from 2 to 5. One list changed, and everything computed from it followed. (Here every change is a replacement, because files can't be edited in place. On GCP, most of the same changes would be in-place updates.)
 
-## Checkpoint
-
-1. You have a map of models but only want entries whose `enabled` field is true. Which HCL construct expresses both transformation and filtering?
-2. When should you use `templatefile` instead of building a long YAML or startup-script string with interpolation?
-3. Choose the safer function: test whether an expression is valid without failing; provide a fallback when evaluation fails; select the first non-null/non-empty value.
-
-<details>
-<summary>Answer</summary>
-
-1. A `for` expression with an `if` clause, for example `{ for k, v in var.models : k => v if v.enabled }`.
-2. Use `templatefile` when the document is large enough to deserve its own syntax highlighting and review. Pass a small, explicit variables map and let `yamlencode` or `jsonencode` handle structured data where possible.
-3. `can`; `try`; `coalesce` (or `coalescelist` for lists).
-
-</details>
-
 ## Best practices
 
 - **Name intermediate results in `locals`.** `local.enabled_models` and `local.is_prod` make the resources that use them read like sentences.

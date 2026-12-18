@@ -53,19 +53,6 @@ terraform version   # v1.11+
 
 If that prints a version, you're ready for [Core Workflow](core-workflow.md). The first `terraform init` there downloads the providers it needs, so you also need internet access.
 
-## Checkpoint
-
-1. Why install Terraform from HashiCorp's apt repository instead of downloading a binary by hand?
-2. An example declares `required_version = ">= 1.11"`, and you have Terraform 1.9. What happens when you run it?
-
-<details>
-<summary>Answer</summary>
-
-1. The packages are signature-checked against HashiCorp's GPG key, and `apt upgrade` keeps Terraform current along with the rest of your system.
-2. Terraform stops immediately with an error naming the required version, before reading state or planning anything. Upgrade Terraform and run it again.
-
-</details>
-
 ## Best practices
 
 - **Install from the official repository** (or Homebrew on macOS), not from a copied binary.

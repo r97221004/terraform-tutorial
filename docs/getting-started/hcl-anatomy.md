@@ -379,21 +379,6 @@ Environment: DEV
 
 The heredoc's indentation was stripped, and both `${ }` templates were filled in.
 
-## Checkpoint
-
-1. In `server = random_pet.server.id`, identify the argument, the resource reference, and the attribute being read.
-2. If resource B refers to an attribute of resource A, do you normally need `depends_on`? Predict the apply order.
-3. Misspell `var.environment` as `var.enviroment`, run `terraform validate`, and use the error to locate the broken reference. Then restore it.
-
-<details>
-<summary>Answer</summary>
-
-1. `server` is the argument being assigned; `random_pet.server` is the resource address; the final `.id` reads its exported attribute.
-2. No. The reference creates an implicit dependency, so Terraform orders A before the part of B that needs A's value. Reserve `depends_on` for dependencies that aren't expressed by data flow.
-3. Validation reports a reference to an undeclared input variable. Terraform names are exact; changing it back to `var.environment` restores the declared reference.
-
-</details>
-
 ## Best practices
 
 - **Run `terraform fmt` before every commit.** It ends all arguments about alignment and indentation.

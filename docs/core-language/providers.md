@@ -264,21 +264,6 @@ cunning-hermit
 
 Nothing about the resources changed in this chapter. What you practiced is the part that keeps them reproducible: the same configuration, with the same lock file, installs the same provider builds on every machine.
 
-## Checkpoint
-
-1. Your constraint is `~> 3.9`, and the lock file selects `3.9.1`. A month later 3.10.0 is released. Which version does a normal `terraform init` install, and how do you intentionally move to the new one?
-2. A teammate wrote `version = ">= 3.0"` in a root module and didn't commit the lock file. What can go wrong when random 4.0 is released?
-3. You change a constraint, and `init` fails with *"locked provider ... does not match configured version constraint"*. Why does Terraform refuse, and what's the fix?
-
-<details>
-<summary>Answer</summary>
-
-1. Terraform keeps installing `3.9.1` from the lock file. Run `terraform init -upgrade` deliberately, review the lock-file diff, and check that `terraform plan` shows no unexpected changes.
-2. The next `init` on a fresh machine or CI runner picks 4.0, a major version that may remove arguments or change behavior. Different machines can then run different provider versions against the same state. Use `~> 3.9` in root modules and commit the lock file.
-3. The lock file records one exact version, and Terraform won't change it without being asked. Run `terraform init -upgrade` to select a version that matches the new constraint, then commit the updated lock file.
-
-</details>
-
 ## Best practices
 
 - **Declare every provider in `required_providers`** with an explicit `source` and `version`.

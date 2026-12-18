@@ -358,21 +358,6 @@ An empty bucket costs nothing, but destroying at the end of every chapter is the
 
 This destroys only the bucket. Keep the project and the budget alert: every later chapter uses the project, and the alert keeps watching until the end.
 
-## Checkpoint
-
-1. `gcloud` works, but `terraform plan` fails with `could not find default credentials`. What's missing, and why shouldn't you fix it with the `provider` block's `credentials` argument?
-2. `terraform apply` fails with `does not have storage.buckets.create access`. Is the credential wrong?
-3. Your $20 budget reaches 100%. Does GCP stop the resources?
-
-<details>
-<summary>Answer</summary>
-
-1. Application Default Credentials: run `gcloud auth application-default login`. The gcloud CLI's own login is a separate credential set that Terraform never reads. The `credentials` argument would work, but only with a service account key file, the long-lived password this guide avoids. With ADC, the provider finds your login by itself.
-2. No. Terraform got in, so the credential works. The identity lacks a role that allows creating buckets; grant one, such as `roles/storage.admin`.
-3. No. A budget is an alert, not a spending cap. Destroying the billable resources, or deleting the sandbox project, stops new charges.
-
-</details>
-
 ## Best practices
 
 - **One sandbox project per learner or experiment.** Projects are free, and deleting one is the most complete cleanup there is.

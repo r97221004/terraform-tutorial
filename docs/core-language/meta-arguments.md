@@ -570,25 +570,6 @@ terraform plan -var 'models=["qwen2-5-7b"]'                      # only one mode
 terraform plan -var 'models=["llama-3-1-8b","qwen2-5-7b","mixtral-8x7b"]'   # one added
 ```
 
-## Checkpoint
-
-1. A list of named environments may be reordered later. Should repeated resources use `count` or `for_each`, and why?
-2. A resource already references another resource's ID. Should you also add `depends_on`?
-3. A plan shows an unexpected destroy, but `prevent_destroy` blocks it. Is the incident solved? What should you investigate?
-4. One VM is unhealthy, but its configuration hasn't changed and the plan shows no changes. How do you rebuild only that VM, and why prefer this over `terraform taint`?
-5. A `local-exec` provisioner fails during `apply`. What state is the resource left in, and what will the next plan do?
-
-<details>
-<summary>Answer</summary>
-
-1. Prefer `for_each` with stable keys. Reordering a `count` list changes numeric addresses and can update or replace the wrong instances.
-2. Usually no. The reference already creates the dependency; redundant explicit dependencies make plans more conservative and values more likely to remain unknown.
-3. No. The guard prevented damage, but the plan still reveals a configuration, address, or immutable-attribute problem. Find the proposed cause instead of removing the guard reflexively.
-4. `terraform apply -replace='<address>'`. It shows the replacement in a plan before anything happens; `taint` edits state immediately, without a plan to review.
-5. The resource exists but is marked tainted in state. The next plan replaces it (`is tainted, so must be replaced`), which runs the provisioner again.
-
-</details>
-
 ## Best practices
 
 - **`for_each` for one-per-thing, `count` for on/off.** Avoid `count` over a list of things you might remove.

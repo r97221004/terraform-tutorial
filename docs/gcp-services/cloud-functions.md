@@ -325,23 +325,6 @@ The newest line is first: your `print`, with the file's bucket, name, and size. 
 
 The `WARNING` below it is common on the first upload after `apply`: the `run.invoker` grant was still taking effect, so the first delivery was refused, and Eventarc delivered the event again 15 seconds later. If every upload logs only that warning, the grant is missing.
 
-## Checkpoint
-
-1. You edit `main.py`, but `terraform plan` says *No changes*. The object's `name` is `"function.zip"`. Why doesn't the function update?
-2. `curl` on the HTTP function's URL returns `403`. Is the function broken?
-3. The first `apply` fails with *Permission denied while using the Eventarc Service Agent*. What do you do?
-4. You upload a file, but `on-upload` never logs anything. Name two things to check.
-
-<details>
-<summary>Answer</summary>
-
-1. The function points at the object by name, and the name didn't change, so Terraform sees nothing different in the function. Put the zip's hash in the name, `function-${data.archive_file.source.output_md5}.zip`, so every code change is a new name.
-2. No. It's private, and the request had no identity token. Send one with `Authorization: Bearer $(gcloud auth print-identity-token)`, or grant `roles/run.invoker` to whoever should call it.
-3. Wait a few minutes for the newly enabled Eventarc service agent's permissions to take effect, then run `terraform apply` again. Nothing has to be undone.
-4. The three roles: Cloud Storage's service agent publishing to Pub/Sub, and the function's account receiving events and invoking the function. And the bucket: the trigger only fires for the bucket in `event_filters`, which must be in the trigger's region.
-
-</details>
-
 ## Best practices
 
 - **Put the source hash in the object name**, so every code change redeploys and an unchanged one doesn't.

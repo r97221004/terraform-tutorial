@@ -339,23 +339,6 @@ flowchart LR
     class rows tgt
 ```
 
-## Checkpoint
-
-1. You load a million rows into a table Terraform manages. What does the next `terraform plan` show, and why?
-2. A plan for a BigQuery table says `must be replaced`. What happens to its rows if you apply it?
-3. Which schema changes are safe to apply to a table that has data, and which isn't?
-4. You set `deletion_protection = false` and change a column's type in the same commit. Why does `apply` still fail?
-
-<details>
-<summary>Answer</summary>
-
-1. No changes. The rows aren't in the configuration, only the dataset, schema, and views are, so loading data isn't drift.
-2. They're deleted: replacement drops the table and creates an empty one. `num_rows ... -> (known after apply)` in the plan is the hint.
-3. Adding a column and removing one are in-place, though removing one deletes that column's values. Changing a column's type replaces the whole table.
-4. The protection is checked against what's in state, which still says `true`. Apply `deletion_protection = false` alone first, then the type change.
-
-</details>
-
 ## Best practices
 
 - **Leave `deletion_protection` on** for every table that holds data you can't reload, and `delete_contents_on_destroy` off for every dataset.

@@ -94,7 +94,7 @@ By the end you'll be able to:
 - **Stand up AI infrastructure**: GKE, GPU node pools with Spot and scale-to-zero, Workload Identity, and model storage.
 - **Ship it safely**: `terraform test`, linting, security scanning, and GitHub Actions that authenticate to GCP with no JSON keys.
 
-Every section is hands-on: you write some HCL, run `terraform plan`, read the diff, and `apply` it. Every curriculum chapter ends with a **Checkpoint** built around high-frequency decisions, small experiments, and common failure modes; answers stay collapsed until you choose to open them.
+Every section is hands-on: you write some HCL, run `terraform plan`, read the diff, and `apply` it.
 
 ## Prerequisites
 

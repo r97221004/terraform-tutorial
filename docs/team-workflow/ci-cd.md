@@ -362,21 +362,6 @@ Exit code 2 means either drift or merged code that was never applied. Both deser
 
 The workflow targets one directory, `infra/`. For several configurations (environments and components, as in [Environments](../modules/environments.md)), turn `TF_DIR` into a **matrix** of directories, each with its own state prefix, and give each environment its own GitHub environment, approvers, and apply identity. Production and development then have separate approvals and separate credentials.
 
-## Checkpoint
-
-1. Is the PR-commented plan the binary plan applied after merge in this workflow? Describe the two runs.
-2. Why do the providers check the immutable repository ID and individual claims instead of matching the complete OIDC `sub`?
-3. Why does plan use `storage.objectViewer` with `-lock=false`, while apply uses `storage.objectUser`?
-
-<details>
-<summary>Answer</summary>
-
-1. No. The PR run posts a preview. After merge, a new `push` run checks out the exact `main` commit, creates a fresh deployment plan, pauses for approval, and applies the saved artifact from that same run.
-2. GitHub repositories share one issuer, while the default `sub` has legacy and immutable formats. Repository ID is unique and non-reusable; workflow, event, ref, and environment claims express the actual authorization rules without parsing `sub`.
-3. Plans need to read state and refresh resources, but they do not need to mutate state. Disabling the lock makes bucket read-only sufficient. Apply must create the lock and update state, so only its protected identity gets object-write permissions.
-
-</details>
-
 ## Best practices
 
 - **No service account keys in CI.** Use Workload Identity Federation with `google-github-actions/auth`.

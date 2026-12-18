@@ -119,23 +119,6 @@ Each problem with the manual way has an answer once the infrastructure is code:
 
 There's a lot happening behind "the tool works out the steps": how Terraform knows what already exists, how it orders operations, how it talks to Google Cloud. The rest of this part, and the rest of the guide, unpack it one piece at a time.
 
-## Checkpoint
-
-Answer before expanding the solution:
-
-1. A teammate keeps every `gcloud` command they've run in a `setup.sh` script and reruns it to build staging. Is that Infrastructure as Code? What problem does it still have?
-2. Someone changes a firewall rule by hand in the Console. Which of the four problems of the manual way does that create?
-3. Why does the IaC tool show a plan before it applies anything, instead of just making the change?
-
-<details>
-<summary>Answer</summary>
-
-1. It's a step toward it: the steps are written down. But it's still imperative. The script describes commands, not the end state, so running it a second time fails or creates duplicates, and it can't tell you how the real infrastructure differs from what the script would build.
-2. Mainly the second: the change isn't tracked, so nobody can review it, and nobody knows how to revert it. It also makes the infrastructure harder to reproduce: the change was never written down, so nobody can repeat it when building the next copy.
-3. So a person can check what will happen before it happens. A wrong value or an unexpected deletion shows up in the plan, where it costs nothing to fix, instead of in production.
-
-</details>
-
 ## Best practices
 
 - **Use the Console to explore, and code to build.** Looking around in the Console is a good way to learn a service; anything you want to keep belongs in code.
