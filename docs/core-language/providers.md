@@ -59,7 +59,7 @@ flowchart LR
 - **A provider** is a separate executable that core starts and talks to over RPC. It knows the schema of every resource it offers (which arguments exist, which force replacement) and how to make the change: write a file, generate a value, or call a cloud API. `terraform init` downloads it from the [Terraform Registry](https://registry.terraform.io) into `.terraform/`.
 - **Providers are versioned and released independently of Terraform.** Busy providers ship often; the google provider releases roughly every week. That's why pinning matters.
 
-Each provider has its own documentation on the Registry, with a page per resource. [hashicorp/random](https://registry.terraform.io/providers/hashicorp/random/latest/docs) documents `random_pet`; from Part 2 on, [hashicorp/google](https://registry.terraform.io/providers/hashicorp/google/latest/docs) is the page you'll have open most.
+Each provider has its own documentation on the Registry, with a page per resource. [hashicorp/random](https://registry.terraform.io/providers/hashicorp/random/latest/docs) documents `random_pet`; from Part 3 on, [hashicorp/google](https://registry.terraform.io/providers/hashicorp/google/latest/docs) is the page you'll have open most.
 
 ### Who publishes a provider
 

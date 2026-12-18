@@ -84,7 +84,7 @@ That's a complete Terraform configuration. It says: *"there should be a file cal
 
 Together, the resource type and local name form the resource's **address**: `local_file.greeting`. You'll see addresses in every plan. The next chapter, [Anatomy of HCL](hcl-anatomy.md), takes the syntax apart properly; for now, this is all you need.
 
-A file on your disk stands in for a cloud resource here. The workflow is exactly the one you'll use on GCP from Part 2 on; where local resources behave differently, the chapter says so.
+A file on your disk stands in for a cloud resource here. The workflow is exactly the one you'll use on GCP from Part 3 on; where local resources behave differently, the chapter says so.
 
 ## 1. `terraform init`: prepare the directory
 
@@ -182,7 +182,7 @@ Every plan uses the same notation. Learn these and you can read any plan:
 | `-` | destroy | **High**: the resource and its data are gone |
 | `-/+` | destroy, then create a replacement | **High**: same address, but a brand-new resource. Data doesn't carry over |
 
-You'll see `+` and `-/+` in this chapter. `~` needs a setting that can change on a live object, like a bucket's labels; you'll meet it on GCP in Part 2.
+You'll see `+` and `-/+` in this chapter. `~` needs a setting that can change on a live object, like a bucket's labels; you'll meet it on GCP in Part 3.
 
 ## 4. `terraform apply`: make it real
 
@@ -543,7 +543,7 @@ terraform destroy
 cd ~ && rm -rf ~/terraform-first
 ```
 
-Nothing here costs money, but tear down what you create at the end of every chapter anyway. It's the habit that keeps GPU node pools from running all weekend in Part 6.
+Nothing here costs money, but tear down what you create at the end of every chapter anyway. It's the habit that keeps GPU node pools from running all weekend in Part 7.
 
 ---
 

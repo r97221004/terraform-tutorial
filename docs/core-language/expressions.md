@@ -434,7 +434,7 @@ true
 false
 ```
 
-(`out` doesn't exist until the first `apply`.) From Part 2 on, the google provider adds helpers for picking apart GCP resource IDs, such as `provider::google::region_from_zone("us-central1-a")`, which returns `"us-central1"`.
+(`out` doesn't exist until the first `apply`.) From Part 3 on, the google provider adds helpers for picking apart GCP resource IDs, such as `provider::google::region_from_zone("us-central1-a")`, which returns `"us-central1"`.
 
 They only work for providers declared in `required_providers`. The list is on the provider's Registry page, under **Functions**.
 
