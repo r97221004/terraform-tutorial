@@ -272,7 +272,7 @@ How each source is typically used:
 | Source | Typical use |
 |---|---|
 | `default` | a sensible value for most callers |
-| `TF_VAR_project_id` | per-person or per-shell values, like your GCP sandbox project from Part 3 on |
+| `TF_VAR_project_id` | per-person or per-shell values, like your GCP sandbox project from Part 4 on |
 | `terraform.tfvars` | this directory's values. Loaded automatically. **Git-ignored** in this repo |
 | `*.auto.tfvars` | also loaded automatically. Handy when a tool generates a values file |
 | `-var-file=prod.tfvars` | choosing an environment's values explicitly. [Environments](../modules/environments.md) builds on this |
