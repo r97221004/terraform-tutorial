@@ -104,7 +104,37 @@ flowchart LR
 2. **Plan.** It works out every operation needed to close the gap: what to create, what to change, what to delete. You read the plan before anything happens.
 3. **Apply.** If the plan looks right, you approve it, and the tool makes the API calls for you.
 
-You no longer need to know the details of each cloud API. You say *what* you want, and the tool works out *how*. [What is Terraform?](../getting-started/what-is-terraform.md#declarative-vs-imperative) shows the same bucket built both ways, with `gcloud` commands and with Terraform code.
+You no longer need to know the details of each cloud API. You say *what* you want, and the tool works out *how*.
+
+### Declarative vs. imperative
+
+That's the difference between **imperative** and **declarative**:
+
+- **Imperative** (`gcloud`, scripts): you issue commands that each change something. _"Create this bucket"_, _"now turn on versioning"_. Running the script twice fails or creates duplicates, and you're the one who has to remember what already exists.
+- **Declarative** (Terraform): you describe the end state, and the tool works out the steps. Running it twice does nothing the second time, because the world already matches.
+
+The same bucket both ways:
+
+```bash
+# Imperative: a sequence of commands. Running them again fails with "bucket already exists".
+gcloud storage buckets create gs://my-models-bucket --location=US-CENTRAL1 --uniform-bucket-level-access
+gcloud storage buckets update gs://my-models-bucket --versioning
+```
+
+```hcl
+# Declarative: a description of the end state. Applying it again changes nothing.
+resource "google_storage_bucket" "models" {
+  name                        = "my-models-bucket"
+  location                    = "US-CENTRAL1"
+  uniform_bucket_level_access = true
+
+  versioning {
+    enabled = true
+  }
+}
+```
+
+If someone later turns versioning off by hand, the `gcloud` script has no idea anything changed. Terraform notices the next time you run `plan`, and offers to turn it back on.
 
 ## What changes
 

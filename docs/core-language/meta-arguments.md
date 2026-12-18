@@ -529,7 +529,7 @@ Why "last resort"? Everything else in Terraform is planned, diffed, and recorded
 
 | Instead of a provisioner that… | Use |
 |---|---|
-| installs software on a new VM | a startup script in the instance's metadata, or a VM image built with Packer ([server templating](../getting-started/what-is-terraform.md#three-kinds-of-iac-tool)) |
+| installs software on a new VM | a startup script in the instance's metadata, or a VM image built with Packer ([server templating](../iac-concepts/why-terraform.md#three-kinds-of-iac-tool)) |
 | runs an app on a cluster | a container image and a Kubernetes deployment ([Part 9](../ai-infra/kubernetes-and-helm.md)) |
 | configures a long-lived server | a configuration management tool such as Ansible |
 | calls an API Terraform has no resource for | look for a provider or resource first; the Registry is large |

@@ -60,4 +60,4 @@ If that prints a version, you're ready for [Core Workflow](core-workflow.md). Th
 
 ---
 
-[← What is Terraform?](what-is-terraform.md) · [↑ Contents](../../README.md) · [Core Workflow →](core-workflow.md)
+[↑ Contents](../../README.md) · [Core Workflow →](core-workflow.md)

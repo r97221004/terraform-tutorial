@@ -1,10 +1,10 @@
 # Why Terraform?
 
-> What sets Terraform apart from other Infrastructure as Code tools: any platform, one workflow, modules, parallel changes, a plan before every apply, guards against mistakes, and state.
+> What sets Terraform apart from other Infrastructure as Code tools, where it fits among the kinds of IaC tool, and where it falls short, OpenTofu included.
 
 ---
 
-Terraform isn't the only tool that provisions infrastructure from code. **AWS CloudFormation** does it mainly for AWS. **Pulumi** does it in general-purpose languages such as Python and TypeScript. On Google Cloud, **Infrastructure Manager** is a managed service that runs Terraform for you. [What is Terraform?](../getting-started/what-is-terraform.md#three-kinds-of-iac-tool) placed these among the other kinds of IaC tool; this chapter looks at what makes Terraform the common choice among them, and where it falls short.
+Terraform isn't the only tool that provisions infrastructure from code. **AWS CloudFormation** does it mainly for AWS. **Pulumi** does it in general-purpose languages such as Python and TypeScript. On Google Cloud, **Infrastructure Manager** is a managed service that runs Terraform for you. This chapter looks at what makes Terraform the common choice among them, where it fits among other kinds of IaC tool, and where it falls short.
 
 ## 1. Any platform, through providers
 
@@ -81,6 +81,75 @@ Terraform keeps a record, called **state**, of every real object it manages. Tha
 
 What state holds, and how Terraform uses it on every run, is part of [Terraform's Architecture](terraform-architecture.md).
 
+## Where Terraform fits
+
+### Three kinds of IaC tool
+
+"Infrastructure as Code" covers tools that solve different problems. They fall into three broad categories:
+
+| Category | What it does | Examples | In an AI platform |
+|---|---|---|---|
+| **Provisioning** | Creates and wires up the infrastructure itself: networks, clusters, buckets, IAM | **Terraform**, OpenTofu, Pulumi, AWS CloudFormation | VPC, GKE cluster, GPU node pool, model bucket |
+| **Server templating** | Builds an image with the software already baked in, so every machine or container starts identical | Docker, Packer, Vagrant (local dev VMs) | The vLLM container image; a VM image with GPU drivers preinstalled |
+| **Configuration management** | Installs and configures software on machines that already exist, and keeps them that way | Ansible, Puppet, SaltStack, Chef | Packages and drivers on a bare-metal GPU box |
+
+They're layers, not rivals. A templating tool builds the image, a provisioning tool creates the machines or cluster that run it, and configuration management handles whatever still has to change on a running machine:
+
+```mermaid
+---
+config:
+  look: handDrawn
+  theme: default
+  themeVariables:
+    fontFamily: '"Comic Sans MS", "Comic Sans", "Segoe Print", "Bradley Hand", cursive'
+    lineColor: '#64748B'
+    edgeLabelBackground: '#475569'
+  themeCSS: |
+    .edgeLabel, .edgeLabel p, .edgeLabel span { color: #FFFFFF !important; }
+---
+flowchart LR
+    tpl["📦 Server templating<br/>Docker · Packer"]
+    img[("🖼️ image<br/>container or VM")]
+    prov["🏗️ Provisioning<br/>Terraform"]
+    infra["☁️ GKE cluster · VMs<br/>network · IAM"]
+    cfg["🔧 Configuration mgmt<br/>Ansible"]
+
+    tpl -->|"builds"| img
+    prov -->|"creates"| infra
+    img -->|"runs on"| infra
+    cfg -. "changes VMs in place" .-> infra
+
+    classDef eng fill:#7B42BC,stroke:#4C1D95,stroke-width:3px,color:#FFFFFF
+    classDef tgt fill:#0F172A,stroke:#16A34A,stroke-width:2px,color:#FFFFFF
+    classDef ctrl fill:#0F172A,stroke:#2563EB,stroke-width:2px,color:#FFFFFF
+    class prov eng
+    class img,infra tgt
+    class tpl,cfg ctrl
+```
+
+The boundaries blur: Ansible has modules that create cloud resources, and Terraform can pass a startup script to a VM. The categories describe what each tool is *best* at. One difference matters when they overlap: Terraform keeps state, so deleting a resource from your code deletes it from the cloud. Ansible works from an inventory and has no record of what it created, so removing a task from a playbook leaves the resource behind.
+
+### Mutable vs. immutable infrastructure
+
+The categories also reflect two ways of changing a running system:
+
+- **Mutable**: update servers in place. Configuration management connects to each machine, or runs an agent on it, and upgrades the driver. It's quick, but each run can leave machines slightly different, especially when one fails halfway, and over time servers become "snowflakes" that nobody can rebuild exactly.
+- **Immutable**: never modify, replace. Build a new image with the new driver, then let Terraform (or a Kubernetes rollout) swap the old machines for new ones. Every machine matches the image, and rolling back means going back to the previous image.
+
+GKE node pools and containers push you toward the immutable approach: you change the node image or the container tag, and nodes or Pods are replaced rather than patched. That's why this guide uses Terraform and container images, and doesn't need a configuration management tool. Even GPU drivers aren't installed by a tool you run: GKE installs them on each new GPU node ([GPU Node Pools](../ai-infra/gpu-node-pools.md#drivers-let-gke-install-them)).
+
+### The rest of the toolchain
+
+Most real platforms combine IaC with a few other tools:
+
+| Tool | Best at | Example in an AI platform |
+|---|---|---|
+| **gcloud / Console** | One-off inspection and debugging | `gcloud container clusters list`, checking quotas |
+| **Helm / kubectl** | Deploying apps *onto* Kubernetes | The vLLM Deployment, Prometheus |
+| **Argo CD / Flux** | Continuously syncing Kubernetes apps from Git | Keeping model-serving releases in sync |
+
+A common split, and the one this guide follows: **Terraform builds the platform** (network, cluster, node pools, IAM, storage), and Kubernetes tooling deploys the workloads that run on it. Terraform *can* deploy onto Kubernetes too, and you'll do that in [Kubernetes & Helm Providers](../ai-infra/kubernetes-and-helm.md), along with the trade-offs.
+
 ## How it compares
 
 | | Terraform | CloudFormation | Pulumi | Infrastructure Manager |
@@ -98,8 +167,17 @@ No tool is best at everything. Know Terraform's limits before you rely on it:
 
 - **HCL isn't a general-purpose language.** Loops, conditionals, and functions cover most needs, but complex logic is easier in Pulumi's real programming languages.
 - **You look after the state.** It can hold secrets, and two people writing it at once can corrupt it, so where it's stored, who can read it, and locking it are your job, unless a managed service such as Infrastructure Manager does it for you. Part 5 covers this in [State & Drift](../state/state-basics.md) and [Remote Backend on GCS](../state/remote-backend.md).
-- **It isn't continuous.** Terraform changes things only when you run it, unlike a Kubernetes controller that keeps fixing drift on its own. See [If you know Kubernetes](../getting-started/what-is-terraform.md#if-you-know-kubernetes-the-one-big-difference).
-- **It's source-available, not open source.** HashiCorp's license restricts building a competing product, not using Terraform. If that matters to you, OpenTofu is the open-source fork: see [Terraform vs. OpenTofu](../getting-started/what-is-terraform.md#terraform-vs-opentofu).
+- **It isn't continuous.** Terraform changes things only when you run it. If you know Kubernetes, this is the one big difference: both are declarative, but a Kubernetes controller is a loop that never stops, so delete a Pod and it's back within seconds. Delete a bucket by hand and it stays deleted until someone runs `terraform plan` and `apply` again. That's why teams run `plan` on a schedule in CI to detect drift (see [CI/CD](../team-workflow/ci-cd.md#drift-detection-every-night)), and why "nobody touches prod by hand" is a team rule rather than something Terraform can enforce.
+- **It's source-available, not open source.** See [Terraform vs. OpenTofu](#terraform-vs-opentofu), below.
+
+### Terraform vs. OpenTofu
+
+In 2023 HashiCorp moved Terraform from an open-source license to the source-available **Business Source License (BSL)**. The community forked the last open-source version as **[OpenTofu](https://opentofu.org)**, now a Linux Foundation project.
+
+- For learning, and for using Terraform to manage your own infrastructure, the BSL changes nothing. It restricts building a competing commercial product, not using the tool.
+- The two are still largely compatible: same HCL, same providers, and nearly the same CLI (`tofu plan` instead of `terraform plan`). Newer features have started to diverge.
+
+This guide uses **Terraform**, but almost everything here works unchanged on OpenTofu.
 
 ## Best practices
 
@@ -107,6 +185,8 @@ No tool is best at everything. Know Terraform's limits before you rely on it:
 - **Choose by your platforms and your team**: Terraform for many platforms and a plain declarative language, Pulumi if your team would rather write a programming language.
 - **Pin provider versions**, because providers are where most changes come from. [Providers & Version Pinning](../core-language/providers.md) shows how.
 - **Use modules for anything you build more than once.**
+- **Prefer replacing to patching.** Bake software into images and let Terraform or a rollout replace machines, rather than changing them in place.
+- **Keep Terraform for the platform, and use Kubernetes tooling for the apps.** Mixing fast-changing app releases into infrastructure code slows both down.
 
 ---
 
