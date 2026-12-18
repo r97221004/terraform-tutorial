@@ -4,109 +4,13 @@
   <img src="docs/images/terraform-logo.svg" width="120" alt="Terraform logo" />
 </p>
 
-> _Learn Terraform on Google Cloud by building real infrastructure, one resource at a time, ending with a GPU-backed LLM platform on GKE._
-
 ![Terraform](https://img.shields.io/badge/Terraform-1.11%2B-844FBA?logo=terraform&logoColor=white)
 ![Cloud](https://img.shields.io/badge/Cloud-Google%20Cloud-4285F4?logo=googlecloud&logoColor=white)
 ![Focus](https://img.shields.io/badge/Focus-DevOps%20%2B%20AI%20Infra-0F766E)
 [![CI](https://github.com/r97221004/terraform-tutorial/actions/workflows/ci.yml/badge.svg)](https://github.com/r97221004/terraform-tutorial/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-> **Problem**: Clicking through the Cloud Console or pasting `gcloud` commands works once. Then nobody remembers which flags built prod, staging has quietly drifted away from it, and rebuilding after a mistake takes a week of archaeology.
->
-> **Solution**: Terraform lets you *declare* your infrastructure in code, shows you a diff (`plan`) before it changes anything, and records what it manages in *state*, so every environment is reviewable, repeatable, and disposable.
-
-Many Terraform tutorials stop at "create one VM". This one keeps going to the infrastructure that DevOps and AI-infra engineers actually run: **IAM done right, private networking, remote state, modules, CI/CD without keys, and GKE with GPU node pools serving a model**.
-
-Every concept comes with a runnable example under `examples/`. They all build toward one concrete outcome: **an LLM inference platform on GKE**: a custom VPC, a GKE cluster, a Spot GPU node pool that scales to zero, a GCS bucket for model weights, Workload Identity, and vLLM serving a small open model. Then you tear it all down and confirm the bill stops.
-
-> **No prior Terraform experience assumed.** If you're new to Terraform, read top to bottom. If you already know the basics, jump to the [Table of Contents](#table-of-contents). Kubernetes basics help in Part 9; see the companion [k8s-tutorial](https://github.com/r97221004/k8s-tutorial).
-
-**What you'll have built by the end of Part 9:**
-
-```mermaid
----
-config:
-  look: handDrawn
-  theme: default
-  themeVariables:
-    fontFamily: '"Comic Sans MS", "Comic Sans", "Segoe Print", "Bradley Hand", cursive'
-    clusterBkg: '#FAFAFA'
-    clusterBorder: '#94A3B8'
-    lineColor: '#64748B'
-    edgeLabelBackground: '#475569'
-  themeCSS: |
-    .edgeLabel, .edgeLabel p, .edgeLabel span { color: #FFFFFF !important; }
----
-flowchart TB
-    you(["👩‍💻 you / CI<br/>terraform plan · apply"])
-    state[("🗄️ GCS bucket<br/>remote state + lock")]
-
-    subgraph project["☁️ Your GCP project"]
-        direction TB
-
-        subgraph vpc["🌐 Private VPC"]
-            direction TB
-
-            subgraph gke["☸️ GKE cluster"]
-                direction LR
-                sys["⚙️ system pool<br/>CPU nodes"]
-                gpu["🎮 GPU pool<br/>L4 · Spot · scale-to-zero"]
-                vllm["🤖 vLLM Pod<br/>serves the model"]
-                gpu --> vllm
-            end
-        end
-
-        models[("📦 GCS bucket<br/>model weights")]
-        ar[("🐳 Artifact Registry<br/>images")]
-        iam["🔐 IAM<br/>service accounts"]
-    end
-
-    you ==>|"desired state"| project
-    you <-->|"read / write"| state
-    vllm -. "Workload Identity<br/>no keys" .-> models
-    vllm -. pulls image .-> ar
-    iam -. least privilege .-> vllm
-
-    classDef ctrl fill:#0F172A,stroke:#2563EB,stroke-width:2px,color:#FFFFFF
-    classDef eng fill:#7B42BC,stroke:#4C1D95,stroke-width:3px,color:#FFFFFF
-    classDef tgt fill:#0F172A,stroke:#16A34A,stroke-width:2px,color:#FFFFFF
-    class you ctrl
-    class state eng
-    class sys,gpu,vllm,models,ar,iam tgt
-    style project fill:#1E293B,stroke:#334155,color:#F1F5F9,fillStyle:solid
-    style vpc fill:#000000,stroke:#94A3B8,color:#FFFFFF,fillStyle:solid
-    style gke fill:#000000,stroke:#94A3B8,color:#FFFFFF,fillStyle:solid
-```
-
-> Every box above is a Terraform resource you write, `plan`, and understand. There's no ClickOps step hiding underneath.
-
-## What You'll Learn
-
-By the end you'll be able to:
-
-- **Explain the Terraform model**: configuration, providers, the plan/apply loop, and why state exists.
-- **Write idiomatic HCL**: variables, outputs, `for_each`, `lifecycle`, and functions, without copy-paste.
-- **Run state like a team**: a GCS backend with locking, plus drift detection and refactoring with `moved`, `import`, and `removed`.
-- **Build GCP foundations correctly**: enabled APIs, least-privilege IAM (and the `_iam_policy` vs. `_iam_member` trap), and secrets.
-- **Provision core GCP services**: a private VPC with Cloud NAT and tight firewall rules, buckets whose data gets cheaper as it ages, VMs with their own identity, and containers that scale to zero.
-- **Package and promote**: write your own modules, consume registry modules, and separate dev from prod.
-- **Stand up AI infrastructure**: GKE, GPU node pools with Spot and scale-to-zero, Workload Identity, and model storage.
-- **Ship it safely**: `terraform test`, linting, security scanning, and GitHub Actions that authenticate to GCP with no JSON keys.
-
-Every section is hands-on: you write some HCL, run `terraform plan`, read the diff, and `apply` it.
-
-## Prerequisites
-
-- A Linux, macOS, or WSL2 shell with basic command-line familiarity.
-- A **Google Cloud account with billing enabled**. Free trial credit covers every part except Part 9, but **free trial accounts can't use GPUs**: Part 9 needs a paid account (your remaining credit carries over) and GPU quota.
-- Terraform **1.11+** and the **gcloud CLI**. Part 1 installs both: [Installing Terraform](docs/getting-started/install-terraform.md), then [Setting Up Google Cloud](docs/getting-started/gcp-setup.md), which also signs you in and creates a sandbox project with a budget alert.
-
-> 💸 **About cost.** Parts 1 and 4 cost nothing: Part 1 creates only a project and a budget, and Part 4 only local files. Parts 2 and 3 build a small network and a state bucket, with nothing running in them, for next to nothing. Parts 5–8 use resources that are free or cost cents (GCS buckets, VPCs, service accounts, firewall rules). Part 9 runs **GKE and GPUs, which bill by the hour**. Every chapter ends with a cleanup step, and [Setting Up Google Cloud](docs/getting-started/gcp-setup.md) has you create a **budget alert** before any cloud resource. Use a dedicated sandbox project so that deleting the whole project is always your last-resort cleanup.
-
-> 📋 **About the output shown.** Plans, errors, and test results in the docs come from real runs of Terraform 1.16 and google provider 8.7, against a sandbox project ID or local mock APIs, and of Terraform 1.17 for the local-only chapters and Part 2. Your project ID, project number, emails, lock IDs, and timestamps will differ; a few outputs that depend on running cloud resources (such as `kubectl get nodes`) are illustrative and say so where it matters.
-
-Start with Part 1. If you already have Terraform, the gcloud CLI, and a sandbox project, run the checks in [Verify](docs/getting-started/gcp-setup.md#verify) and skip ahead.
+> 🚧 **Placeholder.** The introduction, what you'll learn, prerequisites, and cost notes are being rewritten along with the course. They'll be filled in once all the content is done. Start with [Part 1](docs/getting-started/install-terraform.md).
 
 ## Table of Contents
 
