@@ -10,7 +10,7 @@ This chapter writes the configuration and checks it without touching GCP. The ne
 
 ## Before you start
 
-- Terraform installed ([Setup](../getting-started/setup.md)).
+- Terraform installed ([Installing Terraform](../getting-started/install-terraform.md)).
 - A new, empty directory to work in, called `first-project`. The finished version is in [`examples/building-blocks/first-project/`](../../examples/building-blocks/first-project/) if you want to compare at the end.
 
 You'll write five files:

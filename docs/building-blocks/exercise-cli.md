@@ -40,7 +40,7 @@ flowchart LR
 ## Before you start
 
 - The `first-project` directory from [Exercise: Our First Terraform Project](exercise-first-project.md), or a copy of [`examples/building-blocks/first-project/`](../../examples/building-blocks/first-project/).
-- Everything from [Setup](../getting-started/setup.md): your credentials, which Terraform finds on its own, so they never appear in a `.tf` file, and your project in `TF_VAR_project_id`.
+- Everything from [Setting Up Google Cloud](../getting-started/gcp-setup.md): your credentials, which Terraform finds on its own, so they never appear in a `.tf` file, and your project in `TF_VAR_project_id`.
 - The Cloud Storage API enabled. New projects start with it on; running this again does no harm:
 
 ```bash

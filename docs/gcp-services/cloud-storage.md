@@ -15,7 +15,7 @@ cd examples/gcp-services/cloud-storage
 terraform init
 ```
 
-The example builds a bucket for raw data that moves to cheaper storage as it ages, versions every overwrite, and holds two small files written by Terraform. You'll add the data yourself with `gcloud storage`. It needs `TF_VAR_project_id` and `TF_VAR_region` from [Setup](../getting-started/setup.md#7-save-your-settings), and no extra APIs: new projects start with Cloud Storage enabled.
+The example builds a bucket for raw data that moves to cheaper storage as it ages, versions every overwrite, and holds two small files written by Terraform. You'll add the data yourself with `gcloud storage`. It needs `TF_VAR_project_id` and `TF_VAR_region` from [Setting Up Google Cloud](../getting-started/gcp-setup.md#6-save-your-settings), and no extra APIs: new projects start with Cloud Storage enabled.
 
 ## 1. What Cloud Storage does
 

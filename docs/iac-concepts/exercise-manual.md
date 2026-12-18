@@ -8,7 +8,7 @@ The last two chapters made the case for Infrastructure as Code in words. This on
 
 ## Before you start
 
-You need the sandbox project and budget alert from [Setup](../getting-started/setup.md#4-create-a-sandbox-project). This exercise uses only the Console: open [console.cloud.google.com](https://console.cloud.google.com/), and select your project in the project picker at the top.
+You need the sandbox project and budget alert from [Setting Up Google Cloud](../getting-started/gcp-setup.md). This exercise uses only the Console: open [console.cloud.google.com](https://console.cloud.google.com/), and select your project in the project picker at the top.
 
 > 💸 **Cost.** A VPC, subnets, and routes are free. Cloud NAT bills per VM that uses it and for the data it processes, so with no VMs this exercise costs next to nothing. Delete everything at the end anyway: see [Clean up](#clean-up).
 

@@ -1,63 +1,23 @@
-# Setup
+# Setting Up Google Cloud
 
-> Install Terraform and the gcloud CLI, sign in, and prepare a Google Cloud sandbox project with a budget alert: everything the rest of the guide needs, done once.
+> Install the gcloud CLI, sign in, and prepare a sandbox project with a budget alert: everything Google Cloud needs before Part 2, done once.
 
 ---
 
-This guide uses Google Cloud from Part 2 on: its first exercise builds a network in the Console, and the ones after it run Terraform against your project. This chapter gets everything ready, once, before you start. You'll learn what Terraform is and why it works the way it does in Part 2; here, you only install it and give it somewhere to work.
+From Part 2 on, this guide works in Google Cloud: its first exercise builds a network in the Console, and the ones after it run Terraform against your project. This chapter gets your account ready, once:
 
-You'll set up:
+1. **The gcloud CLI**, Google Cloud's command-line tool, to sign in and to check what Terraform builds.
+2. **Credentials**: the identity Terraform acts as.
+3. **A sandbox project**: a Google Cloud project used only for this guide.
+4. **A budget alert**, before anything can cost money.
+5. **A role check**: what your identity may do in the project.
+6. **Your settings**, saved so every new terminal has them.
 
-1. **Terraform**, the tool this guide is about.
-2. **The gcloud CLI**, Google Cloud's command-line tool, to sign in and to check what Terraform builds.
-3. **Credentials**: the identity Terraform acts as.
-4. **A sandbox project**: a Google Cloud project used only for this guide.
-5. **A budget alert**, before anything can cost money.
-6. **A role check**: what your identity may do in the project.
-7. **Your settings**, saved so every new terminal has them.
+If you already have all of these, run the commands in [Verify](#verify) and skip ahead.
 
-Commands assume Ubuntu, Debian, or WSL2. On macOS, follow the linked official instructions; everything after installation is the same.
+## 1. Install the gcloud CLI
 
-## 1. Install Terraform
-
-Install from HashiCorp's apt repository rather than a random binary. That way `apt upgrade` keeps it current, and the package is signature-checked:
-
-```bash
-# 1. Install the tools the next steps need
-sudo apt-get update
-sudo apt-get install -y gnupg software-properties-common curl
-
-# 2. Download HashiCorp's GPG key, used to verify the packages
-curl -fsSL https://apt.releases.hashicorp.com/gpg \
-  | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
-
-# 3. Add HashiCorp's official apt repository
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(. /etc/os-release && echo "$VERSION_CODENAME") main" \
-  | sudo tee /etc/apt/sources.list.d/hashicorp.list
-
-# 4. Refresh the package list so apt sees the new repository
-sudo apt-get update
-
-# 5. Install Terraform
-sudo apt-get install -y terraform
-
-# 6. Check the version
-terraform version   # Terraform v1.11.0 or newer
-```
-
-On macOS: `brew tap hashicorp/tap && brew install hashicorp/tap/terraform`. Other platforms: [Install Terraform](https://developer.hashicorp.com/terraform/install).
-
-Optionally, turn on tab completion for subcommands:
-
-```bash
-terraform -install-autocomplete   # then open a new shell
-```
-
-> 📌 **This guide targets Terraform 1.11+** (see the badge on the [README](../../README.md)). Each example declares its minimum with `required_version`: `">= 1.10"` for most, `">= 1.11"` for the [Secret Manager](../gcp-foundations/secrets.md) example, which uses write-only arguments. An older binary fails immediately with a clear error instead of misbehaving halfway through.
-
-## 2. Install the gcloud CLI
-
-Terraform doesn't need gcloud to run, but you'll use gcloud to log in, create the project, and check what Terraform built. Commands assume Ubuntu, Debian, or WSL2, as above.
+Terraform doesn't need gcloud to run, but you'll use gcloud to log in, create the project, and check what Terraform built. Commands assume Ubuntu, Debian, or WSL2, as in [Installing Terraform](install-terraform.md).
 
 ```bash
 # 1. Install the tools the next steps need
@@ -86,7 +46,7 @@ On macOS and other platforms: [Install the gcloud CLI](https://cloud.google.com/
 
 Part 9 also needs `kubectl` and the GKE auth plugin. You'll install those when you get there.
 
-## 3. Credentials: who Terraform acts as
+## 2. Credentials: who Terraform acts as
 
 This is the step that confuses everyone. gcloud keeps **two separate sets of credentials**, and Terraform uses only one of them:
 
@@ -130,7 +90,7 @@ gcloud auth application-default login   # for Terraform (ADC)
 
 Each opens a browser. On WSL2 or a remote machine where no browser opens, add `--no-launch-browser` and paste the URL it prints into a browser on your laptop.
 
-The second login may end with a warning such as `Cannot find a quota project to add to ADC`. That's expected: you don't have a project yet. Step 4 sets one.
+The second login may end with a warning such as `Cannot find a quota project to add to ADC`. That's expected: you don't have a project yet. Step 3 sets one.
 
 Each login asks you to pick an account, so the two can end up on different accounts without telling you. If you have more than one Google account, or Terraform later behaves differently from what gcloud shows, check that they match:
 
@@ -159,9 +119,9 @@ The login commands you'll use most, grouped by which credential set they touch:
 | `gcloud auth revoke EMAIL` | gcloud CLI | Log an account out |
 | `gcloud auth application-default login` | ADC | Log in for Terraform |
 | `gcloud auth application-default print-access-token` | ADC | Print a token; fails if ADC isn't set up |
-| `gcloud auth application-default set-quota-project PROJECT_ID` | ADC | Set the quota project ([step 4](#4-create-a-sandbox-project)) |
+| `gcloud auth application-default set-quota-project PROJECT_ID` | ADC | Set the quota project ([step 3](#3-create-a-sandbox-project)) |
 
-## 4. Create a sandbox project
+## 3. Create a sandbox project
 
 Use a **brand-new project** for this guide. Then nothing you do can touch real workloads, IAM experiments stay contained, and if cleanup ever goes wrong you can delete the whole project as a last resort.
 
@@ -212,7 +172,7 @@ gcloud config set project "$PROJECT_ID"
 gcloud auth application-default set-quota-project "$PROJECT_ID"
 ```
 
-Some Google APIs need to know which project to count your requests against. That's the quota project. These two lines tell them to use your sandbox, for gcloud and for Terraform. This is the fix for the warning from step 3.
+Some Google APIs need to know which project to count your requests against. That's the quota project. These two lines tell them to use your sandbox, for gcloud and for Terraform. This is the fix for the warning from step 2.
 
 Check both:
 
@@ -234,11 +194,11 @@ The project commands you'll use most:
 | `gcloud config get-value project` | Print gcloud's default project |
 | `gcloud config set project PROJECT_ID` | Set gcloud's default project |
 
-The default project applies to gcloud only. Terraform takes its project from the `project_id` variable of each configuration, which [step 7](#7-save-your-settings) sets.
+The default project applies to gcloud only. Terraform takes its project from the `project_id` variable of each configuration, which [step 6](#6-save-your-settings) sets.
 
-These `export` variables live only in the current shell. If you open a new terminal before the end of this chapter, set `PROJECT_ID` and `BILLING_ACCOUNT` again first, or the commands below run with empty values. Step 7 makes them permanent.
+These `export` variables live only in the current shell. If you open a new terminal before the end of this chapter, set `PROJECT_ID` and `BILLING_ACCOUNT` again first, or the commands below run with empty values. Step 6 makes them permanent.
 
-## 5. Create a budget alert, now
+## 4. Create a budget alert, now
 
 Do this before creating any resource. A forgotten GKE cluster or GPU node is the classic way a learning project turns into a surprise bill.
 
@@ -290,7 +250,7 @@ Look for `displayName: tf-tutorial budget` and your amount. Under `projects`, GC
 
 If the command fails with `PERMISSION_DENIED`, your account isn't a Billing Account Administrator or Costs Manager on that billing account. Create the budget in the Console under **Billing → Budgets & alerts** instead, or ask whoever owns the billing account.
 
-## 6. Check your role
+## 5. Check your role
 
 A credential only says **who** you are. What you may do is decided by the **roles** that identity holds in the project. Check yours:
 
@@ -316,7 +276,7 @@ Error: googleapi: Error 403: you@example.com does not have storage.buckets.creat
 
 The fix is a role, not a different credential.
 
-## 7. Save your settings
+## 6. Save your settings
 
 Every Google Cloud configuration in this guide has two input variables: `project_id`, the project to work in, and `region`, its default region. Terraform reads any environment variable named `TF_VAR_<name>` as the value of that variable, so you set them once in your shell, and never write a project ID into the code. `us-central1` is used throughout because it has broad GPU availability, including the L4 GPUs in Part 9. Some later chapters also pass `$TF_VAR_region` to gcloud commands.
 
@@ -346,27 +306,25 @@ export TF_VAR_region="us-central1"
 Open a new terminal, so it reads `~/.bashrc`, and check each piece:
 
 ```bash
-terraform version                                                # Terraform v1.11.0 or newer
 gcloud config get-value project                                  # your project ID
 gcloud auth application-default print-access-token > /dev/null && echo "ADC ok"
 echo "$TF_VAR_project_id $TF_VAR_region"                         # your project ID, us-central1
 ```
 
-If all four print what the comments say, you're ready. The first `terraform init` in each example downloads the providers it needs, so you also need internet access.
+If all three print what the comments say, you're ready for Part 2.
 
 Two errors you may meet later, and what they mean:
 
-- **`could not find default credentials`** from Terraform, while `gcloud` works: the second login, `gcloud auth application-default login`, is missing. See [step 3](#3-credentials-who-terraform-acts-as).
+- **`could not find default credentials`** from Terraform, while `gcloud` works: the second login, `gcloud auth application-default login`, is missing. See [step 2](#2-credentials-who-terraform-acts-as).
 - **`SERVICE_DISABLED`** or **`API has not been used in project`**: the Google Cloud service the configuration uses is turned off in your project. New projects start with only a few, such as Cloud Storage. Each exercise says which ones to enable, and [Projects & APIs](../gcp-foundations/projects-and-apis.md) enables them with Terraform.
 
 ## Best practices
 
-- **Install from the official repositories** (or Homebrew on macOS), not from a copied binary.
 - **One sandbox project per learner or experiment.** Projects are free, and deleting one is the most complete cleanup there is.
 - **Set a budget alert before creating anything.** Remember it only warns.
-- **Keep gcloud and ADC on the same account.** When Terraform does something unexpected, compare the two emails with the commands in [step 3](#3-credentials-who-terraform-acts-as) first.
+- **Keep gcloud and ADC on the same account.** When Terraform does something unexpected, compare the two emails with the commands in [step 2](#2-credentials-who-terraform-acts-as) first.
 - **Never put credentials or a project ID in the code.** Terraform finds ADC by itself, and the project comes from `TF_VAR_project_id`.
 
 ---
 
-[↑ Contents](../../README.md) · [What Is Infrastructure as Code? →](../iac-concepts/what-is-iac.md)
+[← Installing Terraform](install-terraform.md) · [↑ Contents](../../README.md) · [What Is Infrastructure as Code? →](../iac-concepts/what-is-iac.md)

@@ -157,4 +157,4 @@ There's a lot happening behind "the tool works out the steps": how Terraform kno
 
 ---
 
-[← Setup](../getting-started/setup.md) · [↑ Contents](../../README.md) · [Benefits of Infrastructure as Code →](benefits-of-iac.md)
+[← Setting Up Google Cloud](../getting-started/gcp-setup.md) · [↑ Contents](../../README.md) · [Benefits of Infrastructure as Code →](benefits-of-iac.md)

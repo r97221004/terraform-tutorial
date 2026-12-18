@@ -177,7 +177,7 @@ The manual exercise ended with three questions. With the code, each has a short 
 
 ## Run it later
 
-[Exercise: Exploring Terraform Stages](exercise-stages.md), at the end of this part, runs this configuration for real: with the credentials and project from [Setup](../getting-started/setup.md), it plans, applies, and destroys the network. Until then, it's code to read.
+[Exercise: Exploring Terraform Stages](exercise-stages.md), at the end of this part, runs this configuration for real: with the credentials and project from [Setting Up Google Cloud](../getting-started/gcp-setup.md), it plans, applies, and destroys the network. Until then, it's code to read.
 
 ## Best practices
 

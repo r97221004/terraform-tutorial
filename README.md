@@ -100,19 +100,20 @@ Every section is hands-on: you write some HCL, run `terraform plan`, read the di
 
 - A Linux, macOS, or WSL2 shell with basic command-line familiarity.
 - A **Google Cloud account with billing enabled**. Free trial credit covers every part except Part 9, but **free trial accounts can't use GPUs**: Part 9 needs a paid account (your remaining credit carries over) and GPU quota.
-- Terraform **1.11+** and the **gcloud CLI**. [Setup](docs/getting-started/setup.md), in Part 1, installs both, signs you in, and creates a sandbox project with a budget alert.
+- Terraform **1.11+** and the **gcloud CLI**. Part 1 installs both: [Installing Terraform](docs/getting-started/install-terraform.md), then [Setting Up Google Cloud](docs/getting-started/gcp-setup.md), which also signs you in and creates a sandbox project with a budget alert.
 
-> 💸 **About cost.** Parts 1 and 4 cost nothing: Part 1 creates only a project and a budget, and Part 4 only local files. Parts 2 and 3 build a small network and a state bucket, with nothing running in them, for next to nothing. Parts 5–8 use resources that are free or cost cents (GCS buckets, VPCs, service accounts, firewall rules). Part 9 runs **GKE and GPUs, which bill by the hour**. Every chapter ends with a cleanup step, and [Setup](docs/getting-started/setup.md) has you create a **budget alert** before any cloud resource. Use a dedicated sandbox project so that deleting the whole project is always your last-resort cleanup.
+> 💸 **About cost.** Parts 1 and 4 cost nothing: Part 1 creates only a project and a budget, and Part 4 only local files. Parts 2 and 3 build a small network and a state bucket, with nothing running in them, for next to nothing. Parts 5–8 use resources that are free or cost cents (GCS buckets, VPCs, service accounts, firewall rules). Part 9 runs **GKE and GPUs, which bill by the hour**. Every chapter ends with a cleanup step, and [Setting Up Google Cloud](docs/getting-started/gcp-setup.md) has you create a **budget alert** before any cloud resource. Use a dedicated sandbox project so that deleting the whole project is always your last-resort cleanup.
 
 > 📋 **About the output shown.** Plans, errors, and test results in the docs come from real runs of Terraform 1.16 and google provider 8.7, against a sandbox project ID or local mock APIs, and of Terraform 1.17 for the local-only chapters and Part 2. Your project ID, project number, emails, lock IDs, and timestamps will differ; a few outputs that depend on running cloud resources (such as `kubectl get nodes`) are illustrative and say so where it matters.
 
-Start with [Setup](docs/getting-started/setup.md). If you already have Terraform, the gcloud CLI, and a sandbox project, check its [Verify](docs/getting-started/setup.md#verify) step and skip ahead.
+Start with Part 1. If you already have Terraform, the gcloud CLI, and a sandbox project, run the checks in [Verify](docs/getting-started/gcp-setup.md#verify) and skip ahead.
 
 ## Table of Contents
 
 **Part 1 — Getting Started**
 
-- [**Setup**](docs/getting-started/setup.md): install Terraform and the gcloud CLI, sign in, and create a sandbox project with a budget alert.
+- [**Installing Terraform**](docs/getting-started/install-terraform.md): install it from HashiCorp's official repository, and check the version.
+- [**Setting Up Google Cloud**](docs/getting-started/gcp-setup.md): install the gcloud CLI, sign in, and create a sandbox project with a budget alert.
 
 **Part 2 — Infrastructure as Code Concepts**
 

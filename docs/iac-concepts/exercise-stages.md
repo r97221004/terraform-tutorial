@@ -12,7 +12,7 @@ All the output below comes from a real run against a sandbox project, `tf-tutori
 
 ## Before you start
 
-You need everything from [Setup](../getting-started/setup.md): the gcloud CLI, both sign-ins, and your project in `TF_VAR_project_id`, which the configuration's `project_id` variable reads. Check them with Setup's [Verify](../getting-started/setup.md#verify) step.
+You need everything from [Setting Up Google Cloud](../getting-started/gcp-setup.md): the gcloud CLI, both sign-ins, and your project in `TF_VAR_project_id`, which the configuration's `project_id` variable reads. Check them with its [Verify](../getting-started/gcp-setup.md#verify) step.
 
 Two more checks. The **Compute Engine API** must be on: the manual exercise turned it on, and if you skipped that exercise, turn it on now. It takes a minute, and running it again does no harm:
 
