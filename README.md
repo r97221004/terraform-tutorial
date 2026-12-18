@@ -132,6 +132,7 @@ If it doesn't, follow [Setup](docs/getting-started/setup.md). The GCP setup come
 - [**Why Terraform?**](docs/iac-concepts/why-terraform.md): what sets Terraform apart from other IaC tools.
 - [**Terraform's Architecture**](docs/iac-concepts/terraform-architecture.md): core, providers, state, and how they talk.
 - [**Stages of Provisioning Infrastructure**](docs/iac-concepts/provisioning-stages.md): plan, apply, and destroy: what goes in, what comes out, and what each one changes.
+- [**Exercise: Exploring Terraform Stages**](docs/iac-concepts/exercise-stages.md): run each stage yourself, and watch what it reads, changes, and records.
 
 **Part 3 — Core Language**
 

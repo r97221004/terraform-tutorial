@@ -157,8 +157,6 @@ Apply can delete things too. The difference is what you're asking for:
 
 Use apply for day-to-day changes, deletions included. Keep destroy for tearing down a whole environment.
 
-That completes Part 2: what Infrastructure as Code is, what it buys you, why Terraform, and how it works inside. Part 3 turns to the language itself, starting with the block at the top of every configuration you've seen: [Providers & Version Pinning](../core-language/providers.md).
-
 ## Best practices
 
 - **Run `plan` before every `apply`**, and read it, especially anything marked `-` or `-/+`.
@@ -169,4 +167,4 @@ That completes Part 2: what Infrastructure as Code is, what it buys you, why Ter
 
 ---
 
-[← Terraform's Architecture](terraform-architecture.md) · [↑ Contents](../../README.md) · [Providers & Version Pinning →](../core-language/providers.md)
+[← Terraform's Architecture](terraform-architecture.md) · [↑ Contents](../../README.md) · [Exercise: Exploring Terraform Stages →](exercise-stages.md)

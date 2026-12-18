@@ -238,4 +238,4 @@ terraform destroy
 
 ---
 
-[← Stages of Provisioning Infrastructure](../iac-concepts/provisioning-stages.md) · [↑ Contents](../../README.md) · [Resources & Data Sources →](resources-and-data-sources.md)
+[← Exercise: Exploring Terraform Stages](../iac-concepts/exercise-stages.md) · [↑ Contents](../../README.md) · [Resources & Data Sources →](resources-and-data-sources.md)
