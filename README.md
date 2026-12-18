@@ -141,7 +141,7 @@ If it doesn't, follow [Setup](docs/getting-started/setup.md). The GCP setup come
 - [**Exercise: Our First Terraform Project**](docs/building-blocks/exercise-first-project.md): write a configuration from scratch: two providers, a random suffix, and a bucket.
 - [**Exercise: Exploring the Most Common CLI Commands**](docs/building-blocks/exercise-cli.md): run the first project through init, fmt, validate, plan, apply, show, state list, output, and destroy.
 - [**Terraform State**](docs/building-blocks/terraform-state.md): what the state file records, why it holds secrets, drift, and locking.
-- [**Demo: Inspecting the State of Our Project**](docs/building-blocks/demo-inspecting-state.md): read a real state file, and the commands that show it.
+- [**Demo: Inspecting the State of Our Project**](docs/building-blocks/demo-inspecting-state.md): watch the state, lock, and backup files through plan, apply, and destroy, and read state with commands.
 - [**Backends in Terraform**](docs/building-blocks/backends.md): where state is stored, and why a team stores it remotely.
 - [**Exercise: Setting Up a Remote GCS Backend**](docs/building-blocks/exercise-gcs-backend.md): move state into a Cloud Storage bucket, with locking.
 - [**Exercise: Partial Backend Configuration**](docs/building-blocks/exercise-partial-backend.md): keep environment-specific backend settings out of the code.
