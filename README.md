@@ -137,7 +137,7 @@ If it doesn't, follow [Setup](docs/getting-started/setup.md). The GCP setup come
 **Part 3 — Terraform's Building Blocks**
 
 - [**Introduction to HCL**](docs/building-blocks/intro-hcl.md): the HashiCorp Configuration Language: blocks, arguments, and expressions.
-- [**Terraform Configuration**](docs/building-blocks/terraform-configuration.md): the terraform block, and how a configuration's files fit together.
+- [**Terraform Configuration**](docs/building-blocks/terraform-configuration.md): the terraform block: required Terraform and provider versions, backend, and version constraints.
 - [**Exercise: Our First Terraform Project**](docs/building-blocks/exercise-first-project.md): write a configuration from scratch and create its resources.
 - [**Exercise: Exploring the Most Common CLI Commands**](docs/building-blocks/exercise-cli.md): the Terraform commands you'll use every day, beyond plan and apply.
 - [**Terraform State**](docs/building-blocks/terraform-state.md): what the state file records, and why Terraform needs it.
