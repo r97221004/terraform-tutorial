@@ -4,12 +4,14 @@
 
 ---
 
-Everything so far ran on your own disk. From here on, Terraform creates real resources in GCP, through the **google provider**. Before it can, it needs two things:
+Part 3 ran on your own disk. From here on, Terraform creates real resources in GCP, through the **google provider**. Before it can, it needs two things:
 
 1. A **credential**: whose identity Terraform acts as.
 2. A **role**: what that identity is allowed to do in the project.
 
 This chapter sets up both, then proves they work by creating a bucket. In between the two, you'll create a sandbox project and a budget alert. The role check needs a project to check against, and the budget has to exist before anything that costs money.
+
+If you did the [exercises in Part 2](../iac-concepts/exercise-stages.md), you already have the gcloud CLI, credentials, a project, and a budget alert. Read steps 1 to 4 anyway, to understand what you set up, and skip the commands you've already run.
 
 ## 1. Install the gcloud CLI
 

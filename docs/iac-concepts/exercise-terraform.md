@@ -6,7 +6,7 @@
 
 In [Exercise: Creating Infrastructure Manually](exercise-manual.md), a VPC with two subnets and Cloud NAT took five screens and about twenty fields. This chapter writes the same network as a Terraform configuration, so you can see what Infrastructure as Code looks like in practice.
 
-This is a **sneak peek**. You'll read the code, not run it yet. Running Terraform against Google Cloud needs the gcloud CLI and credentials, which you'll set up in Part 4. Don't worry if some of the syntax is new: every piece of it gets its own chapter later. For now, notice how much shorter and clearer the code is than the steps it replaces.
+This is a **sneak peek**. You'll read the code, not run it yet: you'll run it in the last exercise of this part, after [Stages of Provisioning Infrastructure](provisioning-stages.md) explains what each command does. Don't worry if some of the syntax is new: every piece of it gets its own chapter later. For now, notice how much shorter and clearer the code is than the steps it replaces.
 
 ## The configuration
 
@@ -175,19 +175,9 @@ The manual exercise ended with three questions. With the code, each has a short 
 
 **How do you delete exactly this, and nothing else?** `terraform destroy`. It removes what this configuration created, in the right order, and nothing else.
 
-## Try it later
+## Run it later
 
-You don't need to run this now. Once you've finished [Connecting to GCP](../state/google-provider.md) in Part 4, which installs the gcloud CLI and sets up credentials, come back and try it. First make sure the network from the manual exercise is deleted, because this code uses the same names:
-
-```bash
-cd examples/iac-concepts/exercise-terraform
-terraform init      # download the google provider
-terraform plan      # preview: 5 to add, 0 to change, 0 to destroy
-terraform apply     # create it, after you type yes
-terraform destroy   # delete it all, after you type yes
-```
-
-[Core Workflow](../getting-started/core-workflow.md) in Part 1 already walked through these four commands, on local files.
+[Exercise: Exploring Terraform Stages](exercise-stages.md), at the end of this part, runs this configuration for real: it sets up credentials, then plans, applies, and destroys the network. Until then, it's code to read.
 
 ## Best practices
 
