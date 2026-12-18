@@ -4,7 +4,7 @@
 
 ---
 
-Every `apply` you've run left a `terraform.tfstate` file behind. [Core Workflow](../getting-started/core-workflow.md) told you not to edit it or commit it, and showed drift once. This chapter explains what's in the file, why Terraform can't work without it, how to inspect it safely, and how to detect and handle drift as a routine, not a surprise.
+Every `apply` you've run left a `terraform.tfstate` file behind. [Terraform State](../building-blocks/terraform-state.md) explained what it's for, and showed drift once, on a local file. This chapter explains what's in the file, why Terraform can't work without it, how to inspect it safely, and how to detect and handle drift as a routine, not a surprise.
 
 ## Before you start
 
@@ -252,7 +252,7 @@ last "terraform apply" which may have affected this plan:
 Plan: 0 to add, 1 to change, 0 to destroy.
 ```
 
-In [Core Workflow](../getting-started/core-workflow.md#6-drift-someone-changes-it-by-hand), a deleted local file could only be recreated. A bucket label can be changed in place, so the plan is more precise: a `Note: Objects have changed outside of Terraform` section shows exactly what changed, followed by an in-place update that reverts it.
+In [Terraform State](../building-blocks/terraform-state.md#refresh-and-drift), an edited local file could only be recreated. A bucket label can be changed in place, so the plan is more precise: a `Note: Objects have changed outside of Terraform` section shows exactly what changed, followed by an in-place update that reverts it.
 
 ### Deleted outside Terraform
 

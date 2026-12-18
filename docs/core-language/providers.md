@@ -13,7 +13,7 @@ cd examples/core-language/providers
 terraform init
 ```
 
-This example uses the two providers you already know from [Getting Started](../getting-started/core-workflow.md): `random` generates a name, and `local` writes it to a file. The resources are deliberately boring; the interesting part is `versions.tf` and the lock file.
+This example uses the two providers you already know from [Terraform State](../building-blocks/terraform-state.md): `random` generates a name, and `local` writes it to a file. The resources are deliberately boring; the interesting part is `versions.tf` and the lock file.
 
 ## What a provider is
 

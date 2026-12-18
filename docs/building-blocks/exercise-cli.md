@@ -1,6 +1,6 @@
 # Exercise: Exploring the Most Common CLI Commands
 
-> Run the project from the last exercise through the commands you'll use every day: `init`, `fmt`, `validate`, `plan`, `apply`, `show`, `state list`, `output`, and `destroy`.
+> Run the project from the last exercise through the commands you'll use every day: `init`, `fmt`, `validate`, `plan`, `apply`, `show`, `state list`, `output`, and `destroy`, and read a plan that updates in place or replaces.
 
 ---
 
@@ -335,6 +335,90 @@ example-bucket-3815625144a5
 ```
 
 `-raw` prints the bare value, without quotes, for use in scripts: `gcloud storage ls "gs://$(terraform output -raw bucket_name)"`.
+
+## Change something
+
+A plan shows more than creates and deletes. Change the bucket and see what Terraform would do about it. Each change shows a different one of [the four symbols](../iac-concepts/provisioning-stages.md#the-four-symbols).
+
+### An update in place: `~`
+
+Add labels to the bucket in `main.tf`:
+
+```hcl
+resource "google_storage_bucket" "example_bucket" {
+  name                        = "example-bucket-${random_id.bucket_suffix.hex}"
+  location                    = "US-CENTRAL1"
+  uniform_bucket_level_access = true
+
+  labels = {
+    env = "dev"
+  }
+}
+```
+
+```bash
+terraform plan
+```
+
+```text
+  # google_storage_bucket.example_bucket will be updated in-place
+  ~ resource "google_storage_bucket" "example_bucket" {
+      ~ effective_labels            = {
+          + "env"                        = "dev"
+            # (1 unchanged element hidden)
+        }
+        id                          = "example-bucket-3815625144a5"
+      ~ labels                      = {
+          + "env" = "dev"
+        }
+        name                        = "example-bucket-3815625144a5"
+      ~ terraform_labels            = {
+          + "env"                        = "dev"
+            # (1 unchanged element hidden)
+        }
+        # (15 unchanged attributes hidden)
+
+        # (2 unchanged blocks hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+```
+
+Labels can change on a live bucket, so the plan says **`~` update in place**: the same bucket, with one setting changed. Lines marked `~` inside show the old and new values; `+` inside a map is a new entry. `effective_labels` and `terraform_labels` change too, because they're the provider's view of all the labels, including its own `goog-terraform-provisioned`. Apply it:
+
+```bash
+terraform apply
+```
+
+```text
+google_storage_bucket.example_bucket: Modifying... [id=example-bucket-3815625144a5]
+google_storage_bucket.example_bucket: Modifications complete after 2s [id=example-bucket-3815625144a5]
+
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+```
+
+### A replacement: `-/+`
+
+Now change the bucket's `location` from `"US-CENTRAL1"` to `"US-EAST1"`, and plan, **without applying**:
+
+```text
+  # google_storage_bucket.example_bucket must be replaced
+-/+ resource "google_storage_bucket" "example_bucket" {
+      ~ id                          = "example-bucket-3815625144a5" -> (known after apply)
+      ~ location                    = "US-CENTRAL1" -> "US-EAST1" # forces replacement
+        name                        = "example-bucket-3815625144a5"
+      ...
+      ~ url                         = "gs://example-bucket-3815625144a5" -> (known after apply)
+        # (7 unchanged attributes hidden)
+      ...
+    }
+
+Plan: 1 to add, 0 to change, 1 to destroy.
+```
+
+A bucket can't move to another location, so the only way to give it a new one is to delete it and create another: **`-/+` must be replaced**. `# forces replacement` marks the argument responsible. The summary counts it as one add and one destroy, not a change.
+
+For this empty bucket, that would be harmless. For a bucket holding model weights, the same one-word edit means deleting every object in it. The plan is the only place that tells you, which is why you read every plan before you approve it. Put the location back to `"US-CENTRAL1"`, and keep the labels.
 
 ## `terraform destroy`: remove it all
 

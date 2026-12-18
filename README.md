@@ -119,7 +119,6 @@ If it doesn't, follow [Setup](docs/getting-started/setup.md). The GCP setup come
 **Part 1 — Getting Started**
 
 - [**Setup**](docs/getting-started/setup.md): install Terraform; the Google Cloud tools come later.
-- [**Core Workflow**](docs/getting-started/core-workflow.md): `init` → `plan` → `apply` → `destroy` on local resources, no cloud account needed.
 - [**Anatomy of HCL**](docs/getting-started/hcl-anatomy.md): blocks, arguments, and expressions.
 
 **Part 2 — Infrastructure as Code Concepts**
@@ -138,7 +137,7 @@ If it doesn't, follow [Setup](docs/getting-started/setup.md). The GCP setup come
 - [**Introduction to HCL**](docs/building-blocks/intro-hcl.md): the HashiCorp Configuration Language: blocks, arguments, and expressions.
 - [**Terraform Configuration**](docs/building-blocks/terraform-configuration.md): the terraform block: required Terraform and provider versions, backend, and version constraints.
 - [**Exercise: Our First Terraform Project**](docs/building-blocks/exercise-first-project.md): write a configuration from scratch: two providers, a random suffix, and a bucket.
-- [**Exercise: Exploring the Most Common CLI Commands**](docs/building-blocks/exercise-cli.md): run the first project through init, fmt, validate, plan, apply, show, state list, output, and destroy.
+- [**Exercise: Exploring the Most Common CLI Commands**](docs/building-blocks/exercise-cli.md): run the first project through init, fmt, validate, plan, apply, show, state list, output, and destroy, and read updates and replacements in a plan.
 - [**Terraform State**](docs/building-blocks/terraform-state.md): what the state file records, why it holds secrets, drift, and locking.
 - [**Demo: Inspecting the State of Our Project**](docs/building-blocks/demo-inspecting-state.md): watch the state, lock, and backup files through plan, apply, and destroy, and read state with commands.
 - [**Backends in Terraform**](docs/building-blocks/backends.md): where state is stored, and why a team stores it remotely.

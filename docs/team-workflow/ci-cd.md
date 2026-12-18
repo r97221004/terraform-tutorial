@@ -326,7 +326,7 @@ Everything from [Testing & Code Quality](testing-and-quality.md) and [Security S
 ```
 
 - **`environment: production`** pauses the job until a required reviewer approves it in the GitHub UI. Before approving, open the run summary and inspect the deployment plan generated from `main`. The apply provider checks the environment claim directly; it does not depend on GitHub's legacy or immutable `sub` format.
-- **The apply uses the saved plan from the plan job of the same post-merge run.** That guarantees the approved deployment run applies its saved artifact rather than calculating an unreviewed plan during `apply` ([Core Workflow](../getting-started/core-workflow.md#7-saved-plans-apply-exactly-what-you-reviewed)). If state changes in between, Terraform refuses the stale plan.
+- **The apply uses the saved plan from the plan job of the same post-merge run.** That guarantees the approved deployment run applies its saved artifact rather than calculating an unreviewed plan during `apply` ([saved plans](../building-blocks/exercise-cli.md#save-the-plan-with--out)). If state changes in between, Terraform refuses the stale plan.
 - **`concurrency`** queues applies one after another; with the state lock as a second safety net.
 
 The workflow files pass [actionlint](https://github.com/rhysd/actionlint), the linter for GitHub Actions; run it on your copies after editing them.

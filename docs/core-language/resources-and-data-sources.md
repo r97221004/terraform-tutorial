@@ -149,7 +149,7 @@ Every resource has a page on the Registry, for example [local_file](https://regi
 | **Timeouts** | how long create/update/delete may take before Terraform gives up, and how to raise it with a `timeouts { }` block (GKE clusters need this) |
 | **Import** | the ID format for bringing an existing object under management |
 
-Arguments that **force replacement** (the `-/+` from [Core Workflow](../getting-started/core-workflow.md)) aren't always called out in the docs. The plan always marks them with `# forces replacement`, so read the plan before you trust your assumptions.
+Arguments that **force replacement** (the `-/+` from [the four symbols](../iac-concepts/provisioning-stages.md#the-four-symbols)) aren't always called out in the docs. The plan always marks them with `# forces replacement`, so read the plan before you trust your assumptions.
 
 To see the schema of every resource and data source in your installed providers, ask Terraform itself:
 

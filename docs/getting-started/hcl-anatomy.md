@@ -8,7 +8,7 @@ Terraform configurations are written in **HCL** (HashiCorp Configuration Languag
 
 ## Before you start
 
-Like [Core Workflow](core-workflow.md), this chapter uses only local resources: a generated name and a file that refers to it, split into the conventional files:
+This chapter uses only local resources, so it needs no cloud account: a generated name and a file that refers to it, split into the conventional files:
 
 ```bash
 cd examples/getting-started/hcl-anatomy
@@ -396,8 +396,8 @@ terraform destroy
 
 Watch the order in the output: the file is destroyed before the name, which is the dependency graph running in reverse.
 
-That completes Part 1: you can install Terraform, run the core workflow, and read HCL. Part 2 steps back to look at Infrastructure as Code itself, why it exists and how Terraform works inside, starting with [What Is Infrastructure as Code?](../iac-concepts/what-is-iac.md).
+That completes Part 1: you can install Terraform and read HCL. Part 2 steps back to look at Infrastructure as Code itself, why it exists and how Terraform works inside, starting with [What Is Infrastructure as Code?](../iac-concepts/what-is-iac.md).
 
 ---
 
-[← Core Workflow](core-workflow.md) · [↑ Contents](../../README.md) · [What Is Infrastructure as Code? →](../iac-concepts/what-is-iac.md)
+[← Setup](setup.md) · [↑ Contents](../../README.md) · [What Is Infrastructure as Code? →](../iac-concepts/what-is-iac.md)

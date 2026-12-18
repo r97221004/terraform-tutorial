@@ -6,7 +6,7 @@
 
 [Terraform's Architecture](terraform-architecture.md) showed **who** does what: core plans and keeps state, and providers call the APIs. This chapter follows the work through time. Terraform provisions and manages infrastructure in three stages: **plan**, **apply**, and **destroy**. Each takes something in, works with the providers, and produces something.
 
-Before any of them, two steps happen once per configuration: you **write** the `.tf` files, and `terraform init` **installs** the providers they declare. [Core Workflow](../getting-started/core-workflow.md) in Part 1 ran all of these commands on local files; here's what happens inside each one.
+Before any of them, two steps happen once per configuration: you **write** the `.tf` files, and `terraform init` **installs** the providers they declare. Here's what happens inside each stage; [Exercise: Exploring Terraform Stages](exercise-stages.md) then runs them yourself.
 
 ```mermaid
 ---
@@ -87,7 +87,20 @@ flowchart LR
 
 Notice what decides a create: the **state**, not the cloud. Terraform knows only the objects its state lists, so if a network named `demo-vpc` already exists but was made by hand, the plan still says to create one, and the apply fails because the name is taken. That's why the [manual exercise](exercise-manual.md#clean-up) had you delete its network before running the Terraform version.
 
-The plan uses the same symbols every time: `+` create, `~` update in place, `-` delete, and `-/+` delete and recreate. [The four symbols](../getting-started/core-workflow.md#the-four-symbols) explains each one and its risk. The plan ends with a one-line summary, like this one for the [Terraform exercise](exercise-terraform.md) network on an empty project:
+### The four symbols
+
+Every plan uses the same notation. Learn these and you can read any plan:
+
+| Symbol | Meaning | Risk |
+|---|---|---|
+| `+` | create | Low: something new appears |
+| `~` | update in place | Usually low: the resource keeps its identity |
+| `-` | destroy | **High**: the resource and its data are gone |
+| `-/+` | destroy, then create a replacement | **High**: same address, but a brand-new resource. Data doesn't carry over |
+
+Whether a change is `~` or `-/+` depends on the argument, not on you: some settings can change on a live object, such as a bucket's labels, and some can't, such as its location. The plan marks the argument that forces a replacement with `# forces replacement`. For a bucket holding model weights, `-/+` means deleting the bucket and every object in it, so read every plan before you approve it. [Exercise: Exploring the Most Common CLI Commands](../building-blocks/exercise-cli.md#change-something) shows both on a real bucket.
+
+The plan ends with a one-line summary, like this one for the [Terraform exercise](exercise-terraform.md) network on an empty project:
 
 ```text
 Plan: 5 to add, 0 to change, 0 to destroy.
@@ -111,7 +124,7 @@ Plan: 5 to add, 0 to change, 0 to destroy.
 Two details about how apply gets its plan:
 
 - **`terraform apply` on its own makes a fresh plan first.** It shows you the plan and waits for you to type `yes`. That's how you'll usually run it.
-- **`terraform apply` with a saved plan file applies exactly that plan**, without asking again. You make the file with `terraform plan -out=…`. If the state has changed since the plan was made, because another apply ran in between, Terraform refuses to apply it, and you plan again. Teams use saved plans so that what was reviewed is exactly what runs: see [Saved plans](../getting-started/core-workflow.md#7-saved-plans-apply-exactly-what-you-reviewed).
+- **`terraform apply` with a saved plan file applies exactly that plan**, without asking again. You make the file with `terraform plan -out=…`. If the state has changed since the plan was made, because another apply ran in between, Terraform refuses to apply it, and you plan again. Teams use saved plans so that what was reviewed is exactly what runs: [Exercise: Exploring the Most Common CLI Commands](../building-blocks/exercise-cli.md#save-the-plan-with--out) shows how.
 
 **If an apply fails halfway**, nothing is rolled back. The changes that finished are real, and they're in the state; the one that failed, and anything waiting on it, didn't happen. Fix the cause and run `terraform apply` again: the new plan contains only what's left to do.
 

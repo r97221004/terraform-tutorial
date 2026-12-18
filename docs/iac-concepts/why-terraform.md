@@ -62,7 +62,7 @@ The VPC comes first, because everything refers to it. Then the router and both s
 
 ## 5. A plan before every apply
 
-Terraform separates **deciding** what to change from **changing** it. `terraform plan` shows every create, update, and delete it would make, and changes nothing. `terraform apply` makes the changes, after showing the plan again and asking you to confirm. You can also save a plan to a file and apply exactly that plan later, which is how teams review a change before it runs. [Core Workflow](../getting-started/core-workflow.md#7-saved-plans-apply-exactly-what-you-reviewed) shows both.
+Terraform separates **deciding** what to change from **changing** it. `terraform plan` shows every create, update, and delete it would make, and changes nothing. `terraform apply` makes the changes, after showing the plan again and asking you to confirm. You can also save a plan to a file and apply exactly that plan later, which is how teams review a change before it runs. [Exercise: Exploring the Most Common CLI Commands](../building-blocks/exercise-cli.md#save-the-plan-with--out) shows both.
 
 ## 6. Guards and checks
 
