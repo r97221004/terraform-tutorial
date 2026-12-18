@@ -1,10 +1,10 @@
 # Setup
 
-> Install Terraform. That's all Parts 1–3 need.
+> Install Terraform. It's the only tool you need until Part 4.
 
 ---
 
-The first half of this guide runs entirely on your own machine: [Part 1](core-workflow.md) through [Part 3](../core-language/providers.md) manage local files and generated values, so you need no cloud account yet. You'll set up GCP, with a sandbox project, a budget alert, and credentials, at the start of Part 4 in [Connecting to GCP](../state/google-provider.md).
+Most of the first half of this guide runs on your own machine: [Part 1](core-workflow.md) and [Part 3](../core-language/providers.md) manage local files and generated values. The exception is the [exercise in Part 2](../iac-concepts/exercise-manual.md), which builds a small network in the Google Cloud Console, so it needs a Google Cloud account, but no other tools. You'll set up GCP, with a sandbox project, a budget alert, and credentials, at the start of Part 4 in [Connecting to GCP](../state/google-provider.md).
 
 Commands assume Ubuntu, Debian, or WSL2. On macOS, follow the linked official instructions; everything after installation is the same.
 

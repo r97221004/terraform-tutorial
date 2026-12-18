@@ -114,7 +114,7 @@ One caveat: destroying an environment deletes its data too. Keep what you can't 
 - **The tool can list what it manages.** Terraform can list every resource a configuration created, with its details, without you opening the Console. [Inspecting state](../state/state-basics.md#inspecting-state) shows the commands.
 - **Run logs.** When the tool runs in CI/CD, every plan and apply is logged and kept for a while. When something goes wrong, you can see exactly what changed, when, and from which commit.
 
-These benefits are why IaC is now the standard way to manage infrastructure. The next chapter lets you see the difference for yourself: you'll build the same thing twice, once by hand and once with Terraform.
+These benefits are why IaC is now the standard way to manage infrastructure. The next two chapters let you see the difference for yourself: you'll build the same network twice, once by hand and once with Terraform.
 
 ## Best practices
 
@@ -126,4 +126,4 @@ These benefits are why IaC is now the standard way to manage infrastructure. The
 
 ---
 
-[← What Is Infrastructure as Code?](what-is-iac.md) · [↑ Contents](../../README.md) · [Exercise: Manually vs. with Terraform →](manual-vs-terraform.md)
+[← What Is Infrastructure as Code?](what-is-iac.md) · [↑ Contents](../../README.md) · [Exercise: Creating Infrastructure Manually →](exercise-manual.md)

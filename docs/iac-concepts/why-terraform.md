@@ -8,4 +8,4 @@
 
 ---
 
-[← Exercise: Manually vs. with Terraform](manual-vs-terraform.md) · [↑ Contents](../../README.md) · [Terraform's Architecture →](terraform-architecture.md)
+[← Exercise: Creating Infrastructure with Terraform](exercise-terraform.md) · [↑ Contents](../../README.md) · [Terraform's Architecture →](terraform-architecture.md)
