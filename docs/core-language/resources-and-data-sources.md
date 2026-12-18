@@ -139,7 +139,7 @@ Anything you set, or that Terraform can work out before creating anything, is sh
 
 ### Reading the provider docs
 
-Every resource has a page on the Registry, for example [local_file](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/file) or, from Part 4 on, [google_storage_bucket](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket). You'll read dozens of these, and they all have the same layout:
+Every resource has a page on the Registry, for example [local_file](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/file) or, from Part 4 on, [google_storage_bucket](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket). You toured one in [Terraform's Architecture](../iac-concepts/terraform-architecture.md#tour-the-google-provider). You'll read dozens of these, and they all have the same layout:
 
 | Section | What it tells you |
 |---|---|

@@ -17,61 +17,19 @@ This example uses the two providers you already know from [Getting Started](../g
 
 ## What a provider is
 
-```mermaid
----
-config:
-  look: handDrawn
-  theme: default
-  themeVariables:
-    fontFamily: '"Comic Sans MS", "Comic Sans", "Segoe Print", "Bradley Hand", cursive'
-    lineColor: '#64748B'
-    edgeLabelBackground: '#475569'
-  themeCSS: |
-    .edgeLabel, .edgeLabel p, .edgeLabel span { color: #FFFFFF !important; }
----
-flowchart LR
-    reg[("📚 Terraform Registry<br/>registry.terraform.io")]
-    core["🛠️ Terraform core<br/>plan · graph · state"]
+[Terraform's Architecture](../iac-concepts/terraform-architecture.md#core-and-providers) introduced the split: **Terraform core** reads your configuration, plans, and keeps state, and a **provider** is a separate program that knows one platform's resources and calls its API. Three details matter for this chapter:
 
-    subgraph plugins["🔌 Providers"]
-        direction TB
-        random["random"]
-        local["local"]
-        google["google"]
-    end
-
-    targets["💻 random values · local files<br/>☁️ GCP APIs"]
-
-    reg -. "terraform init<br/>downloads" .-> plugins
-    core <==>|"RPC"| plugins
-    plugins --> targets
-
-    classDef ctrl fill:#0F172A,stroke:#2563EB,stroke-width:2px,color:#FFFFFF
-    classDef eng fill:#7B42BC,stroke:#4C1D95,stroke-width:3px,color:#FFFFFF
-    classDef tgt fill:#0F172A,stroke:#16A34A,stroke-width:2px,color:#FFFFFF
-    class core eng
-    class random,local,google ctrl
-    class reg,targets tgt
-    style plugins fill:#000000,stroke:#94A3B8,color:#FFFFFF,fillStyle:solid
-```
-
-- **Terraform core** reads your configuration, builds the dependency graph, computes plans, and manages state. It's the same binary whatever you manage.
-- **A provider** is a separate executable that core starts and talks to over RPC. It knows the schema of every resource it offers (which arguments exist, which force replacement) and how to make the change: write a file, generate a value, or call a cloud API. `terraform init` downloads it from the [Terraform Registry](https://registry.terraform.io) into `.terraform/`.
+- **Core and providers talk over RPC.** Core starts each provider as a child process; the provider declares the schema of every resource it offers, such as which arguments exist and which force replacement, and makes the changes core asks for.
+- **`terraform init` downloads providers** from the [Terraform Registry](https://registry.terraform.io) into `.terraform/`. Here that's `random` and `local`, which write to your disk instead of calling a cloud.
 - **Providers are versioned and released independently of Terraform.** Busy providers ship often; the google provider releases roughly every week. That's why pinning matters.
 
 Each provider has its own documentation on the Registry, with a page per resource. [hashicorp/random](https://registry.terraform.io/providers/hashicorp/random/latest/docs) documents `random_pet`; from Part 4 on, [hashicorp/google](https://registry.terraform.io/providers/hashicorp/google/latest/docs) is the page you'll have open most.
 
 ### Who publishes a provider
 
-The Registry hosts thousands of providers, and they aren't equally trustworthy. Each one's page shows a badge for its tier:
+Every provider on the Registry is in one of three [tiers](../iac-concepts/terraform-architecture.md#tiers-who-publishes-a-provider): **Official** (HashiCorp), **Partner** (another company, verified by HashiCorp), or **Community** (anyone). Two details matter when you pick one.
 
-| Tier | Published by | Examples |
-|---|---|---|
-| **Official** | HashiCorp | `hashicorp/random`, `hashicorp/local`, `hashicorp/google` |
-| **Partner** | the company that makes the platform, verified by HashiCorp | providers for monitoring, database, and DNS services, published by those vendors |
-| **Community** | anyone | small or niche integrations, maintained by individuals |
-
-The namespace in `source` (`hashicorp/` in `hashicorp/random`) tells you who publishes it. A community provider can be perfectly good, but before you depend on one, check what you'd check for any dependency: who maintains it, how recently it was released, and whether its issues get answers. The lock file's checksums protect you from a tampered download; they can't tell you whether the publisher is someone you should trust.
+First, the namespace in `source` (`hashicorp/` in `hashicorp/random`) tells you who publishes it. Second, the lock file's checksums protect you from a tampered download, but they can't tell you whether the publisher is someone you should trust: that's still your call.
 
 ## Declaring providers: `required_providers`
 
