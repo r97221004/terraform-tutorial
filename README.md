@@ -43,7 +43,7 @@
 - [**Exercise: Setting Up a Remote GCS Backend**](docs/building-blocks/exercise-gcs-backend.md): create a state bucket, move state into it, watch the lock, and migrate to a new prefix.
 - [**Exercise: Partial Backend Configuration**](docs/building-blocks/exercise-partial-backend.md): an empty backend block, settings from a file and the command line, and one set of code with separate dev and prod states.
 - [**Terraform Providers**](docs/building-blocks/terraform-providers.md): what providers add, declaring them, configuring them in the root module, and pinning their versions.
-- [**Exercise: Working with Providers**](docs/building-blocks/exercise-providers.md): provider versions, aliases, and several providers in one configuration.
+- [**Exercise: Working with Providers**](docs/building-blocks/exercise-providers.md): the local name, two configurations of one provider with `alias`, and which provider version is really installed.
 
 **Part 4 — Core Language**
 
