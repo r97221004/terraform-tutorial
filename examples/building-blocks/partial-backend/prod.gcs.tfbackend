@@ -1,0 +1,3 @@
+# Backend settings for the prod environment.
+# Use with: terraform init -backend-config=prod.gcs.tfbackend
+prefix = "building-blocks/partial-backend/prod"
