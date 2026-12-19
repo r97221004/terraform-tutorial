@@ -4,7 +4,7 @@
 
 ---
 
-Arguments like `filename` and `content` are defined by the provider and passed to whatever it manages. **Meta-arguments** are different: they're defined by Terraform itself, work on every resource type, and change **how Terraform handles the resource**: how many copies to make, what order to make them in, and what to do when they change. A fifth, `provider`, picks which provider configuration a resource uses; this guide doesn't need it. This chapter covers the other four.
+Arguments like `filename` and `content` are defined by the provider and passed to whatever it manages. **Meta-arguments** are different: they're defined by Terraform itself, work on every resource type, and change **how Terraform handles the resource**: how many copies to make, what order to make them in, and what to do when they change. A fifth, `provider`, picks which provider configuration a resource uses, as in [Exercise: Working with Providers](../building-blocks/exercise-providers.md#2-two-configurations-of-one-provider). This chapter covers the other four.
 
 | Meta-argument | What it controls |
 |---|---|

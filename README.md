@@ -49,7 +49,7 @@
 
 - [**Introduction to Resources**](docs/resources/intro-resources.md): what resources are, why each type takes different arguments, how a block is tied to a real object, and local-only resources.
 - [**Resource Dependencies**](docs/resources/resource-dependencies.md): what Terraform creates in parallel and what in order, what happens when a resource fails, `depends_on`, and `replace_triggered_by`.
-- [**Introduction to Meta-Arguments**](docs/resources/intro-meta-arguments.md): the arguments every resource accepts: `depends_on`, `count`, `for_each`, `provider`, and `lifecycle`.
+- [**Introduction to Meta-Arguments**](docs/resources/intro-meta-arguments.md): what `count`, `for_each`, `provider`, `depends_on`, and `lifecycle` are for, and how to control replacing and destroying.
 - [**VPC and VM Project: Overview**](docs/resources/project-overview.md): what you'll build: a VPC, a subnet, firewall rules, and a VM serving NGINX.
 - [**VPC and VM Project: Launching the VPC and Subnet**](docs/resources/project-vpc-subnet.md): a custom-mode VPC with one public subnet.
 - [**VPC and VM Project: Routing to the Internet**](docs/resources/project-internet-route.md): the route to the default internet gateway, and what makes a subnet public.
