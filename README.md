@@ -45,7 +45,22 @@
 - [**Terraform Providers**](docs/building-blocks/terraform-providers.md): what providers add, declaring them, configuring them in the root module, and pinning their versions.
 - [**Exercise: Working with Providers**](docs/building-blocks/exercise-providers.md): the local name, two configurations of one provider with `alias`, and which provider version is really installed.
 
-**Part 4 — Core Language**
+**Part 4 — Resources**
+
+- [**Introduction to Resources**](docs/resources/intro-resources.md): what a resource block describes, and how Terraform creates, updates, replaces, and destroys it.
+- [**Resource Dependencies**](docs/resources/resource-dependencies.md): how references decide the order resources are created in, and when to use `depends_on`.
+- [**Introduction to Meta-Arguments**](docs/resources/intro-meta-arguments.md): the arguments every resource accepts: `depends_on`, `count`, `for_each`, `provider`, and `lifecycle`.
+- [**VPC and VM Project: Overview**](docs/resources/project-overview.md): what you'll build: a VPC, a subnet, firewall rules, and a VM serving NGINX.
+- [**VPC and VM Project: Launching the VPC and Subnet**](docs/resources/project-vpc-subnet.md): a custom-mode VPC with one public subnet.
+- [**VPC and VM Project: Routing to the Internet**](docs/resources/project-internet-route.md): the route to the default internet gateway, and what makes a subnet public.
+- [**VPC and VM Project: Extracting Common Labels**](docs/resources/project-common-labels.md): define shared labels once, and use them on every resource that supports them.
+- [**VPC and VM Project: Launching the VM**](docs/resources/project-vm.md): a Compute Engine VM in the subnet, with an external IP.
+- [**VPC and VM Project: Understanding Firewall Rules**](docs/resources/project-understanding-firewall.md): which traffic reaches a VM, and which is blocked by default.
+- [**VPC and VM Project: Creating Custom Firewall Rules**](docs/resources/project-custom-firewall.md): allow HTTP and HTTPS to the VM, selected by network tag.
+- [**VPC and VM Project: Deploying NGINX**](docs/resources/project-nginx.md): install NGINX with a startup script, and open the page in a browser.
+- [**VPC and VM Project: Wrap-Up and Destroying Resources**](docs/resources/project-wrap-up.md): review what you built, then destroy it all.
+
+**Part 5 — Core Language**
 
 - [**Providers & Version Pinning**](docs/core-language/providers.md): what a provider is, version constraints, and the lock file.
 - [**Resources & Data Sources**](docs/core-language/resources-and-data-sources.md): manage vs. read.
@@ -53,19 +68,19 @@
 - [**Expressions & Functions**](docs/core-language/expressions.md): `for`, conditionals, and `terraform console`.
 - [**Meta-Arguments**](docs/core-language/meta-arguments.md): `count`, `for_each`, `depends_on`, `lifecycle`, `-replace`, and provisioners.
 
-**Part 5 — State**
+**Part 6 — State**
 
 - [**State & Drift**](docs/state/state-basics.md): what state is and how to inspect it.
 - [**Remote Backend on GCS**](docs/state/remote-backend.md): shared state with locking.
 - [**Refactoring: moved, import, removed**](docs/state/refactoring.md): change addresses without destroying anything.
 
-**Part 6 — GCP Foundations**
+**Part 7 — GCP Foundations**
 
 - [**Projects & APIs**](docs/gcp-foundations/projects-and-apis.md): enabling services and labeling everything.
 - [**IAM & Service Accounts**](docs/gcp-foundations/iam.md): least privilege, and the authoritative-binding trap.
 - [**Secret Manager & Sensitive Values**](docs/gcp-foundations/secrets.md): secrets, and why state is sensitive.
 
-**Part 7 — GCP Services**
+**Part 8 — GCP Services**
 
 - [**Networking**](docs/gcp-services/networking.md): VPC, secondary ranges, Cloud NAT, and firewall rules.
 - [**Cloud Storage**](docs/gcp-services/cloud-storage.md): locations, storage classes, lifecycle rules, and `gcloud storage`.
@@ -74,13 +89,13 @@
 - [**Cloud Functions**](docs/gcp-services/cloud-functions.md): deploy source code, redeploy on change, and run on file uploads.
 - [**BigQuery**](docs/gcp-services/bigquery.md): datasets, tables, and views as code, and the schema change that deletes rows.
 
-**Part 8 — Modules & Environments**
+**Part 9 — Modules & Environments**
 
 - [**Writing Modules**](docs/modules/writing-modules.md): reusable units with a clean interface.
 - [**Using Registry Modules**](docs/modules/registry-modules.md): `terraform-google-modules`, pinned and understood.
 - [**Environments**](docs/modules/environments.md): dev and prod without copy-paste drift.
 
-**Part 9 — Kubernetes & AI Infra on GCP**
+**Part 10 — Kubernetes & AI Infra on GCP**
 
 - [**GKE Cluster**](docs/ai-infra/gke-cluster.md): Autopilot vs. Standard, private clusters, and release channels.
 - [**GPU Node Pools**](docs/ai-infra/gpu-node-pools.md): taints, drivers, Spot, scale-to-zero, and quotas.
@@ -88,7 +103,7 @@
 - [**Model Storage & Artifact Registry**](docs/ai-infra/model-storage.md): where weights and images live.
 - [**Kubernetes & Helm Providers**](docs/ai-infra/kubernetes-and-helm.md): deploy onto GKE, and the two-stage apply problem.
 
-**Part 10 — Team Workflow**
+**Part 11 — Team Workflow**
 
 - [**Testing & Code Quality**](docs/team-workflow/testing-and-quality.md): `fmt`, `validate`, tflint, and `terraform test`.
 - [**Security Scanning**](docs/team-workflow/security-scanning.md): Trivy and Checkov before apply.

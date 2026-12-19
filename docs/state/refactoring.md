@@ -359,7 +359,7 @@ terraform destroy
 gcloud storage buckets delete "gs://$TF_VAR_project_id-rf-handover"
 ```
 
-That completes Part 5. Next, Part 6 builds the GCP foundations every AI platform needs, starting with [Projects & APIs](../gcp-foundations/projects-and-apis.md).
+That completes Part 6. Next, Part 7 builds the GCP foundations every AI platform needs, starting with [Projects & APIs](../gcp-foundations/projects-and-apis.md).
 
 ---
 

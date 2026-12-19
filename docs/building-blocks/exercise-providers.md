@@ -216,7 +216,7 @@ terraform init
 - Reusing version 8.7.0 of hashicorp/google from the dependency lock file
 ```
 
-That's the lock file doing its job: whatever happened on your machine, the committed file decides which version everyone gets. [Providers & Version Pinning](../core-language/providers.md#upgrading-a-provider-on-purpose) in Part 4 shows how to upgrade on purpose.
+That's the lock file doing its job: whatever happened on your machine, the committed file decides which version everyone gets. [Providers & Version Pinning](../core-language/providers.md#upgrading-a-provider-on-purpose) in Part 5 shows how to upgrade on purpose.
 
 ## Best practices
 
@@ -245,4 +245,4 @@ rm -rf .terraform
 
 ---
 
-[← Terraform Providers](terraform-providers.md) · [↑ Contents](../../README.md) · [Providers & Version Pinning →](../core-language/providers.md)
+[← Terraform Providers](terraform-providers.md) · [↑ Contents](../../README.md) · [Introduction to Resources →](../resources/intro-resources.md)

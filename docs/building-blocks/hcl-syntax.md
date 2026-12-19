@@ -144,7 +144,7 @@ Everything to the right of `=` is an **expression**. It can be a literal like `"
 | Conditional | `var.env == "prod" ? 3 : 1` | one of two values |
 | Collection | `["a", "b"]`, `{ team = "ml" }` | a list, a map |
 
-Part 4 goes deep on [functions, `for` expressions, and conditionals](../core-language/expressions.md). For now, two forms matter most: references and templates.
+Part 5 goes deep on [functions, `for` expressions, and conditionals](../core-language/expressions.md). For now, two forms matter most: references and templates.
 
 ### References: how one thing points at another
 

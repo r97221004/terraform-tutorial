@@ -170,7 +170,7 @@ Plan: 2 to add, 0 to change, 0 to destroy.
 
 That's one set of code, two independent states. Don't apply it; this exercise only needs to see it. The bucket now holds an empty `prod/default.tfstate` next to dev's, created by `init`.
 
-Switching one working directory back and forth like this is easy to get wrong on your laptop: forget which environment you last initialized, and your next apply goes to the wrong one. It suits automation better. A CI/CD pipeline starts from a clean checkout every run, so it always runs `init`, and passes the backend file for the environment it's deploying. [Environments](../modules/environments.md) in Part 6 shows how to lay out code when you deploy several environments by hand.
+Switching one working directory back and forth like this is easy to get wrong on your laptop: forget which environment you last initialized, and your next apply goes to the wrong one. It suits automation better. A CI/CD pipeline starts from a clean checkout every run, so it always runs `init`, and passes the backend file for the environment it's deploying. [Environments](../modules/environments.md) in Part 9 shows how to lay out code when you deploy several environments by hand.
 
 ## Best practices
 

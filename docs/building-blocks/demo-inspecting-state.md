@@ -252,7 +252,7 @@ The bucket went first, then the suffix it depends on: the reverse of the order t
 - **`terraform.tfstate`**: the current state, with no resources left. The `lineage` is the same as before, and the `serial` has gone up.
 - **`terraform.tfstate.backup`**: the state as it was before this command ran, still with the bucket and the suffix, all 108 lines.
 
-The backup is a single copy, overwritten by the next command that changes the state, so it's a safety net for one mistake at most. In practice it's rarely used. Teams keep state in a [remote backend](backends.md), and recover from a bad change by fixing the code and applying again, or, with a Cloud Storage backend, by restoring an earlier version of the state object from the bucket's object versioning, which [Remote Backend on GCS](../state/remote-backend.md#recovering-an-old-state) in Part 5 shows.
+The backup is a single copy, overwritten by the next command that changes the state, so it's a safety net for one mistake at most. In practice it's rarely used. Teams keep state in a [remote backend](backends.md), and recover from a bad change by fixing the code and applying again, or, with a Cloud Storage backend, by restoring an earlier version of the state object from the bucket's object versioning, which [Remote Backend on GCS](../state/remote-backend.md#recovering-an-old-state) in Part 6 shows.
 
 ## Best practices
 

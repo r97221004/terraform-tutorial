@@ -129,7 +129,7 @@ Error: Unsupported argument
 An argument named "location" is not expected here.
 ```
 
-Each type's page on the [Terraform Registry](../iac-concepts/terraform-architecture.md#tour-the-google-provider) lists its arguments. [Resources & Data Sources](../core-language/resources-and-data-sources.md) in Part 4 goes deeper.
+Each type's page on the [Terraform Registry](../iac-concepts/terraform-architecture.md#tour-the-google-provider) lists its arguments. [Resources & Data Sources](../core-language/resources-and-data-sources.md) in Part 5 goes deeper.
 
 ## `data`: something Terraform only reads
 
@@ -196,7 +196,7 @@ A `locals` block defines **local values**: names for values you compute or reuse
 
 Notice the spelling: you define them in a `locals` block, plural, and use each one as `local.bucket_labels`, singular. One `locals` block can hold many values.
 
-[Variables, Locals & Outputs](../core-language/variables-and-outputs.md) in Part 4 covers these three blocks.
+[Variables, Locals & Outputs](../core-language/variables-and-outputs.md) in Part 5 covers these three blocks.
 
 ## `module`: a reusable group of blocks
 
@@ -206,7 +206,7 @@ module "my_module" {
 }
 ```
 
-A `module` block uses a **module**: a directory of `.tf` files, packaged to be used again. `source` says where it is, here a folder next to this file; it can also be a module on the Terraform Registry or in a Git repository. The label, `my_module`, is how you refer to it, and to its outputs, as `module.my_module.…`. Modules are how teams avoid copying the same blocks between projects; Part 8 covers them, starting with [Writing Modules](../modules/writing-modules.md).
+A `module` block uses a **module**: a directory of `.tf` files, packaged to be used again. `source` says where it is, here a folder next to this file; it can also be a module on the Terraform Registry or in a Git repository. The label, `my_module`, is how you refer to it, and to its outputs, as `module.my_module.…`. Modules are how teams avoid copying the same blocks between projects; Part 9 covers them, starting with [Writing Modules](../modules/writing-modules.md).
 
 ## How blocks refer to each other
 

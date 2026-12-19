@@ -23,7 +23,7 @@ This example uses the two providers you already know from [Terraform State](../b
 - **`terraform init` downloads providers** from the [Terraform Registry](https://registry.terraform.io) into `.terraform/`. Here that's `random` and `local`, which write to your disk instead of calling a cloud.
 - **Providers are versioned and released independently of Terraform.** Busy providers ship often; the google provider releases roughly every week. That's why pinning matters.
 
-Each provider has its own documentation on the Registry, with a page per resource. [hashicorp/random](https://registry.terraform.io/providers/hashicorp/random/latest/docs) documents `random_pet`; from Part 5 on, [hashicorp/google](https://registry.terraform.io/providers/hashicorp/google/latest/docs) is the page you'll have open most.
+Each provider has its own documentation on the Registry, with a page per resource. [hashicorp/random](https://registry.terraform.io/providers/hashicorp/random/latest/docs) documents `random_pet`; from Part 6 on, [hashicorp/google](https://registry.terraform.io/providers/hashicorp/google/latest/docs) is the page you'll have open most.
 
 ### Who publishes a provider
 
@@ -238,4 +238,4 @@ terraform destroy
 
 ---
 
-[← Exercise: Working with Providers](../building-blocks/exercise-providers.md) · [↑ Contents](../../README.md) · [Resources & Data Sources →](resources-and-data-sources.md)
+[← VPC and VM Project: Wrap-Up and Destroying Resources](../resources/project-wrap-up.md) · [↑ Contents](../../README.md) · [Resources & Data Sources →](resources-and-data-sources.md)

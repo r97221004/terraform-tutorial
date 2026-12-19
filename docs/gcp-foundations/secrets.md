@@ -269,7 +269,7 @@ gcloud secrets versions list hf-token
 gcloud secrets get-iam-policy hf-token
 ```
 
-The download job, running as `model-downloader`, reads `projects/PROJECT/secrets/hf-token/versions/latest`. In Part 9, a Kubernetes service account is mapped to it through [Workload Identity](../ai-infra/workload-identity.md), so the vLLM pod reads the token without any key or Kubernetes Secret.
+The download job, running as `model-downloader`, reads `projects/PROJECT/secrets/hf-token/versions/latest`. In Part 10, a Kubernetes service account is mapped to it through [Workload Identity](../ai-infra/workload-identity.md), so the vLLM pod reads the token without any key or Kubernetes Secret.
 
 ## Best practices
 
@@ -287,7 +287,7 @@ The download job, running as `model-downloader`, reads `projects/PROJECT/secrets
 terraform destroy
 ```
 
-Destroying the secret destroys all of its versions. That completes Part 6: APIs, IAM, and secrets. Part 7 builds GCP services on top of them, starting with the network almost every one of them needs: [Networking](../gcp-services/networking.md).
+Destroying the secret destroys all of its versions. That completes Part 7: APIs, IAM, and secrets. Part 8 builds GCP services on top of them, starting with the network almost every one of them needs: [Networking](../gcp-services/networking.md).
 
 ---
 

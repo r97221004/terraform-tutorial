@@ -332,7 +332,7 @@ That's a feature: you find out at plan time, not halfway through an apply. On GC
 
 ### Data sources you'll use on GCP
 
-From Part 5 on, most data sources you write read GCP. These come up constantly:
+From Part 6 on, most data sources you write read GCP. These come up constantly:
 
 | Data source | Gives you | Used for |
 |---|---|---|
