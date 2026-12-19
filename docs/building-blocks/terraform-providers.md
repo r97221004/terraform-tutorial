@@ -110,7 +110,7 @@ config:
 flowchart LR
     subgraph root["📁 root module"]
         req1["📋 required_providers<br/>google ~> 8.0"]
-        cfg["⚙️ provider &quot;google&quot;<br/>project · region · default_labels"]
+        cfg["⚙️ provider #quot;google#quot;<br/>project · region · default_labels"]
     end
     subgraph child["📁 a child module"]
         req2["📋 required_providers<br/>google >= 8.0"]

@@ -117,9 +117,9 @@ flowchart LR
 
     subgraph fe["for_each: remove vision"]
         direction TB
-        f0["[&quot;nlp&quot;]<br/>✅ unchanged"]
-        f1["[&quot;vision&quot;]<br/>🗑️ destroyed"]
-        f2["[&quot;speech&quot;]<br/>✅ unchanged"]
+        f0["[#quot;nlp#quot;]<br/>✅ unchanged"]
+        f1["[#quot;vision#quot;]<br/>🗑️ destroyed"]
+        f2["[#quot;speech#quot;]<br/>✅ unchanged"]
     end
 
     c0 ~~~ c1 ~~~ c2

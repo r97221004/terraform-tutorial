@@ -97,7 +97,7 @@ config:
     .edgeLabel, .edgeLabel p, .edgeLabel span { color: #FFFFFF !important; }
 ---
 flowchart LR
-    mod["📦 module version<br/>version = &quot;~> 18.3&quot;"]
+    mod["📦 module version<br/>version = #quot;~> 18.3#quot;"]
     prov["🔌 provider version<br/>~> 8.0"]
     lock[("🔒 .terraform.lock.hcl")]
     init["🛠️ terraform init"]
