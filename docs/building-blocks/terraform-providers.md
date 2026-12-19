@@ -127,6 +127,8 @@ flowchart LR
     class req1,req2,res ctrl
     class cfg eng
     class gapi tgt
+    style root fill:#000000,stroke:#94A3B8,color:#FFFFFF,fillStyle:solid
+    style child fill:#000000,stroke:#94A3B8,color:#FFFFFF,fillStyle:solid
 ```
 
 Keeping configuration in the root lets the caller decide where a module's resources go: one module, used by several configurations, each with its own project. A module with its own `provider` block loses that, and can't be used with `count` or `for_each`. [Writing Modules](../modules/writing-modules.md) in Part 8 covers this in full, and [Exercise: Working with Providers](exercise-providers.md) next shows how to configure the same provider more than once.

@@ -154,6 +154,8 @@ flowchart LR
     class outs tgt
     class sec bad
     class back ctrl
+    style main fill:#000000,stroke:#94A3B8,color:#FFFFFF,fillStyle:solid
+    style also fill:#000000,stroke:#94A3B8,color:#FFFFFF,fillStyle:solid
 ```
 
 You'll sometimes read that the state also holds the backend configuration. Not quite: when you run `init` with a backend, Terraform records which backend you chose in a different file, `.terraform/terraform.tfstate`, inside the working directory. Despite its name, it isn't your state: it only says where the state is, and the state itself lives wherever the backend puts it.

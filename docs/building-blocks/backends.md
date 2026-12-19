@@ -45,6 +45,9 @@ flowchart LR
     class tf1,tf2,tf3 eng
     class st1 ctrl
     class st2,st3 tgt
+    style local fill:#000000,stroke:#94A3B8,color:#FFFFFF,fillStyle:solid
+    style remote fill:#000000,stroke:#94A3B8,color:#FFFFFF,fillStyle:solid
+    style hcp fill:#000000,stroke:#94A3B8,color:#FFFFFF,fillStyle:solid
 ```
 
 | | Local | Remote storage | HCP Terraform |
