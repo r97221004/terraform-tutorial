@@ -50,15 +50,21 @@
 - [**Introduction to Resources**](docs/resources/intro-resources.md): what resources are, why each type takes different arguments, how a block is tied to a real object, and local-only resources.
 - [**Resource Dependencies**](docs/resources/resource-dependencies.md): what Terraform creates in parallel and what in order, what happens when a resource fails, `depends_on`, and `replace_triggered_by`.
 - [**Introduction to Meta-Arguments**](docs/resources/intro-meta-arguments.md): what `count`, `for_each`, `provider`, `depends_on`, and `lifecycle` are for, and how to control replacing and destroying.
-- [**VPC and VM Project: Overview**](docs/resources/project-overview.md): what you'll build: a VPC, a subnet, firewall rules, and a VM serving NGINX.
-- [**VPC and VM Project: Launching the VPC and Subnet**](docs/resources/project-vpc-subnet.md): a custom-mode VPC with one public subnet.
-- [**VPC and VM Project: Routing to the Internet**](docs/resources/project-internet-route.md): the route to the default internet gateway, and what makes a subnet public.
-- [**VPC and VM Project: Extracting Common Labels**](docs/resources/project-common-labels.md): define shared labels once, and use them on every resource that supports them.
-- [**VPC and VM Project: Launching the VM**](docs/resources/project-vm.md): a Compute Engine VM in the subnet, with an external IP.
-- [**VPC and VM Project: Understanding Firewall Rules**](docs/resources/project-understanding-firewall.md): which traffic reaches a VM, and which is blocked by default.
-- [**VPC and VM Project: Creating Custom Firewall Rules**](docs/resources/project-custom-firewall.md): allow HTTP and HTTPS to the VM, selected by network tag.
-- [**VPC and VM Project: Deploying NGINX**](docs/resources/project-nginx.md): install NGINX with a startup script, and open the page in a browser.
-- [**VPC and VM Project: Wrap-Up and Destroying Resources**](docs/resources/project-wrap-up.md): review what you built, then destroy it all.
+
+<details>
+<summary><strong>🛠️ Project: VPC and VM</strong></summary>
+
+- [**Overview**](docs/resources/project-overview.md): what you'll build, a VPC and a VM serving a web page with NGINX, and the requirements to try it yourself first.
+- [**Launching the VPC and Subnet**](docs/resources/project-vpc-subnet.md): a custom-mode VPC with one public subnet.
+- [**Routing to the Internet**](docs/resources/project-internet-route.md): the route to the default internet gateway, and what makes a subnet public.
+- [**Extracting Common Labels**](docs/resources/project-common-labels.md): define shared labels once, and use them on every resource that supports them.
+- [**Launching the VM**](docs/resources/project-vm.md): a Compute Engine VM in the subnet, with an external IP.
+- [**Understanding Firewall Rules**](docs/resources/project-understanding-firewall.md): which traffic reaches a VM, and which is blocked by default.
+- [**Creating Custom Firewall Rules**](docs/resources/project-custom-firewall.md): allow HTTP and HTTPS to the VM, selected by network tag.
+- [**Deploying NGINX**](docs/resources/project-nginx.md): install NGINX with a startup script, and open the page in a browser.
+- [**Wrap-Up and Destroying Resources**](docs/resources/project-wrap-up.md): review what you built, then destroy it all.
+
+</details>
 
 **Part 5 — Core Language**
 
