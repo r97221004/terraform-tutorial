@@ -82,7 +82,7 @@
 - [**Introduction to Data Sources**](docs/data-sources/intro-data-sources.md): what data sources are, and when to read something instead of creating it.
 - [**Exercise: Fetching Image Data**](docs/data-sources/exercise-image.md): look up the newest image for a VM, and keep a newer one from replacing it.
 - [**Exercise: Fetching Project and Region Information**](docs/data-sources/exercise-project-region.md): find out which account, project, and region Terraform is working with, and keep access tokens out of state.
-- [**Exercise: Fetching VPC Data**](docs/data-sources/exercise-vpc.md): use a network that this configuration didn't create.
+- [**Exercise: Fetching VPC Data**](docs/data-sources/exercise-vpc.md): find a network that this configuration didn't create, and launch a VM in it.
 - [**Demo: Fetching Zones**](docs/data-sources/demo-zones.md): list the zones of a region, and use them in a configuration.
 - [**Exercise: Creating IAM Policies**](docs/data-sources/exercise-iam-policies.md): write an IAM policy with a data source.
 
