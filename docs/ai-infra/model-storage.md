@@ -60,7 +60,7 @@ Everything the GPU node reads is **in its own region**: no cross-region egress c
 
 ## The configuration
 
-The bucket and repositories are a shared module, [`examples/ai-infra/modules/model-storage`](../../examples/ai-infra/modules/model-storage/), also used by the [capstone](../capstone/llm-platform.md). This chapter's root, [`main.tf`](../../examples/ai-infra/model-storage/main.tf), enables the APIs, builds the Workload Identity principal of the vLLM Pod, and calls the module:
+The bucket and repositories are a module, [`examples/ai-infra/modules/model-storage`](../../examples/ai-infra/modules/model-storage/). This chapter's root, [`main.tf`](../../examples/ai-infra/model-storage/main.tf), enables the APIs, builds the Workload Identity principal of the vLLM Pod, and calls the module:
 
 ```hcl
 data "google_project" "this" {}
@@ -69,7 +69,7 @@ locals {
   vllm_principal = "principal://iam.googleapis.com/projects/${data.google_project.this.number}/locations/global/workloadIdentityPools/${var.project_id}.svc.id.goog/subject/ns/${var.namespace}/sa/${var.ksa_name}"
 }
 
-# The models bucket and both image repositories, from the shared module.
+# The models bucket and both image repositories, from the module.
 module "storage" {
   source = "../modules/model-storage"
 
@@ -247,21 +247,6 @@ spec:
 ```
 
 vLLM sees an ordinary directory and loads the weights from it. The next chapter writes this Pod spec in Terraform.
-
-## Checkpoint
-
-1. Should multi-gigabyte model weights normally be embedded in Terraform resources or uploaded with a data-transfer tool?
-2. Why keep the bucket, Artifact Registry, and GPU nodes in the same region?
-3. When is disabling soft delete reasonable, and when would it be dangerous?
-
-<details>
-<summary>Answer</summary>
-
-1. Use tools such as `gcloud storage cp`; Terraform should manage the bucket, policy, and repositories rather than moving large mutable data through state.
-2. Co-location reduces latency, cross-region transfer charges, and dependence on external registries during node startup.
-3. It is reasonable for reproducible weights that can be downloaded again and would otherwise incur recovery-storage cost. Keep protection for unique fine-tunes, checkpoints, or irreplaceable data.
-
-</details>
 
 ## Best practices
 

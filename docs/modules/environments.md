@@ -201,7 +201,7 @@ Smaller states mean faster plans, a smaller blast radius for each apply, and per
 | **Data sources** | `data "google_compute_subnetwork" "gke" { name = ... }` | verifies the subnet exists at plan time |
 | **`terraform_remote_state`** | reads the network state's outputs directly | couples the two states tightly, and needs read access to the whole network state |
 
-Part 6 uses the first two: the GPU node pool chapter finds the cluster with a data source.
+Part 10 uses the first two: the GPU node pool chapter finds the cluster with a data source.
 
 ## Workspaces: the other approach
 
@@ -277,21 +277,6 @@ flowchart LR
 - **Apply dev first**, check it works, then apply prod. [CI/CD](../team-workflow/ci-cd.md) automates this with an approval step before prod.
 - **With local module paths, both environments get the change at once** in the code, so the order is enforced by when you apply. When modules live in another repository, prod can also pin an older module version (`?ref=v1.3.0`) while dev tries the new one.
 
-## Checkpoint
-
-1. Dev and prod should share architecture but use different sizes and CIDRs. What should be shared, and where should differences live?
-2. Why can CLI workspaces be risky when environments require different credentials, approvals, or blast radii?
-3. Describe a safe promotion: should production receive copied code with manual edits, or the same reviewed module version with production inputs?
-
-<details>
-<summary>Answer</summary>
-
-1. Share modules and their tested behavior; keep environment-specific input values and separate state in thin environment roots.
-2. Workspaces hide environment selection in CLI state while the files look identical, making it easier to run against the wrong target. Separate directories/accounts make boundaries and automation clearer.
-3. Promote the same reviewed code or module version, changing only declared production inputs through its own plan and approval. Avoid copy-paste forks that drift.
-
-</details>
-
 ## Best practices
 
 - **One directory per environment, per component**, each a small root module with its own state.
@@ -309,7 +294,7 @@ cd envs/dev/network && terraform destroy
 cd ../../prod/network && terraform destroy
 ```
 
-That completes Part 5. Part 6 puts it all to work: a GKE cluster with GPUs, starting with [GKE Cluster](../ai-infra/gke-cluster.md).
+That completes Part 9. Part 10 puts it all to work: a GKE cluster with GPUs, starting with [GKE Cluster](../ai-infra/gke-cluster.md).
 
 ---
 

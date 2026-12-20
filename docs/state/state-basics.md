@@ -4,7 +4,7 @@
 
 ---
 
-Every `apply` you've run left a `terraform.tfstate` file behind. [Core Workflow](../getting-started/core-workflow.md) told you not to edit it or commit it, and showed drift once. This chapter explains what's in the file, why Terraform can't work without it, how to inspect it safely, and how to detect and handle drift as a routine, not a surprise.
+Every `apply` you've run left a `terraform.tfstate` file behind. [Terraform State](../building-blocks/terraform-state.md) explained what it's for, and showed drift once, on a local file. This chapter explains what's in the file, why Terraform can't work without it, how to inspect it safely, and how to detect and handle drift as a routine, not a surprise.
 
 ## Before you start
 
@@ -252,7 +252,7 @@ last "terraform apply" which may have affected this plan:
 Plan: 0 to add, 1 to change, 0 to destroy.
 ```
 
-In [Core Workflow](../getting-started/core-workflow.md#6-drift-someone-changes-it-by-hand), a deleted local file could only be recreated. A bucket label can be changed in place, so the plan is more precise: a `Note: Objects have changed outside of Terraform` section shows exactly what changed, followed by an in-place update that reverts it.
+In [Terraform State](../building-blocks/terraform-state.md#refresh-and-drift), an edited local file could only be recreated. A bucket label can be changed in place, so the plan is more precise: a `Note: Objects have changed outside of Terraform` section shows exactly what changed, followed by an in-place update that reverts it.
 
 ### Deleted outside Terraform
 
@@ -421,21 +421,6 @@ Everything so far used a `terraform.tfstate` file in your working directory. Tha
 
 The fix is a **remote backend**: state stored in a GCS bucket, shared, versioned, access-controlled, and locked during every operation. That's the next chapter.
 
-## Checkpoint
-
-1. Someone changes a managed label in the Console. What are the two honest responses when the next plan reports drift?
-2. What does `terraform apply -refresh-only` change, and what does it deliberately not change?
-3. Why must state be protected even if every input variable is marked `sensitive` correctly?
-
-<details>
-<summary>Answer</summary>
-
-1. Reapply the configuration to revert the hand change, or update configuration to adopt the intended change. Don't leave code and reality disagreeing silently.
-2. It updates state and outputs to match refreshed remote objects; it doesn't modify remote infrastructure to match configuration.
-3. Providers record resource attributes in state, including IDs and potentially secret values. `sensitive` mainly redacts display and doesn't encrypt or remove those values.
-
-</details>
-
 ## Best practices
 
 - **Never edit state by hand, and never commit it.** Use `terraform state` commands and the plan-based tools in [Refactoring](refactoring.md).
@@ -458,4 +443,4 @@ After `destroy`, state still exists: it just records that nothing is managed. De
 
 ---
 
-[← Connecting to GCP](google-provider.md) · [↑ Contents](../../README.md) · [Remote Backend on GCS →](remote-backend.md)
+[← Meta-Arguments](../core-language/meta-arguments.md) · [↑ Contents](../../README.md) · [Remote Backend on GCS →](remote-backend.md)

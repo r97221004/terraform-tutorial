@@ -4,7 +4,7 @@
 
 ---
 
-Part 3 builds the GCP foundations the AI platform in Part 6 stands on: APIs, IAM, and secrets. Every one of them lives in a **project**, and nothing works until the right **APIs** are enabled in it. This chapter covers both, plus the two settings that quietly affect every resource you create: **which project** it lands in, and **how it's labeled**.
+Part 7 builds the GCP foundations the AI platform in Part 10 stands on: APIs, IAM, and secrets. Every one of them lives in a **project**, and nothing works until the right **APIs** are enabled in it. This chapter covers both, plus the two settings that quietly affect every resource you create: **which project** it lands in, and **how it's labeled**.
 
 ## Before you start
 
@@ -88,11 +88,11 @@ resource "google_project" "ml_dev" {
 
 Note **`deletion_policy = "PREVENT"`**: the google provider protects projects from `terraform destroy` by default, because deleting a project deletes everything in it. Setting it to `"DELETE"` is a deliberate decision.
 
-This guide doesn't do this. Creating projects needs permissions on an organization or folder (`roles/resourcemanager.projectCreator`) and on a billing account, which personal accounts often don't have. You created your sandbox project by hand in [Connecting to GCP](../state/google-provider.md#3-prep-create-a-sandbox-project), and every example uses it through `var.project_id`. Real projects are often split the same way: a platform team owns the project factory, and application teams' Terraform runs **inside** the projects it creates.
+This guide doesn't do this. Creating projects needs permissions on an organization or folder (`roles/resourcemanager.projectCreator`) and on a billing account, which personal accounts often don't have. You created your sandbox project by hand in [Setting Up Google Cloud](../getting-started/gcp-setup.md#3-create-a-sandbox-project), and every example uses it through `var.project_id`. Real projects are often split the same way: a platform team owns the project factory, and application teams' Terraform runs **inside** the projects it creates.
 
 ## Enabling APIs: `google_project_service`
 
-Every GCP service sits behind an API that must be enabled in the project before anything can use it. A new project starts with only a few, such as Cloud Storage, which is why Part 2 needed nothing extra.
+Every GCP service sits behind an API that must be enabled in the project before anything can use it. A new project starts with only a few, such as Cloud Storage, which is why Part 6 needed nothing extra.
 
 Terraform enables APIs through two APIs of its own, so enable those two by hand, once per project:
 
@@ -245,7 +245,7 @@ provider "google" {
 }
 ```
 
-> 💡 **Quota project errors.** Some APIs bill requests to a "quota project". With your personal credentials that's set by `gcloud auth application-default set-quota-project` from [Connecting to GCP](../state/google-provider.md#3-prep-create-a-sandbox-project). If you still see errors mentioning a quota project or `X-Goog-User-Project`, set `user_project_override = true` and `billing_project = var.project_id` in the provider block.
+> 💡 **Quota project errors.** Some APIs bill requests to a "quota project". With your personal credentials that's set by `gcloud auth application-default set-quota-project` from [Setting Up Google Cloud](../getting-started/gcp-setup.md#3-create-a-sandbox-project). If you still see errors mentioning a quota project or `X-Goog-User-Project`, set `user_project_override = true` and `billing_project = var.project_id` in the provider block.
 
 ## Labeling everything
 
@@ -293,7 +293,7 @@ GCP label rules, which [validation](../core-language/variables-and-outputs.md#va
 - At most 64 labels per resource.
 - **Not everything supports labels.** IAM bindings, API enablement, and some older resources don't. `default_labels` simply skips those.
 
-For AI infrastructure, labels are how you answer "what did the GPU nodes for the Llama service cost last month?" Label GKE node pools and buckets per model or workload ([GPU Node Pools](../ai-infra/gpu-node-pools.md)), and the [cost guide](../appendix/cost-guide.md) shows how to read it back from the billing export.
+For AI infrastructure, labels are how you answer "what did the GPU nodes for the Llama service cost last month?" Label GKE node pools and buckets per model or workload ([GPU Node Pools](../ai-infra/gpu-node-pools.md)), then group costs by label in the billing export.
 
 ## Apply it
 
@@ -321,21 +321,6 @@ gcloud artifacts repositories list --location="$TF_VAR_region"
 ```
 
 Enabling `compute.googleapis.com` the first time can take a minute or two, and it also creates the project's Compute Engine default service account. You'll see why not to use that account in [IAM & Service Accounts](iam.md).
-
-## Checkpoint
-
-1. Why does this guide normally set `disable_on_destroy = false` on `google_project_service`?
-2. A resource can infer the provider's project, but the module is used across projects. Should the resource set `project` explicitly?
-3. An API and a resource are created in the same plan. How do you make the dependency visible and avoid racing API activation?
-
-<details>
-<summary>Answer</summary>
-
-1. Disabling a shared API during cleanup can disrupt resources outside this configuration, and leaving an API enabled has no direct charge.
-2. Yes. Passing and setting `project_id` makes placement reviewable and prevents ambient provider configuration from sending resources to the wrong project.
-3. Reference an attribute of the corresponding `google_project_service` where possible, or use an explicit dependency when no data reference exists. The provider then waits for enablement before creating the dependent resource.
-
-</details>
 
 ## Best practices
 

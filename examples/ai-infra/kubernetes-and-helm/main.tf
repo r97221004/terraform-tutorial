@@ -1,4 +1,4 @@
-# vLLM and Open WebUI, from the shared module (also used by the capstone).
+# vLLM and Open WebUI, from the vllm module.
 # The providers it uses are configured in providers.tf.
 module "vllm" {
   source = "../modules/vllm"

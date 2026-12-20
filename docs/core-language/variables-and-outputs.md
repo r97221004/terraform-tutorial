@@ -272,7 +272,7 @@ How each source is typically used:
 | Source | Typical use |
 |---|---|
 | `default` | a sensible value for most callers |
-| `TF_VAR_project_id` | per-person or per-shell values, like your GCP sandbox project from Part 2 on |
+| `TF_VAR_project_id` | per-person or per-shell values, like your GCP sandbox project |
 | `terraform.tfvars` | this directory's values. Loaded automatically. **Git-ignored** in this repo |
 | `*.auto.tfvars` | also loaded automatically. Handy when a tool generates a values file |
 | `-var-file=prod.tfvars` | choosing an environment's values explicitly. [Environments](../modules/environments.md) builds on this |
@@ -452,7 +452,7 @@ $ terraform output -json labels
 {"cost-center":"research","environment":"dev","managed-by":"terraform","team":"ml-platform"}
 ```
 
-Use `-raw` for single strings in shell commands, as you did with `cat "$(terraform output -raw readme_path)"` in [Anatomy of HCL](../getting-started/hcl-anatomy.md). Use `-json` for anything structured. Outputs are read from **state**, so they only exist after an `apply`, and reading them never touches the real resources.
+Use `-raw` for single strings in shell commands, as you did with `cat "$(terraform output -raw readme_path)"` in [HCL Syntax](../building-blocks/hcl-syntax.md). Use `-json` for anything structured. Outputs are read from **state**, so they only exist after an `apply`, and reading them never touches the real resources.
 
 **What makes a good output:** values someone downstream needs (names, paths, URLs, IDs, service account emails), each with a `description`. Don't output whole resources "just in case". Every output is a promise to its readers, and removing one later can break them.
 
@@ -543,21 +543,6 @@ Plan: 1 to add, 0 to change, 1 to destroy.
 ```
 
 On GCP, the same change would rename, and therefore replace, a bucket full of data. And it's not how you'd run two environments for real: both would share one state, so switching would destroy the other. [Environments](../modules/environments.md) shows the right way.
-
-## Checkpoint
-
-1. `TF_VAR_environment=dev`, `terraform.tfvars` says `staging`, and the command uses `-var environment=prod`. Which value wins?
-2. Does `sensitive = true` keep a value out of state? What protection does it actually provide?
-3. Decide whether each belongs in a variable, local, or output: caller-selected GPU type; a computed naming prefix reused internally; the generated config path consumed by a deploy script.
-
-<details>
-<summary>Answer</summary>
-
-1. `prod`; explicit command-line values have higher precedence than automatic variable files and `TF_VAR_` environment variables.
-2. No. It redacts normal CLI display, but the value can still be stored in state and saved plans. Protect those files and use ephemeral/write-only mechanisms when persistence must be prevented.
-3. Variable; local; output.
-
-</details>
 
 ## Best practices
 

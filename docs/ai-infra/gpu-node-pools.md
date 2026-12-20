@@ -17,7 +17,7 @@ terraform init
 
 ### GPU quota, first
 
-**A new project can't create any GPUs.** Quota for GPUs starts at zero, and free trial accounts can't get any (see [Connecting to GCP](../state/google-provider.md#3-prep-create-a-sandbox-project)). Check yours:
+**A new project can't create any GPUs.** Quota for GPUs starts at zero, and free trial accounts can't get any (see [Setting Up Google Cloud](../getting-started/gcp-setup.md#3-create-a-sandbox-project)). Check yours:
 
 ```bash
 gcloud compute regions describe "$TF_VAR_region" \
@@ -106,7 +106,7 @@ Keeping the GPU pool in its own configuration also has a practical benefit: you 
 
 ## The GPU node pool
 
-The pool itself is a shared module, [`examples/ai-infra/modules/gpu-node-pool`](../../examples/ai-infra/modules/gpu-node-pool/), which the [capstone](../capstone/llm-platform.md) uses too. The root passes it the cluster it found:
+The pool itself is a module, [`examples/ai-infra/modules/gpu-node-pool`](../../examples/ai-infra/modules/gpu-node-pool/). The root passes it the cluster it found:
 
 ```hcl
 module "gpu_pool" {
@@ -285,7 +285,7 @@ kubectl delete pod gpu-test
 kubectl get nodes -w                 # the GPU node is removed after ~10 idle minutes
 ```
 
-If the Pod stays `Pending` with `FailedScaleUp` events, the usual causes are quota (`GPUS_ALL_REGIONS` or `PREEMPTIBLE_NVIDIA_L4_GPUS` is 0) or no Spot L4 capacity in any listed zone right now. [Troubleshooting](../appendix/troubleshooting.md) covers both.
+If the Pod stays `Pending` with `FailedScaleUp` events, the usual causes are quota (`GPUS_ALL_REGIONS` or `PREEMPTIBLE_NVIDIA_L4_GPUS` is 0) or no Spot L4 capacity in any listed zone right now.
 
 ## Cost
 
@@ -296,21 +296,6 @@ If the Pod stays `Pending` with `FailedScaleUp` events, the usual causes are quo
 | The pool with 0 nodes | $0 |
 
 Check the [GPU pricing](https://cloud.google.com/compute/gpus-pricing) and [Spot VM pricing](https://cloud.google.com/spot-vms/pricing) pages for current numbers. The point of the configuration above is that you pay these rates only for the minutes a GPU Pod actually runs.
-
-## Checkpoint
-
-1. The GPU pool has zero nodes. What event causes a node to appear, and what must the Pod request?
-2. When is Spot appropriate, and what behavior must the workload tolerate?
-3. Why combine a GPU request, node selector, and taint/toleration instead of relying on only one scheduling control?
-
-<details>
-<summary>Answer</summary>
-
-1. An unschedulable Pod requesting `nvidia.com/gpu` triggers the cluster autoscaler to add a matching GPU node, subject to quota and capacity.
-2. Use Spot for restartable inference, tests, and checkpointed jobs. The workload must tolerate interruption and retry elsewhere because capacity can be reclaimed at any time.
-3. The request allocates the device, the selector chooses the intended accelerator, and the taint keeps unrelated Pods off expensive nodes. Together they prevent both under-allocation and accidental GPU spending.
-
-</details>
 
 ## Best practices
 

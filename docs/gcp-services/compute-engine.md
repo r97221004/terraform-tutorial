@@ -4,7 +4,7 @@
 
 ---
 
-**Compute Engine** runs virtual machines (VMs) on Google's infrastructure. It's the oldest and most flexible way to run something on GCP: you pick the CPU and memory, the operating system, the disk, and the network, and the VM is yours to configure. Most other compute services are built on it; the nodes of the GKE cluster in Part 6 are Compute Engine VMs.
+**Compute Engine** runs virtual machines (VMs) on Google's infrastructure. It's the oldest and most flexible way to run something on GCP: you pick the CPU and memory, the operating system, the disk, and the network, and the VM is yours to configure. Most other compute services are built on it; the nodes of the GKE cluster in Part 10 are Compute Engine VMs.
 
 This chapter builds the classic first VM: a web server that installs nginx on boot and answers on its own IP address.
 
@@ -88,8 +88,8 @@ A VM is a handful of choices, each of which you'll set in Terraform:
 |---|---|---|---|
 | `e2-micro` | 2 shared, 1 GB | this chapter | free: one per month on the free tier |
 | `e2-small` | 2 shared, 2 GB | the resize experiment below | ~$0.017/hour |
-| `e2-standard-4` | 4, 16 GB | the GKE system node in Part 6 | ~$0.13/hour |
-| `g2-standard-4` | 4, 16 GB, one L4 GPU | the GPU node in Part 6 | ~$0.70/hour, much less on Spot |
+| `e2-standard-4` | 4, 16 GB | the GKE system node in Part 10 | ~$0.13/hour |
+| `g2-standard-4` | 4, 16 GB, one L4 GPU | the GPU node in Part 10 | ~$0.70/hour, much less on Spot |
 
 Prices are approximate; see [VM instance pricing](https://cloud.google.com/compute/vm-instance-pricing). **E2** is the general-purpose, cheapest family, and the right default until you have a reason for something else: more CPU per core (C3, C4), more memory (M3), or GPUs (G2, A3).
 
@@ -560,23 +560,6 @@ $(terraform output -raw ssh_command) --command='cat /mnt/data/note.txt; ls ~/not
 `/mnt/data/note.txt` still says `kept`: the new VM attached the same data disk, and the startup script found its filesystem and mounted it without formatting. `~/note.txt` is gone, along with everything else on the old boot disk. The new VM also has a new external IP, so check `terraform output url`. Put the page text back afterwards, or keep it.
 
 The third way, `~` on an attribute that GCP can change live, like `labels`, needs neither a stop nor a replacement. Reading the plan for `~`, `~` with a stop, and `-/+` before every `apply` is the habit that keeps a VM change from becoming an outage.
-
-## Checkpoint
-
-1. You create a VM in the Console without touching the network settings, then write the same VM in Terraform without `access_config`. What's different about the two?
-2. The VM's service account has no IAM roles, but its scope is `cloud-platform`, "full access". Can a program on the VM read a bucket?
-3. You change `metadata_startup_script`. What happens to files written on the VM's disk since it was created?
-4. `apply` fails with an error asking you to set `allow_stopping_for_update`. What were you changing, and what does setting it allow?
-
-<details>
-<summary>Answer</summary>
-
-1. The Console VM has an ephemeral external IP, because that's the Console's default. The Terraform VM has none, because Terraform only creates what you write. It's reachable only from inside its network, and on the `default` network it can't reach the internet either.
-2. No. Scopes only limit what IAM allows; they never grant anything. With no roles, the account can't read the bucket. Grant `roles/storage.objectViewer` on that bucket to it.
-3. They're gone. Changing `metadata_startup_script` replaces the VM, which creates a new boot disk from the image. Keep data you care about off the boot disk: on a separate disk like `web-1-data`, in Cloud Storage, or in a database.
-4. A property that can only change while the VM is stopped, such as `machine_type`. Setting it lets Terraform stop the VM, apply the change, and start it again, with a short downtime instead of a replacement.
-
-</details>
 
 ## Best practices
 

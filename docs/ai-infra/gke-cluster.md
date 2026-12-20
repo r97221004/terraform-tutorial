@@ -4,9 +4,9 @@
 
 ---
 
-Part 6 builds the AI platform layer by layer, and this chapter lays the base: a **GKE cluster** in the private network from Part 4, with private nodes, Workload Identity, and a small CPU node pool for system workloads. The next chapter adds GPUs to it; the ones after give Pods access to model weights and deploy a model server.
+Part 10 builds the AI platform layer by layer, and this chapter lays the base: a **GKE cluster** in the private network from Part 8, with private nodes, Workload Identity, and a small CPU node pool for system workloads. The next chapter adds GPUs to it; the ones after give Pods access to model weights and deploy a model server.
 
-> 💸 **This chapter starts costing money.** A GKE cluster with one `e2-standard-4` node runs roughly **$0.10–0.25 an hour** depending on free-tier credits (see [Cost](#cost) below). Keep the cluster for the rest of Part 6, and run the [cleanup](#clean-up) when you stop for the day.
+> 💸 **This chapter starts costing money.** A GKE cluster with one `e2-standard-4` node runs roughly **$0.10–0.25 an hour** depending on free-tier credits (see [Cost](#cost) below). Keep the cluster for the rest of Part 10, and run the [cleanup](#clean-up) when you stop for the day.
 
 ## Before you start
 
@@ -80,7 +80,7 @@ GKE comes in two modes:
 
 ## The cluster
 
-The cluster, its system node pool, and the node service account live in a **shared module**, [`examples/ai-infra/modules/gke-cluster`](../../examples/ai-infra/modules/gke-cluster/), so that the [capstone](../capstone/llm-platform.md) builds exactly the same cluster from exactly the same code. This chapter's root, in [`cluster.tf`](../../examples/ai-infra/gke-cluster/cluster.tf), just wires it to the network:
+The cluster, its system node pool, and the node service account live in a module, [`examples/ai-infra/modules/gke-cluster`](../../examples/ai-infra/modules/gke-cluster/). This chapter's root, in [`cluster.tf`](../../examples/ai-infra/gke-cluster/cluster.tf), just wires it to the network:
 
 ```hcl
 module "gke" {
@@ -290,22 +290,7 @@ The node has no external IP (`kubectl get nodes -o wide` shows `<none>`), and `k
 | `e2-standard-4` system node | about $0.13 per hour on-demand |
 | Cloud NAT, network, firewall | close to nothing at this scale |
 
-Check current prices on the [GKE pricing](https://cloud.google.com/kubernetes-engine/pricing) and [VM pricing](https://cloud.google.com/compute/vm-instance-pricing) pages; the [Cost Guide](../appendix/cost-guide.md) has the whole guide's numbers in one place.
-
-## Checkpoint
-
-1. Private GKE nodes have no public IPs. Which components let them reach Google APIs and other outbound destinations?
-2. Why manage the system node pool separately from the cluster's default pool?
-3. What should `deletion_protection` normally be in production, and why is the lab different?
-
-<details>
-<summary>Answer</summary>
-
-1. Private Google Access reaches Google APIs without public node IPs; Cloud NAT provides other outbound internet access. Firewall and routing still apply.
-2. A separate resource gives lifecycle, autoscaling, machine type, service account, and upgrades an explicit boundary instead of tying node changes to cluster creation.
-3. Normally `true` in production to block accidental cluster deletion. The lab sets it false so cleanup is reliable and ongoing charges can be stopped.
-
-</details>
+Check current prices on the [GKE pricing](https://cloud.google.com/kubernetes-engine/pricing) and [VM pricing](https://cloud.google.com/compute/vm-instance-pricing) pages.
 
 ## Best practices
 

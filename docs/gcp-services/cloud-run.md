@@ -593,25 +593,6 @@ Leave the service alone for 15 minutes or so, and time the next request. The fir
 curl -s -o /dev/null -w '%{time_total}s\n' "$(terraform output -raw url)"
 ```
 
-## Checkpoint
-
-1. You add a `resources` block to set `memory = "1Gi"` and nothing else in it. What else changed, and how would you notice?
-2. `curl` on the service URL returns `403 Forbidden`, but `curl` with `gcloud auth print-identity-token` works. What's missing?
-3. `terraform destroy` fails on a `google_cloud_run_v2_service`, saying it can't be destroyed. What's going on, and what's the fix?
-4. You change only `max_instance_count`. Is that a new revision? What if you've set `revision`, as in the rollout?
-5. `hello-v2` is at 10% and its error rate jumps. What's the fastest way back, and why is it fast?
-
-<details>
-<summary>Answer</summary>
-
-1. `cpu_idle` stopped defaulting to `true`, so the service moved to CPU that's always allocated, billed for as long as instances exist. Nothing errors; the bill grows. Set `cpu_idle = true` in the same block.
-2. An invoker grant for unauthenticated callers. Your own token works because your account has the invoker permission through its project role. Grant `roles/run.invoker` to `allUsers` on the service for a public service, or to the calling service's account for a private one.
-3. `deletion_protection` is `true`, the provider's default. Set it to `false`, run `terraform apply` so state records it, then destroy. Leave it `true` on services that matter.
-4. Yes. `scaling` is inside `template`, and every change inside `template` creates a new revision. Settings outside it, like `ingress` or `traffic`, don't. With `revision` set, you must also give it a new name: the old name already belongs to a different template, so `apply` fails otherwise.
-5. Set `traffic` back to `hello-v1 = 100` and `hello-v2 = 0`, and apply. Nothing is rebuilt: `hello-v1` still exists and is ready, so only the traffic setting changes.
-
-</details>
-
 ## Best practices
 
 - **One service account per service**, with only the roles it needs, never the project's default.

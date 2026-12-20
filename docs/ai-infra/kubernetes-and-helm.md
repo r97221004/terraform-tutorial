@@ -149,7 +149,7 @@ Separate configurations also match the component split from [Environments](../mo
 
 ## The `vllm` module
 
-The workloads are a shared module, [`examples/ai-infra/modules/vllm`](../../examples/ai-infra/modules/vllm/), also used by the [capstone](../capstone/llm-platform.md). This chapter's root, [`main.tf`](../../examples/ai-infra/kubernetes-and-helm/main.tf), only says where the image and the weights are:
+The workloads are a module, [`examples/ai-infra/modules/vllm`](../../examples/ai-infra/modules/vllm/). This chapter's root, [`main.tf`](../../examples/ai-infra/kubernetes-and-helm/main.tf), only says where the image and the weights are:
 
 ```hcl
 module "vllm" {
@@ -162,7 +162,7 @@ module "vllm" {
 }
 ```
 
-Like every reusable module ([Writing Modules](../modules/writing-modules.md#the-modules-files)), it has no `provider` blocks: it uses the `kubernetes` and `helm` providers configured in the root's `providers.tf` above. Its variables default to the names used throughout Part 6: namespace `ml-serving`, KSA `vllm`, and the Open WebUI chart enabled.
+Like every reusable module ([Writing Modules](../modules/writing-modules.md#the-modules-files)), it has no `provider` blocks: it uses the `kubernetes` and `helm` providers configured in the root's `providers.tf` above. Its variables default to the names used throughout Part 10: namespace `ml-serving`, KSA `vllm`, and the Open WebUI chart enabled.
 
 ## vLLM with the kubernetes provider
 
@@ -360,21 +360,6 @@ $(terraform output -raw port_forward_ui) &
 
 Port-forwarding keeps everything private. Exposing either service publicly needs a load balancer with authentication in front, which is beyond this guide.
 
-## Checkpoint
-
-1. Why split cluster infrastructure and Kubernetes workloads into two Terraform configurations?
-2. What credential should configure the Kubernetes provider: a committed static token or a short-lived value obtained at run time?
-3. Choose a delivery mechanism: a few stable platform objects; a packaged third-party application; rapidly changing application releases managed continuously.
-
-<details>
-<summary>Answer</summary>
-
-1. Provider configuration needs a reachable cluster before it can plan Kubernetes objects. Separate states also keep slow platform lifecycle apart from fast workload changes.
-2. Use a short-lived token obtained through ADC/ephemeral provider data. Never commit a long-lived cluster credential.
-3. Terraform's Kubernetes provider; Helm; GitOps tooling such as Argo CD or Flux.
-
-</details>
-
 ## Best practices
 
 - **Keep Kubernetes resources in a separate configuration from the cluster**, and find the cluster with a data source.
@@ -396,7 +381,7 @@ cd ../gpu-node-pools && terraform destroy
 cd ../gke-cluster && terraform destroy
 ```
 
-Destroying the workloads first lets the GPU node scale back to zero and Kubernetes clean up what it created. That completes Part 6. The [capstone](../capstone/llm-platform.md) builds this whole platform again from one place.
+Destroying the workloads first lets the GPU node scale back to zero and Kubernetes clean up what it created. That completes Part 10.
 
 ---
 

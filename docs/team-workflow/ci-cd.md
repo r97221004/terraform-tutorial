@@ -326,7 +326,7 @@ Everything from [Testing & Code Quality](testing-and-quality.md) and [Security S
 ```
 
 - **`environment: production`** pauses the job until a required reviewer approves it in the GitHub UI. Before approving, open the run summary and inspect the deployment plan generated from `main`. The apply provider checks the environment claim directly; it does not depend on GitHub's legacy or immutable `sub` format.
-- **The apply uses the saved plan from the plan job of the same post-merge run.** That guarantees the approved deployment run applies its saved artifact rather than calculating an unreviewed plan during `apply` ([Core Workflow](../getting-started/core-workflow.md#7-saved-plans-apply-exactly-what-you-reviewed)). If state changes in between, Terraform refuses the stale plan.
+- **The apply uses the saved plan from the plan job of the same post-merge run.** That guarantees the approved deployment run applies its saved artifact rather than calculating an unreviewed plan during `apply` ([saved plans](../building-blocks/exercise-cli.md#save-the-plan-with--out)). If state changes in between, Terraform refuses the stale plan.
 - **`concurrency`** queues applies one after another; with the state lock as a second safety net.
 
 The workflow files pass [actionlint](https://github.com/rhysd/actionlint), the linter for GitHub Actions; run it on your copies after editing them.
@@ -362,21 +362,6 @@ Exit code 2 means either drift or merged code that was never applied. Both deser
 
 The workflow targets one directory, `infra/`. For several configurations (environments and components, as in [Environments](../modules/environments.md)), turn `TF_DIR` into a **matrix** of directories, each with its own state prefix, and give each environment its own GitHub environment, approvers, and apply identity. Production and development then have separate approvals and separate credentials.
 
-## Checkpoint
-
-1. Is the PR-commented plan the binary plan applied after merge in this workflow? Describe the two runs.
-2. Why do the providers check the immutable repository ID and individual claims instead of matching the complete OIDC `sub`?
-3. Why does plan use `storage.objectViewer` with `-lock=false`, while apply uses `storage.objectUser`?
-
-<details>
-<summary>Answer</summary>
-
-1. No. The PR run posts a preview. After merge, a new `push` run checks out the exact `main` commit, creates a fresh deployment plan, pauses for approval, and applies the saved artifact from that same run.
-2. GitHub repositories share one issuer, while the default `sub` has legacy and immutable formats. Repository ID is unique and non-reusable; workflow, event, ref, and environment claims express the actual authorization rules without parsing `sub`.
-3. Plans need to read state and refresh resources, but they do not need to mutate state. Disabling the lock makes bucket read-only sufficient. Apply must create the lock and update state, so only its protected identity gets object-write permissions.
-
-</details>
-
 ## Best practices
 
 - **No service account keys in CI.** Use Workload Identity Federation with `google-github-actions/auth`.
@@ -407,4 +392,4 @@ A deleted Workload Identity pool is kept for 30 days and its ID can't be reused 
 
 ---
 
-[← Security Scanning](security-scanning.md) · [↑ Contents](../../README.md) · [LLM Inference Platform on GKE →](../capstone/llm-platform.md)
+[← Security Scanning](security-scanning.md) · [↑ Contents](../../README.md)

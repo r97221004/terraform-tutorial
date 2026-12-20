@@ -96,7 +96,7 @@ resource "local_file" "manifest" {
 
 - **The resource type** (`local_file`) picks the kind of object and, through its prefix, the provider: `local_` means the `local` provider, as `google_` means `google`.
 - **The local name** (`manifest`) is how you refer to it in this configuration. Together they form the **address**, `local_file.manifest`, which is also its key in state. Renaming it is a refactor, covered in [Refactoring](../state/refactoring.md).
-- **The body** is arguments and nested blocks, exactly as in [Anatomy of HCL](../getting-started/hcl-anatomy.md). `jsonencode` turns a map into JSON text; [Expressions & Functions](expressions.md) covers it.
+- **The body** is arguments and nested blocks, exactly as in [HCL Syntax](../building-blocks/hcl-syntax.md). `jsonencode` turns a map into JSON text; [Expressions & Functions](expressions.md) covers it.
 
 ### Arguments in, attributes out
 
@@ -139,7 +139,7 @@ Anything you set, or that Terraform can work out before creating anything, is sh
 
 ### Reading the provider docs
 
-Every resource has a page on the Registry, for example [local_file](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/file) or, from Part 2 on, [google_storage_bucket](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket). You'll read dozens of these, and they all have the same layout:
+Every resource has a page on the Registry, for example [local_file](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/file) or, from Part 3's exercises, [google_storage_bucket](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket). You toured one in [Terraform's Architecture](../iac-concepts/terraform-architecture.md#tour-the-google-provider). You'll read dozens of these, and they all have the same layout:
 
 | Section | What it tells you |
 |---|---|
@@ -149,7 +149,7 @@ Every resource has a page on the Registry, for example [local_file](https://regi
 | **Timeouts** | how long create/update/delete may take before Terraform gives up, and how to raise it with a `timeouts { }` block (GKE clusters need this) |
 | **Import** | the ID format for bringing an existing object under management |
 
-Arguments that **force replacement** (the `-/+` from [Core Workflow](../getting-started/core-workflow.md)) aren't always called out in the docs. The plan always marks them with `# forces replacement`, so read the plan before you trust your assumptions.
+Arguments that **force replacement** (the `-/+` from [the four symbols](../iac-concepts/provisioning-stages.md#the-four-symbols)) aren't always called out in the docs. The plan always marks them with `# forces replacement`, so read the plan before you trust your assumptions.
 
 To see the schema of every resource and data source in your installed providers, ask Terraform itself:
 
@@ -332,7 +332,7 @@ That's a feature: you find out at plan time, not halfway through an apply. On GC
 
 ### Data sources you'll use on GCP
 
-From Part 2 on, most data sources you write read GCP. These come up constantly:
+From Part 6 on, most data sources you write read GCP. These come up constantly:
 
 | Data source | Gives you | Used for |
 |---|---|---|
@@ -382,21 +382,6 @@ random_pet.dataset
 ```
 
 Data sources are stored in state too, but only as a cache of the last read. Removing a `data` block never deletes anything. `terraform state show local_file.manifest` prints every attribute of the managed file, including the computed checksums.
-
-## Checkpoint
-
-1. Choose among a resource, data source, input variable, or import: create a manifest file; read a settings file another team maintains; receive a team name from the caller; start managing a bucket someone created by hand.
-2. Why can adding `depends_on` to a data source make its value unknown during planning?
-3. A configuration creates a file and then reads the same file back with a data source. What should it do instead?
-
-<details>
-<summary>Answer</summary>
-
-1. Resource; data source; input variable; import plus a matching resource block.
-2. Terraform must wait for the dependency to change before performing the read, so it can defer the data source until apply and show dependent values as unknown in the plan.
-3. Refer directly to the managed resource's attributes, such as `local_file.manifest.content`. Reading back an object the same configuration owns adds an unnecessary read and defers values to apply.
-
-</details>
 
 ## Best practices
 

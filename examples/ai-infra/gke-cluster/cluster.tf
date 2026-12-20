@@ -1,5 +1,5 @@
 # The cluster, its system node pool, and the node service account,
-# from the shared module (also used by the capstone).
+# from the gke-cluster module.
 module "gke" {
   source = "../modules/gke-cluster"
 

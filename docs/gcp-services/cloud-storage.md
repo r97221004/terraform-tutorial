@@ -4,7 +4,7 @@
 
 ---
 
-**Cloud Storage (GCS)** is GCP's object storage: files of any size and type, such as images, videos, CSV exports, backups, and model weights, stored in **buckets** and read over HTTPS. You've already used it twice, for your [first resource](../state/google-provider.md#6-your-first-resource-a-gcs-bucket) and for [Terraform state](../state/remote-backend.md). This chapter covers the service itself: the choices every bucket makes, how to make data cheaper as it ages, and where Terraform's job ends and `gcloud storage` takes over.
+**Cloud Storage (GCS)** is GCP's object storage: files of any size and type, such as images, videos, CSV exports, backups, and model weights, stored in **buckets** and read over HTTPS. You've already used it twice, for [your first project's bucket](../building-blocks/exercise-first-project.md) and for [Terraform state](../state/remote-backend.md). This chapter covers the service itself: the choices every bucket makes, how to make data cheaper as it ages, and where Terraform's job ends and `gcloud storage` takes over.
 
 Like [Networking](networking.md), the chapter goes in four steps: what the service does, the Console form, the minimal resource, and the real configuration.
 
@@ -15,7 +15,7 @@ cd examples/gcp-services/cloud-storage
 terraform init
 ```
 
-The example builds a bucket for raw data that moves to cheaper storage as it ages, versions every overwrite, and holds two small files written by Terraform. You'll add the data yourself with `gcloud storage`. It needs `TF_VAR_project_id` and `TF_VAR_region` from [Connecting to GCP](../state/google-provider.md#6-your-first-resource-a-gcs-bucket), and no extra APIs: new projects start with Cloud Storage enabled.
+The example builds a bucket for raw data that moves to cheaper storage as it ages, versions every overwrite, and holds two small files written by Terraform. You'll add the data yourself with `gcloud storage`. It needs `TF_VAR_project_id` and `TF_VAR_region` from [Setting Up Google Cloud](../getting-started/gcp-setup.md#6-save-your-settings), and no extra APIs: new projects start with Cloud Storage enabled.
 
 ## 1. What Cloud Storage does
 
@@ -129,7 +129,7 @@ resource "google_storage_bucket" "data" {
 }
 ```
 
-That works, and it's what [Connecting to GCP](../state/google-provider.md#6-your-first-resource-a-gcs-bucket) created. But the defaults from the table above are rarely what you want:
+That works, and [Exercise: Our First Terraform Project](../building-blocks/exercise-first-project.md) added only `uniform_bucket_level_access` to it. But the defaults from the table above are rarely what you want:
 
 - **Fine-grained access** means every object can carry its own ACL, so who can read an object depends on how it was uploaded, not just on the bucket's IAM.
 - **Public access prevention** only applies if your project or organization enforces it. On a sandbox project, nothing stops someone from making an object public.
@@ -483,23 +483,6 @@ terraform plan
 ```
 
 The plan shows `google_storage_bucket_object.pipeline_config` must be replaced: the stored hash no longer matches the code. `terraform apply` puts the configured content back. The CSV files under `raw/` don't appear in any plan, because Terraform never managed them. That's the line between the two tools.
-
-## Checkpoint
-
-1. You change `location` from `us-central1` to `US` on a bucket full of data. What does the plan show, and what happens to the data on `apply`?
-2. You set `storage_class = "NEARLINE"` on an existing bucket. Which objects change class?
-3. A teammate shortens the chain: objects go to Archive at day 30 and are deleted at day 180. Which step costs extra, and why?
-4. A pipeline writes ten thousand CSVs a day into the bucket. Should each be a `google_storage_bucket_object`?
-
-<details>
-<summary>Answer</summary>
-
-1. A replacement: `location` can't be changed in place, so Terraform plans to destroy the bucket and create a new one. With `force_destroy = true`, `apply` deletes every object with the old bucket. Without it, the destroy fails because the bucket isn't empty, which is why production buckets don't set it. To move data, create the new bucket alongside, copy with `gcloud storage cp` or Storage Transfer Service, then retire the old one.
-2. None. `storage_class` is the default for new uploads only. Existing objects keep their class until a lifecycle rule or a rewrite changes it.
-3. The delete. Moving to Archive by a lifecycle rule is free, but Archive's minimum is 365 days, counted from the object's creation. Deleting at day 180 bills the remaining 185 days of Archive storage. Either keep the objects for a year, or stop at a class whose minimum fits: Coldline's 90 days does.
-4. No. Each would sit in state and be hashed on every plan, and Terraform would try to manage data it doesn't own. Terraform creates the bucket, the lifecycle rules, and the pipeline's IAM grant (`roles/storage.objectCreator`); the pipeline writes the files.
-
-</details>
 
 ## Best practices
 
