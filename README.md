@@ -80,7 +80,7 @@
 **Part 5 — Data Sources**
 
 - [**Introduction to Data Sources**](docs/data-sources/intro-data-sources.md): what data sources are, and when to read something instead of creating it.
-- [**Exercise: Fetching Image Data**](docs/data-sources/exercise-image.md): look up the newest image for a VM, instead of writing its name by hand.
+- [**Exercise: Fetching Image Data**](docs/data-sources/exercise-image.md): look up the newest image for a VM, and keep a newer one from replacing it.
 - [**Exercise: Fetching Project and Region Information**](docs/data-sources/exercise-project-region.md): find out which project and region Terraform is working in.
 - [**Exercise: Fetching VPC Data**](docs/data-sources/exercise-vpc.md): use a network that this configuration didn't create.
 - [**Demo: Fetching Zones**](docs/data-sources/demo-zones.md): list the zones of a region, and use them in a configuration.
