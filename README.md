@@ -59,7 +59,7 @@
 - [**Routing to the Internet**](docs/resources/project-internet-route.md): the routes every VPC gets, replacing the default one with your own, and a setting that only works on create.
 - [**Extracting Common Labels**](docs/resources/project-common-labels.md): write shared labels once with `locals`, add a resource's own with `merge`, and when `default_labels` is the better choice.
 - [**Launching the VM**](docs/resources/project-vm.md): choose an image, launch a VM with an external IP, and what to check when a running VM doesn't work.
-- [**Understanding Firewall Rules**](docs/resources/project-understanding-firewall.md): which traffic reaches a VM, and which is blocked by default.
+- [**Understanding Firewall Rules**](docs/resources/project-understanding-firewall.md): why the VM can't be reached yet, what a firewall rule says, and how network tags pick the VMs it applies to.
 - [**Creating Custom Firewall Rules**](docs/resources/project-custom-firewall.md): allow HTTP and HTTPS to the VM, selected by network tag.
 - [**Deploying NGINX**](docs/resources/project-nginx.md): install NGINX with a startup script, and open the page in a browser.
 - [**Wrap-Up and Destroying Resources**](docs/resources/project-wrap-up.md): review what you built, then destroy it all.
