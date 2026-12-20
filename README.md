@@ -56,7 +56,7 @@
 
 - [**Overview**](docs/resources/project-overview.md): what you'll build, a VPC and a VM serving a web page with NGINX, and the requirements to try it yourself first.
 - [**Launching the VPC and Subnet**](docs/resources/project-vpc-subnet.md): set up the project's files, choose good names, and create a custom-mode VPC with one public subnet.
-- [**Routing to the Internet**](docs/resources/project-internet-route.md): the route to the default internet gateway, and what makes a subnet public.
+- [**Routing to the Internet**](docs/resources/project-internet-route.md): the routes every VPC gets, replacing the default one with your own, and a setting that only works on create.
 - [**Extracting Common Labels**](docs/resources/project-common-labels.md): define shared labels once, and use them on every resource that supports them.
 - [**Launching the VM**](docs/resources/project-vm.md): a Compute Engine VM in the subnet, with an external IP.
 - [**Understanding Firewall Rules**](docs/resources/project-understanding-firewall.md): which traffic reaches a VM, and which is blocked by default.
