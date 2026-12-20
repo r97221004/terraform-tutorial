@@ -24,3 +24,20 @@ resource "google_storage_bucket_iam_member" "public_read" {
   role   = "roles/storage.legacyObjectReader"
   member = "allUsers"
 }
+
+# no-cache: check for a new version on every visit, so updates show right away.
+resource "google_storage_bucket_object" "index" {
+  bucket        = google_storage_bucket.website.name
+  name          = "index.html"
+  source        = "${path.module}/website/index.html"
+  content_type  = "text/html"
+  cache_control = "no-cache"
+}
+
+resource "google_storage_bucket_object" "error" {
+  bucket        = google_storage_bucket.website.name
+  name          = "error.html"
+  source        = "${path.module}/website/error.html"
+  content_type  = "text/html"
+  cache_control = "no-cache"
+}

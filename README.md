@@ -73,7 +73,7 @@
 - [**Creating the Bucket**](docs/resources/website-bucket.md): set up the project, and create a bucket for the website that Terraform can delete even with files in it.
 - [**Allowing Public Access**](docs/resources/website-public-access.md): what keeps a bucket private by default, and how to let everyone read this one without letting them list or change its files.
 - [**Configuring the Website**](docs/resources/website-configuration.md): set the bucket's main page and error page, test them without buying a domain, and output the website's address.
-- [**Uploading Files with Terraform**](docs/resources/website-upload.md): upload the HTML files as objects, and open the website in a browser.
+- [**Uploading Files with Terraform**](docs/resources/website-upload.md): upload the HTML files as objects, update a page without visitors seeing the old one, and destroy it all.
 
 </details>
 
