@@ -62,7 +62,7 @@ If you know AWS, the parts look a little different here: [Public and private on 
 4. A **firewall rule** that allows HTTP (port 80) and HTTPS (port 443) from anywhere, only to VMs with a certain network tag.
 5. A **VM** in the public subnet, with that tag and an external IP, that installs NGINX when it starts.
 6. **Common labels** on every resource that supports them, written only once.
-7. **The test**: open `http://` and the VM's external IP in a browser, and see NGINX's welcome page.
+7. **The test**: open `http://` and the VM's external IP in a browser, and see NGINX's welcome page. At the very end, you replace it with a page of your own.
 
 Use `http://`, not `https://`. The firewall lets both through, but HTTPS also needs a certificate, which this project doesn't set up.
 

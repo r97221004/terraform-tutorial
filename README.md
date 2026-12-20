@@ -61,7 +61,7 @@
 - [**Launching the VM**](docs/resources/project-vm.md): choose an image, launch a VM with an external IP, and what to check when a running VM doesn't work.
 - [**Understanding Firewall Rules**](docs/resources/project-understanding-firewall.md): why the VM can't be reached yet, what a firewall rule says, and how network tags pick the VMs it applies to.
 - [**Creating Custom Firewall Rules**](docs/resources/project-custom-firewall.md): allow HTTP and HTTPS to VMs with a network tag, and tell a blocked connection from a VM with no web server running.
-- [**Deploying NGINX**](docs/resources/project-nginx.md): install NGINX with a startup script, and open the page in a browser.
+- [**Deploying NGINX**](docs/resources/project-nginx.md): install NGINX with a startup script, open the page in a browser, and replace the VM without deleting the old one first.
 - [**Wrap-Up and Destroying Resources**](docs/resources/project-wrap-up.md): review what you built, then destroy it all.
 
 </details>
