@@ -239,7 +239,7 @@ Plan: 1 to add, 0 to change, 0 to destroy.
 
 The refresh read the file, and the local provider treats a file whose content no longer matches as gone, so the plan creates it again, with the content from the code. `terraform apply` puts back `name=app-d3a8fd25`, and your hand edit is lost.
 
-Terraform only reverts what the configuration manages. If someone changes a setting your code doesn't mention, Terraform usually just records the new value, and drift there goes unnoticed. And if you want to keep a change made outside Terraform, the fix is to change the code to match it. [State & Drift](../state/state-basics.md) in Part 6 shows drift on a real bucket, and both ways of handling it.
+Terraform only reverts what the configuration manages. If someone changes a setting your code doesn't mention, Terraform usually just records the new value, and drift there goes unnoticed. And if you want to keep a change made outside Terraform, the fix is to change the code to match it. [State & Drift](../state/state-basics.md) in Part 7 shows drift on a real bucket, and both ways of handling it.
 
 ## Where state lives
 

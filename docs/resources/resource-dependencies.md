@@ -167,7 +167,7 @@ resource "google_sql_database_instance" "db" {
 
 Without the last line, Terraform wouldn't wait for the connection, and creating the database could fail. **`depends_on`** adds the missing arrow: an **explicit dependency**.
 
-Use it only when there's no attribute to refer to. A reference says why one resource needs another; `depends_on` doesn't, so leave a comment. [Meta-Arguments](../core-language/meta-arguments.md#depends_on) in Part 5 covers its side effects.
+Use it only when there's no attribute to refer to. A reference says why one resource needs another; `depends_on` doesn't, so leave a comment. [Meta-Arguments](../core-language/meta-arguments.md#depends_on) in Part 6 covers its side effects.
 
 ## Replace one resource when another changes
 

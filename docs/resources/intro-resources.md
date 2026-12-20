@@ -150,7 +150,7 @@ They work like any other resource: they appear in the plan, they're recorded in 
 
 ## One block, many objects
 
-A block normally creates one object. With `count` or `for_each`, the same block creates several, such as three VMs or a bucket per team, without copying it. [Introduction to Meta-Arguments](intro-meta-arguments.md) introduces both, and [Meta-Arguments](../core-language/meta-arguments.md) in Part 5 covers them in depth.
+A block normally creates one object. With `count` or `for_each`, the same block creates several, such as three VMs or a bucket per team, without copying it. [Introduction to Meta-Arguments](intro-meta-arguments.md) introduces both, and [Meta-Arguments](../core-language/meta-arguments.md) in Part 6 covers them in depth.
 
 ## Best practices
 

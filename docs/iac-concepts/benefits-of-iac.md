@@ -65,7 +65,7 @@ Several of these mention features you haven't met yet, such as modules, `count`,
 
 ## 1. Better cost management
 
-- **Create and destroy on demand.** When the whole environment is code, one command builds it and one command removes it. A team can give each developer a dev environment in the morning and destroy it in the evening, so nothing bills overnight. This matters most for resources that cost money just by existing: the GKE cluster in Part 10 bills by the hour even when nothing runs on it.
+- **Create and destroy on demand.** When the whole environment is code, one command builds it and one command removes it. A team can give each developer a dev environment in the morning and destroy it in the evening, so nothing bills overnight. This matters most for resources that cost money just by existing: the GKE cluster in Part 11 bills by the hour even when nothing runs on it.
 - **People's time goes further.** Work that used to mean an afternoon of clicking is now a reviewed change and a pipeline run. The people who maintain infrastructure spend their time on design, not on repeating steps.
 - **Labels everywhere, by rule.** GCP calls them **labels** (AWS calls them tags): key-value pairs such as `team = "ml"` or `env = "dev"` that show up in the billing export. In code, you set them once and apply them to every resource, and you can require them, so nothing this code creates goes without its `team` label. [Labeling everything](../gcp-foundations/projects-and-apis.md#labeling-everything) shows how.
 - **You know what you're paying for.** Labels, together with the tool's own list of what it manages, tell you which resources belong to which project, and what that project costs.
@@ -88,7 +88,7 @@ One caveat: destroying an environment deletes its data too. Keep what you can't 
 ## 4. A better deployment process
 
 - **Automation.** Deploying a change is running the tool, not following a checklist. That saves time, and it saves the mistakes that come with doing things by hand.
-- **Part of CI/CD.** Infrastructure changes go through the same pipeline as application code. A pull request triggers a plan for reviewers to read; merging it triggers the apply. Infrastructure stops being a separate, manual task, and nobody needs to change production by hand. Part 11 builds this in [CI/CD with GitHub Actions](../team-workflow/ci-cd.md).
+- **Part of CI/CD.** Infrastructure changes go through the same pipeline as application code. A pull request triggers a plan for reviewers to read; merging it triggers the apply. Infrastructure stops being a separate, manual task, and nobody needs to change production by hand. Part 12 builds this in [CI/CD with GitHub Actions](../team-workflow/ci-cd.md).
 - **Drift gets caught.** **Drift** is when the real infrastructure no longer matches the code, because someone changed it outside the tool: a firewall rule edited in the Console, a label removed with `gcloud`. The next time the tool runs a plan, it compares the code with what exists, shows the difference, and an apply changes it back to what the code says. [State & Drift](../state/state-basics.md#drift) shows it happening. Two limits:
   - **Only when the tool runs.** Drift isn't caught the moment it happens, which is why teams run a plan on a schedule.
   - **Only what the tool manages.** A VM someone creates by hand isn't in the code, so it never shows up in any plan.
@@ -105,7 +105,7 @@ One caveat: destroying an environment deletes its data too. Keep what you can't 
 
 - **Security rules as checks.** The checks from [section 5](#5-fewer-human-errors) can enforce security rules too: every bucket must block public access, every VM must boot from an image your security team approved. A change that breaks a rule fails before anything is created. These checks cover only changes made through the code. To stop everyone, by any route, GCP enforces rules like these in the cloud itself, with [Organization Policies](https://cloud.google.com/resource-manager/docs/organization-policy/overview).
 - **Secure shared modules.** A team that owns a piece of infrastructure, such as the network, can focus on making its module secure: private subnets, tight firewall rules, logging on. Every team that uses the module gets those settings without having to know them.
-- **IAM in code.** Service accounts, roles, and who has which role are resources like any other. Every permission change is a reviewed commit, and you can read the code to answer "who can do what" for everything it manages. Part 7 covers this in [IAM & Service Accounts](../gcp-foundations/iam.md).
+- **IAM in code.** Service accounts, roles, and who has which role are resources like any other. Every permission change is a reviewed commit, and you can read the code to answer "who can do what" for everything it manages. Part 8 covers this in [IAM & Service Accounts](../gcp-foundations/iam.md).
 - **Scanners.** Because the infrastructure is text, security tools can read it and flag problems, such as a firewall rule open to the whole internet, before anything is deployed. [Security Scanning](../team-workflow/security-scanning.md) runs two of them.
 
 ## 7. Self-documenting infrastructure

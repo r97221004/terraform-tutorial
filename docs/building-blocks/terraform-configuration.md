@@ -145,7 +145,7 @@ hashicorp/google: locked provider registry.terraform.io/hashicorp/google
 terraform init -upgrade to allow selection of new versions
 ```
 
-`terraform init -upgrade` lets it choose again, and then it fails for the real reason: `no available releases match the given constraints ~> 99.0`. [Terraform Providers](terraform-providers.md) covers providers in this part, and [Providers & Version Pinning](../core-language/providers.md) in Part 5 covers the lock file in depth.
+`terraform init -upgrade` lets it choose again, and then it fails for the real reason: `no available releases match the given constraints ~> 99.0`. [Terraform Providers](terraform-providers.md) covers providers in this part, and [Providers & Version Pinning](../core-language/providers.md) in Part 6 covers the lock file in depth.
 
 ## `backend`: where state goes
 

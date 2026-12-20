@@ -77,7 +77,16 @@
 
 </details>
 
-**Part 5 — Core Language**
+**Part 5 — Data Sources**
+
+- [**Introduction to Data Sources**](docs/data-sources/intro-data-sources.md): what data sources are, and when to read something instead of creating it.
+- [**Exercise: Fetching Image Data**](docs/data-sources/exercise-image.md): look up the newest image for a VM, instead of writing its name by hand.
+- [**Exercise: Fetching Project and Region Information**](docs/data-sources/exercise-project-region.md): find out which project and region Terraform is working in.
+- [**Exercise: Fetching VPC Data**](docs/data-sources/exercise-vpc.md): use a network that this configuration didn't create.
+- [**Demo: Fetching Zones**](docs/data-sources/demo-zones.md): list the zones of a region, and use them in a configuration.
+- [**Exercise: Creating IAM Policies**](docs/data-sources/exercise-iam-policies.md): write an IAM policy with a data source.
+
+**Part 6 — Core Language**
 
 - [**Providers & Version Pinning**](docs/core-language/providers.md): what a provider is, version constraints, and the lock file.
 - [**Resources & Data Sources**](docs/core-language/resources-and-data-sources.md): manage vs. read.
@@ -85,19 +94,19 @@
 - [**Expressions & Functions**](docs/core-language/expressions.md): `for`, conditionals, and `terraform console`.
 - [**Meta-Arguments**](docs/core-language/meta-arguments.md): `count`, `for_each`, `depends_on`, `lifecycle`, `-replace`, and provisioners.
 
-**Part 6 — State**
+**Part 7 — State**
 
 - [**State & Drift**](docs/state/state-basics.md): what state is and how to inspect it.
 - [**Remote Backend on GCS**](docs/state/remote-backend.md): shared state with locking.
 - [**Refactoring: moved, import, removed**](docs/state/refactoring.md): change addresses without destroying anything.
 
-**Part 7 — GCP Foundations**
+**Part 8 — GCP Foundations**
 
 - [**Projects & APIs**](docs/gcp-foundations/projects-and-apis.md): enabling services and labeling everything.
 - [**IAM & Service Accounts**](docs/gcp-foundations/iam.md): least privilege, and the authoritative-binding trap.
 - [**Secret Manager & Sensitive Values**](docs/gcp-foundations/secrets.md): secrets, and why state is sensitive.
 
-**Part 8 — GCP Services**
+**Part 9 — GCP Services**
 
 - [**Networking**](docs/gcp-services/networking.md): VPC, secondary ranges, Cloud NAT, and firewall rules.
 - [**Cloud Storage**](docs/gcp-services/cloud-storage.md): locations, storage classes, lifecycle rules, and `gcloud storage`.
@@ -106,13 +115,13 @@
 - [**Cloud Functions**](docs/gcp-services/cloud-functions.md): deploy source code, redeploy on change, and run on file uploads.
 - [**BigQuery**](docs/gcp-services/bigquery.md): datasets, tables, and views as code, and the schema change that deletes rows.
 
-**Part 9 — Modules & Environments**
+**Part 10 — Modules & Environments**
 
 - [**Writing Modules**](docs/modules/writing-modules.md): reusable units with a clean interface.
 - [**Using Registry Modules**](docs/modules/registry-modules.md): `terraform-google-modules`, pinned and understood.
 - [**Environments**](docs/modules/environments.md): dev and prod without copy-paste drift.
 
-**Part 10 — Kubernetes & AI Infra on GCP**
+**Part 11 — Kubernetes & AI Infra on GCP**
 
 - [**GKE Cluster**](docs/ai-infra/gke-cluster.md): Autopilot vs. Standard, private clusters, and release channels.
 - [**GPU Node Pools**](docs/ai-infra/gpu-node-pools.md): taints, drivers, Spot, scale-to-zero, and quotas.
@@ -120,7 +129,7 @@
 - [**Model Storage & Artifact Registry**](docs/ai-infra/model-storage.md): where weights and images live.
 - [**Kubernetes & Helm Providers**](docs/ai-infra/kubernetes-and-helm.md): deploy onto GKE, and the two-stage apply problem.
 
-**Part 11 — Team Workflow**
+**Part 12 — Team Workflow**
 
 - [**Testing & Code Quality**](docs/team-workflow/testing-and-quality.md): `fmt`, `validate`, tflint, and `terraform test`.
 - [**Security Scanning**](docs/team-workflow/security-scanning.md): Trivy and Checkov before apply.

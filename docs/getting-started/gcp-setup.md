@@ -44,7 +44,7 @@ gcloud version
 
 On macOS and other platforms: [Install the gcloud CLI](https://cloud.google.com/sdk/docs/install).
 
-Part 10 also needs `kubectl` and the GKE auth plugin. You'll install those when you get there.
+Part 11 also needs `kubectl` and the GKE auth plugin. You'll install those when you get there.
 
 ## 2. Credentials: who Terraform acts as
 
@@ -144,7 +144,7 @@ gcloud billing accounts list
 
 If the list is empty, you don't have a billing account yet. Open the [Google Cloud Console](https://console.cloud.google.com/), start the free trial (or go to **Billing → Create account**), add a payment method, then run the list command again.
 
-> ⚠️ **Free trial accounts can't use GPUs.** The free trial credit easily covers every part except Part 10, but GCP doesn't allow GPUs on free trial billing accounts. Before Part 10 you'll need to [upgrade to a paid account](https://cloud.google.com/free/docs/free-cloud-features#how-to-upgrade). Your remaining credit carries over. You'll also request GPU quota then. Both are covered in [GPU Node Pools](../ai-infra/gpu-node-pools.md).
+> ⚠️ **Free trial accounts can't use GPUs.** The free trial credit easily covers every part except Part 11, but GCP doesn't allow GPUs on free trial billing accounts. Before Part 11 you'll need to [upgrade to a paid account](https://cloud.google.com/free/docs/free-cloud-features#how-to-upgrade). Your remaining credit carries over. You'll also request GPU quota then. Both are covered in [GPU Node Pools](../ai-infra/gpu-node-pools.md).
 
 Link it to the project:
 
@@ -278,7 +278,7 @@ The fix is a role, not a different credential.
 
 ## 6. Save your settings
 
-Every Google Cloud configuration in this guide has two input variables: `project_id`, the project to work in, and `region`, its default region. Terraform reads any environment variable named `TF_VAR_<name>` as the value of that variable, so you set them once in your shell, and never write a project ID into the code. `us-central1` is used throughout because it has broad GPU availability, including the L4 GPUs in Part 10. Some later chapters also pass `$TF_VAR_region` to gcloud commands.
+Every Google Cloud configuration in this guide has two input variables: `project_id`, the project to work in, and `region`, its default region. Terraform reads any environment variable named `TF_VAR_<name>` as the value of that variable, so you set them once in your shell, and never write a project ID into the code. `us-central1` is used throughout because it has broad GPU availability, including the L4 GPUs in Part 11. Some later chapters also pass `$TF_VAR_region` to gcloud commands.
 
 ```bash
 export TF_VAR_project_id="$PROJECT_ID"

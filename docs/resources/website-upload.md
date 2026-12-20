@@ -147,8 +147,8 @@ Your code is still here: one `terraform apply` builds the whole website again, p
 - **Set `cache_control` from the start.** It doesn't help with copies that were made before it.
 - **Outputs pass on what others need**, such as the website's address, to people and to scripts.
 
-That's the end of Part 4, with two complete projects built. 🎉 Part 5 looks at the language itself in more depth, starting with providers.
+That's the end of Part 4, with two complete projects built. 🎉 Part 5 is about data sources, which read things that already exist instead of creating them.
 
 ---
 
-[← Static Website Project: Configuring the Website](website-configuration.md) · [↑ Contents](../../README.md) · [Providers & Version Pinning →](../core-language/providers.md)
+[← Static Website Project: Configuring the Website](website-configuration.md) · [↑ Contents](../../README.md) · [Introduction to Data Sources →](../data-sources/intro-data-sources.md)

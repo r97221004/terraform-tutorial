@@ -131,13 +131,13 @@ flowchart LR
     style child fill:#000000,stroke:#94A3B8,color:#FFFFFF,fillStyle:solid
 ```
 
-Keeping configuration in the root lets the caller decide where a module's resources go: one module, used by several configurations, each with its own project. A module with its own `provider` block loses that, and can't be used with `count` or `for_each`. [Writing Modules](../modules/writing-modules.md) in Part 9 covers this in full, and [Exercise: Working with Providers](exercise-providers.md) next shows how to configure the same provider more than once.
+Keeping configuration in the root lets the caller decide where a module's resources go: one module, used by several configurations, each with its own project. A module with its own `provider` block loses that, and can't be used with `count` or `for_each`. [Writing Modules](../modules/writing-modules.md) in Part 10 covers this in full, and [Exercise: Working with Providers](exercise-providers.md) next shows how to configure the same provider more than once.
 
 ## Pin versions, and commit the lock file
 
 Provider versions use the same constraints as `required_version`, covered in [Terraform Configuration](terraform-configuration.md#version-constraints): `~> 8.0` in a root module allows any 8.x. A module states only a minimum, `>= 8.0`, and leaves the exact choice to the root module.
 
-The **dependency lock file**, `.terraform.lock.hcl`, records the exact version `init` selected, and every later `init` installs that same version. **Commit it**: it's how your laptop, your teammates', and CI all get the same provider. Without it, the first `init` on each machine picks whatever is newest that day. [Providers & Version Pinning](../core-language/providers.md) in Part 5 covers constraints, the lock file, and upgrades in depth.
+The **dependency lock file**, `.terraform.lock.hcl`, records the exact version `init` selected, and every later `init` installs that same version. **Commit it**: it's how your laptop, your teammates', and CI all get the same provider. Without it, the first `init` on each machine picks whatever is newest that day. [Providers & Version Pinning](../core-language/providers.md) in Part 6 covers constraints, the lock file, and upgrades in depth.
 
 ## Best practices
 

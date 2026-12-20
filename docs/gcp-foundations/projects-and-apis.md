@@ -4,7 +4,7 @@
 
 ---
 
-Part 7 builds the GCP foundations the AI platform in Part 10 stands on: APIs, IAM, and secrets. Every one of them lives in a **project**, and nothing works until the right **APIs** are enabled in it. This chapter covers both, plus the two settings that quietly affect every resource you create: **which project** it lands in, and **how it's labeled**.
+Part 8 builds the GCP foundations the AI platform in Part 11 stands on: APIs, IAM, and secrets. Every one of them lives in a **project**, and nothing works until the right **APIs** are enabled in it. This chapter covers both, plus the two settings that quietly affect every resource you create: **which project** it lands in, and **how it's labeled**.
 
 ## Before you start
 
@@ -92,7 +92,7 @@ This guide doesn't do this. Creating projects needs permissions on an organizati
 
 ## Enabling APIs: `google_project_service`
 
-Every GCP service sits behind an API that must be enabled in the project before anything can use it. A new project starts with only a few, such as Cloud Storage, which is why Part 6 needed nothing extra.
+Every GCP service sits behind an API that must be enabled in the project before anything can use it. A new project starts with only a few, such as Cloud Storage, which is why Part 7 needed nothing extra.
 
 Terraform enables APIs through two APIs of its own, so enable those two by hand, once per project:
 

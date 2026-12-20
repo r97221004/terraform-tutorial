@@ -153,7 +153,7 @@ In words:
 
 It's convenient, and too open: every VM with an external IP has its SSH port facing the whole internet. In a network you create, nothing is open until you say so, which is one good reason to create your own.
 
-[Networking](../gcp-services/networking.md#firewall-rules) in Part 8 builds a stricter set of rules for a larger network.
+[Networking](../gcp-services/networking.md#firewall-rules) in Part 9 builds a stricter set of rules for a larger network.
 
 ## Best practices
 

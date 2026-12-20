@@ -13,7 +13,7 @@ Most arguments belong to a resource type: only a VM has a `machine_type`. **Meta
 | `provider` | use a provider configuration other than the default |
 | `lifecycle` | change how Terraform replaces, destroys, or updates the object |
 
-You've already used `provider`, in [Exercise: Working with Providers](../building-blocks/exercise-providers.md#2-two-configurations-of-one-provider), and met `depends_on`, in [Resource Dependencies](resource-dependencies.md#explicit-dependencies-depends_on). This chapter is a first look at the others. [Meta-Arguments](../core-language/meta-arguments.md) in Part 5 covers them all in depth.
+You've already used `provider`, in [Exercise: Working with Providers](../building-blocks/exercise-providers.md#2-two-configurations-of-one-provider), and met `depends_on`, in [Resource Dependencies](resource-dependencies.md#explicit-dependencies-depends_on). This chapter is a first look at the others. [Meta-Arguments](../core-language/meta-arguments.md) in Part 6 covers them all in depth.
 
 ## Before you start
 
@@ -112,7 +112,7 @@ terraform_data.server (deposed object f2ad2e4b): Destroying...
 terraform_data.server: Destruction complete after 0s
 ```
 
-The symbol changed from `-/+` to `+/-`, and the new object exists before the old one goes. For a moment there are two, so on Google Cloud they can't share a name: [Part 5](../core-language/meta-arguments.md#create_before_destroy-replace-without-a-gap) shows how to handle that.
+The symbol changed from `-/+` to `+/-`, and the new object exists before the old one goes. For a moment there are two, so on Google Cloud they can't share a name: [Part 6](../core-language/meta-arguments.md#create_before_destroy-replace-without-a-gap) shows how to handle that.
 
 ## `prevent_destroy`: a guard, while it's there
 
@@ -179,7 +179,7 @@ The list holds the arguments to leave alone. It works both ways: Terraform also 
 ## The rest of `lifecycle`
 
 - **`replace_triggered_by`** replaces the resource when another one changes, as [Resource Dependencies](resource-dependencies.md#replace-one-resource-when-another-changes) showed.
-- **`precondition` and `postcondition`** check that something is true before or after Terraform handles the resource, and stop with your own error message if it isn't. [Part 5](../core-language/meta-arguments.md#precondition-and-postcondition-assumptions-checked) covers them.
+- **`precondition` and `postcondition`** check that something is true before or after Terraform handles the resource, and stop with your own error message if it isn't. [Part 6](../core-language/meta-arguments.md#precondition-and-postcondition-assumptions-checked) covers them.
 
 Data sources accept meta-arguments too, but of the `lifecycle` settings they take only these two conditions: Terraform never creates or destroys what a data source reads.
 

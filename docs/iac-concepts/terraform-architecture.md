@@ -119,7 +119,7 @@ The provider lands in a hidden `.terraform/` directory, as an ordinary program:
 └── terraform-provider-google_v8.7.0_x5      ← about 135 MB
 ```
 
-The `.terraform.lock.hcl` file records the exact version installed, so the next `init`, on your machine or a teammate's, installs the same one. [Providers & Version Pinning](../core-language/providers.md) in Part 5 covers version constraints and the lock file.
+The `.terraform.lock.hcl` file records the exact version installed, so the next `init`, on your machine or a teammate's, installs the same one. [Providers & Version Pinning](../core-language/providers.md) in Part 6 covers version constraints and the lock file.
 
 ## State: what core remembers
 
@@ -164,14 +164,14 @@ sequenceDiagram
 1. **Plan.** Core reads your code and the state, asks the provider to read each managed object's current settings from the API, and asks it what changes would make each one match your code. The result is the plan.
 2. **Apply.** Core walks the dependency graph and asks the provider to make each change, in parallel where it can. The provider calls the API and reports back each object's attributes, which core writes to the state.
 
-State is central enough to get chapters of its own: [State & Drift](../state/state-basics.md) and [Remote Backend on GCS](../state/remote-backend.md) in Part 6.
+State is central enough to get chapters of its own: [State & Drift](../state/state-basics.md) and [Remote Backend on GCS](../state/remote-backend.md) in Part 7.
 
 ## The Terraform Registry
 
 The [Terraform Registry](https://registry.terraform.io) is where providers come from, and the most useful reference you'll have. Its two main sections are:
 
 - **Providers**: the plugins described above. The Registry lists thousands.
-- **Modules**: reusable packages of resources, which Part 9 covers in [Using Registry Modules](../modules/registry-modules.md).
+- **Modules**: reusable packages of resources, which Part 10 covers in [Using Registry Modules](../modules/registry-modules.md).
 
 ### Tiers: who publishes a provider
 
@@ -196,7 +196,7 @@ In the left-hand menu, open **Compute Engine** and find **google_compute_network
 - **Argument Reference** lists everything you can set, each marked **Required** or **Optional**. `name` is required. `auto_create_subnetworks` is optional, but leaving it out gives you an auto-mode network, with a subnet in every region: that's why the exercise sets it to `false`.
 - **Attributes Reference** lists values you can read once the network exists. `id` is the one the exercise's subnets referred to.
 
-Whenever you're unsure how to configure something, this page is the first place to look. [Reading the provider docs](../core-language/resources-and-data-sources.md#reading-the-provider-docs) in Part 5 walks through every section of a resource page.
+Whenever you're unsure how to configure something, this page is the first place to look. [Reading the provider docs](../core-language/resources-and-data-sources.md#reading-the-provider-docs) in Part 6 walks through every section of a resource page.
 
 ## Best practices
 

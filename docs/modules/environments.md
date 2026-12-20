@@ -201,7 +201,7 @@ Smaller states mean faster plans, a smaller blast radius for each apply, and per
 | **Data sources** | `data "google_compute_subnetwork" "gke" { name = ... }` | verifies the subnet exists at plan time |
 | **`terraform_remote_state`** | reads the network state's outputs directly | couples the two states tightly, and needs read access to the whole network state |
 
-Part 10 uses the first two: the GPU node pool chapter finds the cluster with a data source.
+Part 11 uses the first two: the GPU node pool chapter finds the cluster with a data source.
 
 ## Workspaces: the other approach
 
@@ -294,7 +294,7 @@ cd envs/dev/network && terraform destroy
 cd ../../prod/network && terraform destroy
 ```
 
-That completes Part 9. Part 10 puts it all to work: a GKE cluster with GPUs, starting with [GKE Cluster](../ai-infra/gke-cluster.md).
+That completes Part 10. Part 11 puts it all to work: a GKE cluster with GPUs, starting with [GKE Cluster](../ai-infra/gke-cluster.md).
 
 ---
 

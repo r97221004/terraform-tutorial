@@ -26,7 +26,7 @@ resource "google_storage_bucket" "models" {
 }
 ```
 
-This guide does it on a larger scale in Part 10: the `google` provider builds a GKE cluster, and the `kubernetes` and `helm` providers deploy a model server onto it.
+This guide does it on a larger scale in Part 11: the `google` provider builds a GKE cluster, and the `kubernetes` and `helm` providers deploy a model server onto it.
 
 ## 2. One workflow, whatever the platform
 
@@ -38,7 +38,7 @@ What doesn't carry over is the resources themselves. A Google Cloud VPC is a `go
 
 A **module** packages a group of resources behind a few inputs, such as "a VPC with its subnets and Cloud NAT, for a given region and IP range". You call it like a function, as many times as you need, and combine modules into bigger systems. Teams publish modules for each other, and the Registry has public ones, such as Google's own [`terraform-google-modules`](https://registry.terraform.io/namespaces/terraform-google-modules).
 
-Part 9 covers modules in depth: [Writing Modules](../modules/writing-modules.md), [Using Registry Modules](../modules/registry-modules.md), and [Environments](../modules/environments.md).
+Part 10 covers modules in depth: [Writing Modules](../modules/writing-modules.md), [Using Registry Modules](../modules/registry-modules.md), and [Environments](../modules/environments.md).
 
 ## 4. Changes in parallel
 
@@ -166,7 +166,7 @@ Terraform's mix of any platform, a plain declarative language, and a large commu
 No tool is best at everything. Know Terraform's limits before you rely on it:
 
 - **HCL isn't a general-purpose language.** Loops, conditionals, and functions cover most needs, but complex logic is easier in Pulumi's real programming languages.
-- **You look after the state.** It can hold secrets, and two people writing it at once can corrupt it, so where it's stored, who can read it, and locking it are your job, unless a managed service such as Infrastructure Manager does it for you. Part 6 covers this in [State & Drift](../state/state-basics.md) and [Remote Backend on GCS](../state/remote-backend.md).
+- **You look after the state.** It can hold secrets, and two people writing it at once can corrupt it, so where it's stored, who can read it, and locking it are your job, unless a managed service such as Infrastructure Manager does it for you. Part 7 covers this in [State & Drift](../state/state-basics.md) and [Remote Backend on GCS](../state/remote-backend.md).
 - **It isn't continuous.** Terraform changes things only when you run it. If you know Kubernetes, this is the one big difference: both are declarative, but a Kubernetes controller is a loop that never stops, so delete a Pod and it's back within seconds. Delete a bucket by hand and it stays deleted until someone runs `terraform plan` and `apply` again. That's why teams run `plan` on a schedule in CI to detect drift (see [CI/CD](../team-workflow/ci-cd.md#drift-detection-every-night)), and why "nobody touches prod by hand" is a team rule rather than something Terraform can enforce.
 - **It's source-available, not open source.** See [Terraform vs. OpenTofu](#terraform-vs-opentofu), below.
 

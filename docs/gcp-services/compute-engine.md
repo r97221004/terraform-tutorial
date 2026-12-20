@@ -4,7 +4,7 @@
 
 ---
 
-**Compute Engine** runs virtual machines (VMs) on Google's infrastructure. It's the oldest and most flexible way to run something on GCP: you pick the CPU and memory, the operating system, the disk, and the network, and the VM is yours to configure. Most other compute services are built on it; the nodes of the GKE cluster in Part 10 are Compute Engine VMs.
+**Compute Engine** runs virtual machines (VMs) on Google's infrastructure. It's the oldest and most flexible way to run something on GCP: you pick the CPU and memory, the operating system, the disk, and the network, and the VM is yours to configure. Most other compute services are built on it; the nodes of the GKE cluster in Part 11 are Compute Engine VMs.
 
 This chapter builds the classic first VM: a web server that installs nginx on boot and answers on its own IP address.
 
@@ -88,8 +88,8 @@ A VM is a handful of choices, each of which you'll set in Terraform:
 |---|---|---|---|
 | `e2-micro` | 2 shared, 1 GB | this chapter | free: one per month on the free tier |
 | `e2-small` | 2 shared, 2 GB | the resize experiment below | ~$0.017/hour |
-| `e2-standard-4` | 4, 16 GB | the GKE system node in Part 10 | ~$0.13/hour |
-| `g2-standard-4` | 4, 16 GB, one L4 GPU | the GPU node in Part 10 | ~$0.70/hour, much less on Spot |
+| `e2-standard-4` | 4, 16 GB | the GKE system node in Part 11 | ~$0.13/hour |
+| `g2-standard-4` | 4, 16 GB, one L4 GPU | the GPU node in Part 11 | ~$0.70/hour, much less on Spot |
 
 Prices are approximate; see [VM instance pricing](https://cloud.google.com/compute/vm-instance-pricing). **E2** is the general-purpose, cheapest family, and the right default until you have a reason for something else: more CPU per core (C3, C4), more memory (M3), or GPUs (G2, A3).
 

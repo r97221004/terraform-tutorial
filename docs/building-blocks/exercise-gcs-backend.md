@@ -16,7 +16,7 @@ The code is in [`examples/building-blocks/gcs-backend/`](../../examples/building
 
 A `gcs` backend stores state in a bucket, but Terraform doesn't create that bucket for you: it has to exist before `terraform init`. That's a chicken-and-egg problem. You want your infrastructure managed as code, yet the place where Terraform keeps its records has to be there before Terraform can run.
 
-Here you'll create it by hand, with `gcloud`. Teams usually create it with a small, separate "bootstrap" Terraform configuration instead, as [Remote Backend on GCS](../state/remote-backend.md#the-chicken-and-egg-problem) in Part 6 shows.
+Here you'll create it by hand, with `gcloud`. Teams usually create it with a small, separate "bootstrap" Terraform configuration instead, as [Remote Backend on GCS](../state/remote-backend.md#the-chicken-and-egg-problem) in Part 7 shows.
 
 ```bash
 gcloud storage buckets create "gs://$TF_VAR_project_id-tfstate" \
@@ -277,7 +277,7 @@ The current state is empty, but the two older versions are from before the destr
 ## Best practices
 
 - **Keep state in a dedicated bucket**, with uniform bucket-level access, public access prevention, and versioning.
-- **Add a lifecycle rule that deletes old versions**, such as all but the newest 10 noncurrent versions of each object. Every state write leaves one behind, and so does every lock, so a busy bucket piles them up. Part 6's [bootstrap bucket](../state/remote-backend.md#1-create-the-state-bucket) shows the rule.
+- **Add a lifecycle rule that deletes old versions**, such as all but the newest 10 noncurrent versions of each object. Every state write leaves one behind, and so does every lock, so a busy bucket piles them up. Part 7's [bootstrap bucket](../state/remote-backend.md#1-create-the-state-bucket) shows the rule.
 - **Give every configuration its own `prefix`**, and never share one between two configurations.
 - **Rely on the lock.** Never pass `-lock=false` to a command that writes state, and when a lock blocks you, find out who holds it before doing anything else.
 - **After migrating, check with `plan`, then delete the old state**, all of its versions included, so nobody mistakes it for the real one.
