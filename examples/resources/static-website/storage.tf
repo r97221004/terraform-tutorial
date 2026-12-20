@@ -11,6 +11,11 @@ resource "google_storage_bucket" "website" {
 
   # Delete the files along with the bucket. We have copies in website/.
   force_destroy = true
+
+  website {
+    main_page_suffix = "index.html"
+    not_found_page   = "error.html"
+  }
 }
 
 # Anyone on the internet can read the files, but not list, change, or delete them.
