@@ -20,3 +20,16 @@ resource "google_compute_route" "internet" {
   dest_range       = "0.0.0.0/0"
   next_hop_gateway = "default-internet-gateway"
 }
+
+resource "google_compute_firewall" "web" {
+  name          = "nginx-allow-web"
+  description   = "HTTP and HTTPS from anywhere to web servers. Managed by Terraform."
+  network       = google_compute_network.main.id
+  source_ranges = ["0.0.0.0/0"]
+  target_tags   = [local.web_tag]
+
+  allow {
+    protocol = "tcp"
+    ports    = ["80", "443"]
+  }
+}

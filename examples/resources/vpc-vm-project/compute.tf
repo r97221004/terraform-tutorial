@@ -2,6 +2,7 @@ resource "google_compute_instance" "web" {
   name         = "nginx-web"
   machine_type = "e2-micro"
   zone         = "${var.region}-a"
+  tags         = [local.web_tag]
   labels       = merge(local.common_labels, { role = "web-server" })
 
   boot_disk {
