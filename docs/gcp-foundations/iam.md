@@ -92,7 +92,7 @@ resource "google_service_account" "server" {
 - **`member`** is the ready-made principal string. Use `google_service_account.server.member` in grants instead of building `"serviceAccount:${...email}"` yourself.
 - The `project` reference makes the SA wait for the IAM API, as in [Projects & APIs](projects-and-apis.md#wait-for-the-api-before-using-it).
 
-> ⚠️ **Don't use the Compute Engine default service account.** Enabling the Compute API creates `PROJECT_NUMBER-compute@developer.gserviceaccount.com`, and VMs and GKE nodes use it unless told otherwise. In many projects it has the **Editor** role on the whole project, so anything running as it can change nearly anything. Always give VMs, node pools, and workloads their own SA. Organizations can stop the automatic Editor grant with the `iam.automaticIamGrantsForDefaultServiceAccounts` organization policy.
+> ⚠️ **Don't use the Compute Engine default service account.** Enabling the Compute API creates `PROJECT_NUMBER-compute@developer.gserviceaccount.com`, and VMs created in the Console and GKE nodes use it by default. In many projects it has the **Editor** role on the whole project, so anything running as it can change nearly anything. Always give VMs, node pools, and workloads their own SA. Organizations can stop the automatic Editor grant with the `iam.automaticIamGrantsForDefaultServiceAccounts` organization policy.
 
 ## Grant at the narrowest scope
 
