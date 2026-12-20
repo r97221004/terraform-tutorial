@@ -66,6 +66,17 @@
 
 </details>
 
+<details>
+<summary><strong>🛠️ Project: Static Website</strong></summary>
+
+- [**Overview**](docs/resources/website-overview.md): a public website served straight from a Cloud Storage bucket, and the requirements to try it yourself first.
+- [**Creating the Bucket**](docs/resources/website-bucket.md): create the Cloud Storage bucket that will hold the website.
+- [**Allowing Public Access**](docs/resources/website-public-access.md): what keeps a bucket private by default, and how to let everyone read this one.
+- [**Configuring the Website**](docs/resources/website-configuration.md): set the bucket's main page and error page.
+- [**Uploading Files with Terraform**](docs/resources/website-upload.md): upload the HTML files as objects, and open the website in a browser.
+
+</details>
+
 **Part 5 — Core Language**
 
 - [**Providers & Version Pinning**](docs/core-language/providers.md): what a provider is, version constraints, and the lock file.

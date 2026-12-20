@@ -6,7 +6,7 @@
 
 **Resources are the main building blocks of Terraform.** Each `resource` block describes one object you want Terraform to manage: a virtual network, a VM, a DNS record, a disk. Most of any configuration is resource blocks; the other blocks are there to support them.
 
-You've already written a few, in [Exercise: Our First Terraform Project](../building-blocks/exercise-first-project.md). This chapter covers the rules they all share. The rest of Part 4 puts them to work: how resources depend on each other, and then a project that builds a network and a web server.
+You've already written a few, in [Exercise: Our First Terraform Project](../building-blocks/exercise-first-project.md). This chapter covers the rules they all share. The rest of Part 4 puts them to work: how resources depend on each other, and then two projects, a network with a web server and a website served from a bucket.
 
 ## Before you start
 

@@ -186,8 +186,8 @@ Your code is still here, though. Run `terraform apply` whenever you like, and a 
 - **Check from outside.** "Apply complete" and `RUNNING` don't mean the website works.
 - **Make every change in the code.** What's changed by hand is undone by the next apply, or never noticed.
 
-That's the end of Part 4, and your first complete project with Terraform. 🎉 Part 5 looks at the language itself in more depth, starting with providers.
+That's your first complete project with Terraform. 🎉 The next one is smaller: a website without any server, served straight from a Cloud Storage bucket.
 
 ---
 
-[← VPC and VM Project: Deploying NGINX](project-nginx.md) · [↑ Contents](../../README.md) · [Providers & Version Pinning →](../core-language/providers.md)
+[← VPC and VM Project: Deploying NGINX](project-nginx.md) · [↑ Contents](../../README.md) · [Static Website Project: Overview →](website-overview.md)

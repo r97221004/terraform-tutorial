@@ -238,4 +238,4 @@ terraform destroy
 
 ---
 
-[← VPC and VM Project: Wrap-Up and Destroying Resources](../resources/project-wrap-up.md) · [↑ Contents](../../README.md) · [Resources & Data Sources →](resources-and-data-sources.md)
+[← Static Website Project: Uploading Files with Terraform](../resources/website-upload.md) · [↑ Contents](../../README.md) · [Resources & Data Sources →](resources-and-data-sources.md)
