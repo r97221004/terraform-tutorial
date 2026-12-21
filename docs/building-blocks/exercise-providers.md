@@ -243,6 +243,57 @@ git checkout versions.tf .terraform.lock.hcl
 rm -rf .terraform
 ```
 
+## Where Part 3 leaves you
+
+Here's everything a Terraform configuration is made of, and how far you've come:
+
+```mermaid
+---
+config:
+  look: handDrawn
+  theme: default
+  themeVariables:
+    fontFamily: '"Comic Sans MS", "Comic Sans", "Segoe Print", "Bradley Hand", cursive'
+---
+block-beta
+  columns 4
+  prov["🔌 Providers<br/>✅"]
+  block:right:3
+    columns 3
+    mods["📦 Modules"]
+    block:lang:2
+      columns 2
+      res["🏗️ Resources"] data["🔍 Data Sources"]
+      vars["📥 Variables · 🧮 Locals"] outs["📤 Outputs"]
+      provis["🪛 Provisioners, inside a resource"]:2
+    end
+    state["📄 State ✅"]:2 back["🪣 Backend ✅"]
+  end
+
+  classDef ctrl fill:#0F172A,stroke:#2563EB,stroke-width:2px,color:#FFFFFF
+  classDef eng fill:#7B42BC,stroke:#4C1D95,stroke-width:3px,color:#FFFFFF
+  classDef tgt fill:#0F172A,stroke:#16A34A,stroke-width:2px,color:#FFFFFF
+  class res,data,vars,outs,provis,mods ctrl
+  class prov,state,back tgt
+  style right fill:#000000,stroke:#94A3B8,color:#FFFFFF
+  style lang fill:#1E293B,stroke:#94A3B8,color:#FFFFFF
+```
+
+The green boxes, marked ✅, are what Part 3 covered; the blue ones are what's next:
+
+| Building block | What it is | Where |
+|---|---|---|
+| **Providers** | the plugins that reach each platform | ✅ [Terraform Providers](terraform-providers.md) |
+| **State** | Terraform's record of what it manages | ✅ [Terraform State](terraform-state.md); [Part 7](../state/state-basics.md) goes further |
+| **Backend** | where the state is stored | ✅ [Backends in Terraform](backends.md) |
+| **Resources** | the things Terraform creates and manages | [Part 4](../resources/intro-resources.md), next |
+| **Data Sources** | things Terraform only reads | [Part 5](../data-sources/intro-data-sources.md) |
+| **Variables, Locals, Outputs** | values coming in, computed inside, and going out | [Part 6](../core-language/variables-and-outputs.md) |
+| **Provisioners** | commands run when a resource is created or destroyed, a last resort | first seen in [Resource Dependencies](../resources/resource-dependencies.md), explained in [Part 6](../core-language/meta-arguments.md#provisioners-a-last-resort) |
+| **Modules** | all of the above, packaged for reuse | [Part 10](../modules/writing-modules.md) |
+
+Provisioners are drawn with the blocks you write, but they live inside a resource: they're a feature of a resource block, not a kind of block of their own.
+
 ---
 
 [← Terraform Providers](terraform-providers.md) · [↑ Contents](../../README.md) · [Introduction to Resources →](../resources/intro-resources.md)
