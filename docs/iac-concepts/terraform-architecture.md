@@ -137,8 +137,12 @@ config:
     actorBorder: '#7B42BC'
     actorTextColor: '#FFFFFF'
     actorLineColor: '#94A3B8'
-    signalColor: '#64748B'
-    signalTextColor: '#0F172A'
+    signalColor: '#94A3B8'
+    signalTextColor: '#FFFFFF'
+    labelBoxBkgColor: '#7B42BC'
+    labelBoxBorderColor: '#7B42BC'
+    labelTextColor: '#FFFFFF'
+    loopTextColor: '#FFFFFF'
 ---
 sequenceDiagram
     participant You as 👩‍💻 you
@@ -147,22 +151,31 @@ sequenceDiagram
     participant Prov as 🔌 google provider
     participant API as ☁️ Google Cloud APIs
 
+    rect rgb(0, 0, 0)
     You->>Core: terraform plan
     Core->>State: which objects do I manage?
+    State-->>Core: each one's last-known settings
     Core->>Prov: read each one's current settings
     Prov->>API: GET …
+    API-->>Prov: how each object looks now
+    Prov-->>Core: the refreshed settings
     Core->>Prov: what would it take to match the code?
     Prov-->>Core: the proposed changes
     Core-->>You: the plan
     You->>Core: terraform apply, then yes
-    Core->>Prov: create, update, or delete, in graph order
-    Prov->>API: POST, PATCH, DELETE …
-    Prov-->>Core: the new attributes: IDs, addresses
-    Core->>State: record the result
+    loop each change, in graph order
+        Core->>Prov: create, update, or delete
+        Prov->>API: POST, PATCH, DELETE …
+        API-->>Prov: the result
+        Prov-->>Core: the new attributes: IDs, addresses
+        Core->>State: record it
+    end
+    Core-->>You: Apply complete!
+    end
 ```
 
 1. **Plan.** Core reads your code and the state, asks the provider to read each managed object's current settings from the API, and asks it what changes would make each one match your code. The result is the plan.
-2. **Apply.** Core walks the dependency graph and asks the provider to make each change, in parallel where it can. The provider calls the API and reports back each object's attributes, which core writes to the state.
+2. **Apply.** Core walks the dependency graph and asks the provider to make each change, in parallel where it can. The provider calls the API and reports back each object's attributes, and core writes them to the state as each change finishes, not once at the end. That's why a failed apply keeps what it finished.
 
 State is central enough to get chapters of its own: [State & Drift](../state/state-basics.md) and [Remote Backend on GCS](../state/remote-backend.md) in Part 7.
 
