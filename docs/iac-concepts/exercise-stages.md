@@ -251,7 +251,7 @@ The same graph, backwards: the NAT and the public subnet first, then the router 
 | Apply | `terraform apply` | a fresh plan, after your `yes` | created 5 objects, and wrote them to the state |
 | Destroy | `terraform destroy` | the state, refreshed from the API | deleted 5 objects, and emptied the state |
 
-Compare it with the manual exercise: five screens and about twenty fields to build the network, and three more pages to delete it in the right order. Here it was two commands to build it, one to remove it, and the order was never your problem.
+Compare it with the manual exercise: three forms with about twenty fields to build the network, and three more pages to delete it in the right order. Here it was two commands to build it, one to remove it, and the order was never your problem.
 
 Destroy was the right tool here, because the whole network was a throwaway. In a real project you'll rarely run it: you change, add, and remove individual resources with `apply`, and keep destroy for environments you mean to remove completely.
 

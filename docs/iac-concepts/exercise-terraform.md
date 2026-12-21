@@ -4,13 +4,13 @@
 
 ---
 
-In [Exercise: Creating Infrastructure Manually](exercise-manual.md), a VPC with two subnets and Cloud NAT took five screens and about twenty fields. This chapter writes the same network as a Terraform configuration, so you can see what Infrastructure as Code looks like in practice.
+In [Exercise: Creating Infrastructure Manually](exercise-manual.md), a VPC with two subnets and Cloud NAT took three forms, about twenty fields, and four more pages to check the result. This chapter writes the same network as a Terraform configuration, so you can see what Infrastructure as Code looks like in practice.
 
 This is a **sneak peek**. You'll read the code, not run it yet: you'll run it in the last exercise of this part, after [Stages of Provisioning Infrastructure](provisioning-stages.md) explains what each command does. Don't worry if some of the syntax is new: every piece of it gets its own chapter later. For now, notice how much shorter and clearer the code is than the steps it replaces.
 
 ## The configuration
 
-The whole network is one file, [`examples/iac-concepts/exercise-terraform/vpc.tf`](../../examples/iac-concepts/exercise-terraform/vpc.tf). Terraform files end in `.tf` and are written in **HCL**, the HashiCorp Configuration Language. Here it is, a block at a time.
+The whole network is one file, [`examples/iac-concepts/exercise-terraform/vpc.tf`](../../examples/iac-concepts/exercise-terraform/vpc.tf). Terraform files end in `.tf` and are written in **HCL**, the HashiCorp Configuration Language, which [Introduction to HCL](../building-blocks/intro-hcl.md) covers. Here it is, a block at a time.
 
 ### What Terraform needs
 
@@ -27,7 +27,7 @@ terraform {
 }
 ```
 
-The `terraform` block says which Terraform version this code needs, and which **providers**. A provider is the plugin that knows how to talk to one platform's API; `hashicorp/google` is the one for Google Cloud. `~> 8.0` means "any 8.x version". [Providers & Version Pinning](../core-language/providers.md) explains both.
+The `terraform` block says which Terraform version this code needs, and which **providers**. A provider is the plugin that knows how to talk to one platform's API; `hashicorp/google` is the one for Google Cloud. `~> 8.0` means "any 8.x version". [Terraform Providers](../building-blocks/terraform-providers.md) explains both.
 
 ### Where to create things
 
@@ -171,7 +171,7 @@ The manual exercise ended with three questions. With the code, each has a short 
 
 **Your team needs the same network in `europe-west1`. What do you hand them?** This file. They set `region` to `europe-west1` and apply it in their own project. In the same project the names would collide: a VPC name is unique per project, across all regions.
 
-**A teammate turns Private Google Access off by hand. Who notices, and who did it?** The next `terraform plan` shows what changed, and an apply turns it back on. Terraform can't tell you who made a change by hand; GCP's Cloud Audit Logs record that. Changes made through the code don't have this problem: each one is a commit, with an author and a reason.
+**A teammate turns Private Google Access off next week. Who notices, and how do you find out who did it, and what it was before?** The next `terraform plan` notices: it shows `private_ip_google_access = false -> true`, the value it found and the value the code wants, and an apply turns it back on. What it was before is in the code, `private_ip_google_access = true`, and in its git history. Terraform can't tell you who made a change by hand; GCP's Cloud Audit Logs record that. Changes made through the code don't have this problem: each one is a commit, with an author and a reason.
 
 **How do you delete exactly this, and nothing else?** `terraform destroy`. It removes what this configuration created, in the right order, and nothing else.
 

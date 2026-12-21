@@ -10,7 +10,7 @@ The last two chapters made the case for Infrastructure as Code in words. This on
 
 You need the sandbox project and budget alert from [Setting Up Google Cloud](../getting-started/gcp-setup.md). This exercise uses only the Console: open [console.cloud.google.com](https://console.cloud.google.com/), and select your project in the project picker at the top.
 
-> 💸 **Cost.** A VPC, subnets, and routes are free. Cloud NAT bills per VM that uses it and for the data it processes, so with no VMs this exercise costs next to nothing. Delete everything at the end anyway: see [Clean up](#clean-up).
+> 💸 **Cost.** A VPC, subnets, and routes are free. Cloud NAT bills for the VMs that use it, for the external IP addresses it uses, and for the data it processes, so with no VMs this exercise costs next to nothing. Delete everything at the end anyway: see [Clean up](#clean-up).
 
 ## What you'll build
 
@@ -21,8 +21,6 @@ config:
   theme: default
   themeVariables:
     fontFamily: '"Comic Sans MS", "Comic Sans", "Segoe Print", "Bradley Hand", cursive'
-    clusterBkg: '#FAFAFA'
-    clusterBorder: '#94A3B8'
     lineColor: '#64748B'
     edgeLabelBackground: '#475569'
   themeCSS: |
@@ -53,8 +51,8 @@ flowchart LR
     class internet ctrl
     class nat,route eng
     class pub,priv tgt
-    style vpc fill:#1E293B,stroke:#334155,color:#F1F5F9,fillStyle:solid
-    style region fill:#000000,stroke:#94A3B8,color:#FFFFFF,fillStyle:solid
+    style vpc fill:#000000,stroke:#94A3B8,color:#FFFFFF,fillStyle:solid
+    style region fill:#1E293B,stroke:#94A3B8,color:#FFFFFF,fillStyle:solid
 ```
 
 | Piece | What it does |
@@ -116,7 +114,7 @@ The Console changes its layout from time to time. If a field has moved, look for
 
 ### 2. Look at the routes you didn't create
 
-Open `demo-vpc`, and go to its **Routes** tab. You created no routes, but there are three:
+Open `demo-vpc`, and go to its **Routes** tab. If it shows **Effective routes**, pick `demo-vpc` as the network and `us-central1` as the region first. You created no routes, but there are three:
 
 | Destination | Next hop | Why it's there |
 |---|---|---|
@@ -151,11 +149,11 @@ A VM in `private-subnet` has no external IP, and the default internet gateway on
 
 A network with two subnets and outbound NAT, nothing running in it, and it took:
 
-- **Five screens** of the Console: the VPC network form with its two subnets, the network's Routes tab, the Cloud NAT form, the Cloud Router form opened from inside it, and the pages you checked at the end.
+- **Three forms** to build it: the VPC network form with its two subnets, the Cloud NAT form, and the Cloud Router form opened from inside it. Then the Routes tab, to see what GCP added on its own, and **four pages** to check the result: Subnets, Routes, Cloud NAT, and Firewall.
 - **About twenty fields**, each with a value you had to know: two ranges that mustn't overlap, the same network and the same region chosen again on a second page, a mode, a NAT type, and a few defaults that were right to keep and a few that weren't.
 - **One rule kept in your head**: no external IPs in `private-subnet`. Nothing in what you built writes it down.
 
-Now ask the questions from [What Is Infrastructure as Code?](what-is-iac.md#the-manual-way):
+That's [the manual way](what-is-iac.md#the-manual-way), and the problems it brings. Now ask three questions:
 
 - Your team needs the same network in `europe-west1`. What do you hand them? Screenshots?
 - A teammate turns Private Google Access off next week. Who notices, and how do you find out who did it, and what it was before?
