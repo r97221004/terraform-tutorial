@@ -17,13 +17,16 @@ You've already used `provider`, in [Exercise: Working with Providers](../buildin
 
 ## Before you start
 
+The example uses **`terraform_data`**, a resource built into Terraform that creates nothing real: each block stands in for a VM, a bucket, or a database, so the example runs on your own machine and costs nothing. It has two arguments of its own:
+
+- **`input`** holds any value you give it, here a name, so each stand-in has something to show.
+- **`triggers_replace`**: change its value, and Terraform replaces the resource.
+
 ```bash
 cd examples/resources/intro-meta-arguments
 terraform init
 terraform apply
 ```
-
-Like the last chapter's example, this one uses `terraform_data` stand-ins: it runs on your own machine and costs nothing.
 
 ## `count` and `for_each`: several from one block
 
@@ -178,7 +181,7 @@ The list holds the arguments to leave alone. It works both ways: Terraform also 
 
 ## The rest of `lifecycle`
 
-- **`replace_triggered_by`** replaces the resource when another one changes, as [Resource Dependencies](resource-dependencies.md#replace-one-resource-when-another-changes) showed.
+- **`replace_triggered_by`** replaces the resource when another one changes, as [Resource Dependencies](resource-dependencies.md#replace-one-resource-when-another-changes) mentioned.
 - **`precondition` and `postcondition`** check that something is true before or after Terraform handles the resource, and stop with your own error message if it isn't. [Part 6](../core-language/meta-arguments.md#precondition-and-postcondition-assumptions-checked) covers them.
 
 Data sources accept meta-arguments too, but of the `lifecycle` settings they take only these two conditions: Terraform never creates or destroys what a data source reads.

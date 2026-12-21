@@ -4,16 +4,7 @@
 
 ---
 
-Some resources need others to exist first: a VM can't join a network that isn't there. Others have nothing to do with each other and can be created at the same time. You don't write this order down. Terraform works it out from your code, and gets it right nearly every time. This chapter shows how, and what to do for the rare case it misses.
-
-## Before you start
-
-```bash
-cd examples/resources/resource-dependencies
-terraform init
-```
-
-The example runs on your own machine and costs nothing. Its resources are stand-ins: each is a `terraform_data`, a resource built into Terraform that creates nothing real. Here, each one runs `sleep` for a few seconds, so you can watch the order.
+Some resources need others to exist first: a VM can't join a network that isn't there. Others have nothing to do with each other and can be created at the same time. You don't write this order down. Terraform works it out from your code, and gets it right nearly every time. This chapter explains how, and what to do for the rare case it misses. There's nothing to run here: the [VPC and VM project](project-overview.md) that follows puts each idea to work on real resources.
 
 ## Parallel or in order
 
@@ -57,88 +48,57 @@ flowchart LR
 - **The bucket, the VPC, and the service account** don't need each other, so Terraform creates them at the same time.
 - **The database and the web server** both need the VPC, so they wait for it. They don't need each other, so they're then created in parallel.
 
-The VPC is **upstream** of the database and the web server; they're **downstream** of it.
+The VPC is **upstream** of the database and the web server; they're **downstream** of it. `terraform destroy` walks the same arrows backwards: the database and the web server go first, the VPC last.
 
 ## Implicit dependencies: references
 
-Terraform knows the web server needs the VPC because its code **refers** to the VPC. From [`main.tf`](../../examples/resources/resource-dependencies/main.tf):
+Terraform knows the web server needs the VPC because its code **refers** to the subnet, and the subnet's code refers to the VPC:
 
 ```hcl
-resource "terraform_data" "web_server" {
-  input = [terraform_data.vpc.id, terraform_data.service_account.id]
+resource "google_compute_instance" "web" {
+  name         = "web"
+  machine_type = "e2-micro"
+  zone         = "us-central1-a"
 
-  provisioner "local-exec" {
-    command = "sleep 2"
+  boot_disk {
+    initialize_params {
+      image = "debian-cloud/debian-12"
+    }
+  }
+
+  network_interface {
+    subnetwork = google_compute_subnetwork.app.id
+  }
+
+  service_account {
+    email  = google_service_account.web.email
+    scopes = ["cloud-platform"]
   }
 }
 ```
 
-`input` mentions two other resources, and that's all it takes. (The `provisioner` block only runs the `sleep`; ignore it for now.) On Google Cloud, the same thing happens whenever one resource uses another's attribute, such as a VM with `subnetwork = google_compute_subnetwork.app.id`. This is an **implicit dependency**, and almost every dependency you write will be one.
+Two arguments mention other resources: `subnetwork` and `email`. That's all it takes. The VM can't be created until Terraform knows the subnet's ID and the account's email, and it can only know them once those resources exist, so it waits for both. Dependencies chain, too: the VM waits for the subnet, which waits for the VPC. This is an **implicit dependency**, and almost every dependency you write will be one.
 
-Run it and watch the order:
-
-```bash
-terraform apply
-```
-
-Without the IDs and the lines about `local-exec`:
+You've already watched one at work. In [Why Terraform?](../iac-concepts/why-terraform.md#4-changes-in-parallel), the exercise network's apply created the VPC first, then started the router and both subnets together, because each refers to the VPC. The first lines of that run:
 
 ```text
-terraform_data.vpc: Creating...
-terraform_data.bucket: Creating...
-terraform_data.service_account: Creating...
-terraform_data.service_account: Creation complete after 1s
-terraform_data.bucket: Creation complete after 1s
-terraform_data.vpc: Creation complete after 3s
-terraform_data.database: Creating...
-terraform_data.web_server: Creating...
-terraform_data.web_server: Creation complete after 2s
-terraform_data.database: Creation complete after 2s
+google_compute_network.demo_vpc: Creating...
+google_compute_network.demo_vpc: Creation complete after 23s
+google_compute_router.demo_router: Creating...
+google_compute_subnetwork.public_subnet: Creating...
+google_compute_subnetwork.private_subnet: Creating...
 ```
-
-Three start together. The web server's service account is ready after one second, but the web server still waits for the VPC. `terraform destroy` goes the other way: the database and the web server first, then what they needed.
 
 References can also link things that don't look related. A bucket and a service account are independent, until you grant the account access to that bucket: the grant refers to both, so it waits for both.
 
 ## When something fails
 
-If an upstream resource fails, Terraform doesn't attempt anything downstream of it. Try it. Destroy what you have, and in `main.tf`, change the VPC's `sleep 3` to `exit 1`, so that creating it fails:
+If an upstream resource fails, Terraform doesn't attempt anything downstream of it. Say creating the VPC fails in the example above:
 
-```bash
-terraform destroy
-terraform apply
-```
+- **The database and the web server are never attempted.** Without a VPC, there's nowhere to put them.
+- **The bucket and the service account are created anyway**, because they don't depend on the VPC, and **they stay**. Terraform doesn't roll back what worked.
 
-The end of the output:
-
-```text
-terraform_data.bucket: Creation complete after 1s
-terraform_data.service_account: Creation complete after 1s
-
-Error: local-exec provisioner error
-
-  with terraform_data.vpc,
-  on main.tf line 5, in resource "terraform_data" "vpc":
-   5:   provisioner "local-exec" {
-
-Error running command 'exit 1': exit status 1. Output:
-```
-
-The database and the web server never appear: without a VPC, there's nowhere to put them. The bucket and the service account don't depend on the VPC, so they were created, and **they stay**. Terraform doesn't roll back what worked.
-
-To recover, fix the cause and apply again. Change `exit 1` back to `sleep 3`:
-
-```bash
-terraform apply
-```
-
-```text
-  # terraform_data.vpc is tainted, so must be replaced
-
-Plan: 3 to add, 0 to change, 1 to destroy.
-```
-
-Terraform keeps the two finished resources and does only what's left. **Tainted** means the VPC was created but didn't finish properly, so Terraform replaces it rather than trust it.
+To recover, fix the cause and run `terraform apply` again. The new plan contains only what's left: the VPC, the database, and the web server. If the VPC was created but didn't finish properly, the plan marks it **tainted**, and replaces it rather than trust it.
 
 ## Explicit dependencies: `depends_on`
 
@@ -171,36 +131,13 @@ Use it only when there's no attribute to refer to. A reference says why one reso
 
 ## Replace one resource when another changes
 
-A dependency sets the order. It doesn't mean that changing one resource replaces the other. When you do want that, use **`replace_triggered_by`**, inside a `lifecycle` block:
-
-```hcl
-resource "google_compute_instance" "web" {
-  ...
-
-  lifecycle {
-    replace_triggered_by = [google_storage_bucket_object.config]
-  }
-}
-```
-
-Suppose this VM downloads its configuration file once, when it's first created. Uploading a new file changes nothing about the VM, so Terraform would leave it running with the old one. With this line, any change to the file also replaces the VM, and the plan names `replace_triggered_by` as the reason.
-
-The setting goes on the resource that gets **replaced**, and lists the resources to **watch**. You won't need it often.
+A dependency sets the order. It doesn't mean that changing one resource replaces the other. For the rare case where you want that, such as a VM that reads a configuration file only when it's first created, there's **`replace_triggered_by`**: any change to the resources it lists replaces this one. [Meta-Arguments](../core-language/meta-arguments.md#replace_triggered_by-replace-when-something-else-changes) in Part 6 shows it on a real VM.
 
 ## Best practices
 
 - **Refer to attributes instead of typing values.** `network = google_compute_network.vpc.id` creates the dependency; `network = "app-vpc"` is the same network, but Terraform doesn't know to wait for it.
 - **Use `depends_on` only when no reference is possible**, and say why in a comment.
 - **After a failed apply, fix the cause and apply again.** Don't delete what was created: Terraform continues from where it stopped.
-
-## Clean up
-
-```bash
-terraform destroy
-rm -rf .terraform terraform.tfstate terraform.tfstate.backup
-```
-
-If you changed `main.tf`, put it back with `git checkout main.tf`.
 
 ---
 

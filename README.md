@@ -48,7 +48,7 @@
 **Part 4 — Resources**
 
 - [**Introduction to Resources**](docs/resources/intro-resources.md): what resources are, why each type takes different arguments, how a block is tied to a real object, and local-only resources.
-- [**Resource Dependencies**](docs/resources/resource-dependencies.md): what Terraform creates in parallel and what in order, what happens when a resource fails, `depends_on`, and `replace_triggered_by`.
+- [**Resource Dependencies**](docs/resources/resource-dependencies.md): how references decide what Terraform creates in parallel and what in order, what happens when a resource fails, and `depends_on` for what a reference can't show.
 - [**Introduction to Meta-Arguments**](docs/resources/intro-meta-arguments.md): what `count`, `for_each`, `provider`, `depends_on`, and `lifecycle` are for, and how to control replacing and destroying.
 
 <details>
